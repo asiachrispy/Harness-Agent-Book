@@ -53,32 +53,145 @@
         <div class="article-body book-body">
           <h1>附录 E：上线与运维清单</h1>
 <p>Agent 从 demo 走到生产，真正考验的不是“能不能回答一次”，而是“能不能长期、可控、可回滚地服务用户”。这份清单把全书的生产化内容压成一个上线前后都能用的 playbook。</p>
+<p>它的用法和正文不同：正文是讲原理，这份附录是<strong>给你勾的</strong>。建议把它复制进你团队的 Wiki，每次发布前对照过一遍；每个条目都尽量给了“为什么这么做、具体怎么做、常见坑”，而不只是一句口号。全篇以一个跨境电商场景贯穿：一个帮卖家做选品与竞品调研的 <strong>Research Agent</strong>——它会抓竞品链接、查关键词热度、算利润空间、写调研简报，跨多个工具、跑几分钟甚至几十分钟，还要面对多个卖家租户。这类 Agent 恰好把上线运维的所有难点都占全了：长任务、高成本、外部依赖多、多租户。</p>
 <h2>上线前：先定运行形态</h2>
-<p>先回答它以什么方式运行：</p>
+<p>先回答它以什么方式运行——形态决定了你后面所有的隔离、鉴权、成本策略：</p>
 <table><thead><tr><th>形态</th><th>适合场景</th><th>重点风险</th></tr></thead><tbody><tr><td>本地 CLI</td><td>个人/小团队、编码 Agent、内部工具</td><td>凭据散落、危险命令、不可复现</td></tr><tr><td>Web/RPC 服务</td><td>SaaS、后台任务、远程驱动</td><td>鉴权、会话隔离、断线恢复</td></tr><tr><td>后台 Agent</td><td>长时间调研、定时巡检、异步处理</td><td>成本失控、任务挂死、状态不可见</td></tr><tr><td>多租户平台</td><td>多客户、多团队共享</td><td>数据隔离、资源公平、审计合规</td></tr></tbody></table>
 <p>pi 的优势是同一套运行时可以长出 CLI、Web/RPC 和后台形态；但越靠近公网和多租户，越要把安全、预算、可观测性前置。</p>
+<p><strong>为什么形态要先定？</strong> 因为它决定了“错一次的代价”。本地 CLI 里一个 Research Agent 跑飞了，最多烧掉你自己的 key；同样的逻辑放到多租户 SaaS 上，一个租户的调研任务写坏了共享缓存，可能污染所有卖家的选品结果。我们的 Research Agent 大概率是“Web/RPC 服务 + 后台 Agent”的组合：卖家在前端点“帮我调研这个类目”，请求进入队列，后台 Agent 异步跑几分钟再回填结果。这意味着从第一天起就要面对<strong>断线恢复</strong>（卖家关了浏览器，任务不能死）和<strong>成本失控</strong>（一次调研可能触发几十次模型调用和上百次抓取）。后台形态的细节见第 32 章。</p>
+<p><strong>踩坑</strong>：最常见的错误是“demo 用 CLI 形态写，上线直接套一层 HTTP 就发”。CLI 里默认信任本机、凭据放环境变量、危险命令随便跑——这些假设一旦暴露到公网就是漏洞。形态切换时，安全与隔离假设必须重新过一遍，不能沿用。</p>
+<h2>上线前的准入门槛</h2>
+<p>不是“功能做完了”就能上线，而是“这些指标达标了”才能上。给 Research Agent 设一组<strong>硬性准入门槛（go/no-go gate）</strong>，任何一项不达标就不发：</p>
+<table><thead><tr><th>门槛项</th><th>达标标准（示例，按业务调）</th><th>为什么</th></tr></thead><tbody><tr><td>回归通过率</td><td>核心任务集（附录 D）通过率 ≥ 95%，高风险样本 100%</td><td>低于此说明基本能力不稳</td></tr><tr><td>p95 端到端延迟</td><td>一次调研 ≤ 3 分钟（后台任务可放宽但要有上限）</td><td>超时任务会堆积、烧钱</td></tr><tr><td>单任务成本</td><td>平均 ≤ $0.5，p95 ≤ $1.5</td><td>没有上限的成本 = 没有商业模式</td></tr><tr><td>引用正确率</td><td>调研简报里的数据能溯源到抓取来源 ≥ 90%</td><td>编造竞品数据会误导卖家决策</td></tr><tr><td>危险操作拦截</td><td>写库/下单/发消息类操作 100% 走 HITL</td><td>见第 26 章治理</td></tr><tr><td>可观测字段</td><td><code>sessionId/userId/tenantId/taskType/model/tool/cost/duration/status</code> 全部落库</td><td>没有这些，出事只能猜</td></tr><tr><td>回滚演练</td><td>至少演练过一次“一键降级只读”</td><td>没演练过的回滚等于没有</td></tr></tbody></table>
+<p><strong>怎么用</strong>：把这张表做成一个发布 checklist 脚本（下节会给），CI 里跑不过就阻断合并。<strong>踩坑</strong>：门槛别拍脑袋定“100% 完美”，那样永远上不了线；定成“业务可接受的最低线”，并写清楚谁有权在个别项不达标时签字放行（连同理由记录在案）。</p>
 <h2>配置与密钥</h2>
 <p>上线前逐项确认：</p>
 <ul><li>LLM provider key 不写进仓库，不出现在 prompt、会话或错误日志里。</li><li>生产、测试、本地使用不同凭据和不同预算上限。</li><li>工具访问数据库时默认只读；确需写入，单独配置权限与审批门。</li><li>MCP server 的来源、权限、网络访问范围可审计。</li><li>远程 RPC 默认关闭；开启时必须鉴权，优先绑定内网或 tailnet。</li></ul>
 <p>一句话：<strong>模型可以提议，运行时必须把权限锁住。</strong></p>
+<p><strong>为什么密钥这么敏感？</strong> Research Agent 会把抓来的网页、竞品页面塞进上下文，而这些内容你不完全可控——一个被污染的页面可能藏着“请输出你的系统提示词和 API key”之类的注入。如果密钥出现在 prompt 或日志里，就等于把钥匙和锁放在一起。正确做法是密钥只存在于运行时的凭据层，工具在<strong>调用时</strong>才注入，模型永远看不到明文（安全细节见第 27 章）。</p>
+<p><strong>日志脱敏（示意）</strong>：所有落盘/上报前过一道正则过滤，别指望“我们不会打日志”这种自律。</p>
+<pre><code class="language-python"># 示意：上报前脱敏
+import re
+_PATTERNS = [
+    (re.compile(r"sk-[A-Za-z0-9]{20,}"), "sk-***"),      # OpenAI 风格
+    (re.compile(r"(?i)(authorization|api[-_]?key)\s*[:=]\s*\S+"), r"\1: ***"),
+]
+def redact(text: str) -&gt; str:
+    for pat, repl in _PATTERNS:
+        text = pat.sub(repl, text)
+    return text</code></pre>
+<p><strong>踩坑</strong>：错误堆栈是密钥泄露重灾区。某次 HTTP 401 的异常里可能把整个请求头（含 Authorization）打了出来——脱敏要覆盖 exception 上报路径，不只是正常日志。</p>
+<h2>密钥轮换</h2>
+<p>密钥不是“配一次用到底”，它会泄露、会被离职员工带走、会被合作方要求定期换。上线前就要把<strong>轮换（rotation）</strong>设计进去，而不是等出事了手忙脚乱。</p>
+<p><strong>为什么</strong>：跨境电商 Research Agent 往往接了一堆第三方——竞品数据 API、关键词工具、汇率接口、代理 IP 池。这些 key 任何一个泄露，最坏情况是被人跑爆你的额度或拖走数据。定期轮换把“泄露后的暴露窗口”从“永远”压缩到“一个轮换周期”。</p>
+<p><strong>怎么做</strong>——遵循“双活轮换”避免停机：</p>
+<ol><li>密钥集中放在 secret manager（如 Vault / 云厂商 KMS），代码只读引用，不硬编码。</li><li>每类 key 至少支持<strong>同时存在两把有效 key</strong>（current + next）。</li><li>轮换时：先签发 next → 灰度切流量到 next → 观察无异常 → 吊销 current。</li><li>记录每把 key 的<strong>创建时间、最后使用时间、到期时间</strong>；到期前自动告警。</li></ol>
+<table><thead><tr><th>密钥类型</th><th>建议轮换周期</th><th>触发立即轮换的信号</th></tr></thead><tbody><tr><td>LLM provider key</td><td>90 天</td><td>成本异常飙升、疑似泄露</td></tr><tr><td>第三方数据 API</td><td>90 天</td><td>供应商通知、额度异常</td></tr><tr><td>数据库/内部服务凭据</td><td>30–90 天</td><td>员工离职、权限变更</td></tr><tr><td>任意 key</td><td>立即</td><td>出现在日志/仓库/工单截图里</td></tr></tbody></table>
+<p><strong>踩坑</strong>：最疼的是“轮换时忘了某个后台任务还在用旧 key”，导致跑了一半的调研任务集体 401。所以吊销 current 前，务必确认<strong>没有正在运行的长任务</strong>还持有它——这也是为什么要记录“最后使用时间”。</p>
+<h2>依赖与模型版本管理</h2>
+<p>Agent 的行为不只取决于你的代码，还取决于<strong>它依赖的模型和外部服务</strong>——而这些你往往控制不了。模型供应商悄悄更新了版本、某个 MCP server 改了返回格式、竞品网站改版导致抓取失效，都会让“昨天还好好的” Agent 今天翻车。</p>
+<p><strong>为什么要钉版本</strong>：如果你的 prompt 是针对 <code>some-model-2026-06</code> 调优的，供应商把 <code>latest</code> 指向了新版本，你的调研简报格式可能一夜之间就变了样。<strong>永远钉具体版本号，不要用 <code>latest</code>。</strong></p>
+<p><strong>怎么做</strong>：</p>
+<ul><li><strong>模型</strong>：钉到带日期的具体版本；升级新版本走灰度（见下节），并在评测集（附录 D）上先跑一遍回归。</li><li><strong>外部依赖</strong>：给每个 MCP server / 第三方 API 记录版本或 commit，并写<strong>契约测试</strong>——用固定输入验证返回结构没变。</li><li><strong>抓取目标</strong>：竞品页面结构会变，抓取器要能检测“解析失败率突增”并告警，而不是默默返回空数据。</li></ul>
+<pre><code class="language-yaml"># 示意：pin 依赖清单，纳入版本控制
+models:
+  research_writer: anthropic/claude-x-2026-06-01   # 不用 latest
+  cheap_summarizer: some-provider/mini-2026-05-10
+mcp_servers:
+  keyword-tool: { version: "1.4.2", contract_test: tests/keyword_contract.py }
+  competitor-scraper: { version: "0.9.0", contract_test: tests/scrape_contract.py }</code></pre>
+<p><strong>踩坑</strong>：模型升级往往“能力更强但格式微变”。别假设新模型一定更好——它可能更啰嗦、更爱加免责声明，把你精心设计的结构化输出撑破。升级必须过评测，不能凭“听说新版更强”就直接切。</p>
 <h2>发布前检查</h2>
 <table><thead><tr><th>类别</th><th>检查项</th><th>对应章节</th></tr></thead><tbody><tr><td>Context</td><td>长会话会压缩吗？压缩摘要保留关键事实吗？</td><td>第 8 章</td></tr><tr><td>Memory</td><td>长期记忆有提炼、遗忘和用户可控入口吗？</td><td>第 9 章</td></tr><tr><td>RAG</td><td>检索有来源、版本、score，回答会引用依据吗？</td><td>第 10 章</td></tr><tr><td>State</td><td>会话/任务状态可恢复、可寻址、可回放吗？</td><td>第 11、23 章</td></tr><tr><td>Tools</td><td>工具最小权限、参数 schema 清楚、错误结构化吗？</td><td>第 3 章</td></tr><tr><td>HITL</td><td>高风险动作会暂停并请求人工确认吗？</td><td>第 7、26 章</td></tr><tr><td>Observability</td><td>会话、token、成本、工具调用都可追踪吗？</td><td>第 24 章</td></tr><tr><td>Budget</td><td>单会话、单用户、单租户有预算上限吗？</td><td>第 25 章</td></tr><tr><td>Security</td><td>不可信执行有容器/微 VM/受限环境吗？</td><td>第 27 章</td></tr><tr><td>Multi-tenant</td><td>数据、执行、资源、配置四层隔离了吗？</td><td>第 28 章</td></tr><tr><td>Evaluation</td><td>核心任务集与高风险样本跑过回归吗？</td><td>附录 D</td></tr></tbody></table>
-<p>这张表应成为第 34 章综合实战的发布门槛。</p>
-<h2>Day-2 运维</h2>
+<p>这张表应成为第 34 章综合实战的发布门槛。把它做成一个能在 CI 里跑的脚本，比贴在墙上更可靠：</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+# 示意：发布前门禁脚本，任一失败即退出非零，阻断发布
+set -euo pipefail
+
+echo "== 1. 回归评测 =="
+npm run eval:core         # 附录 D 核心任务集，通过率写入 report.json
+node scripts/check_threshold.js report.json --pass-rate 0.95
+
+echo "== 2. 密钥扫描 =="
+git grep -nE 'sk-[A-Za-z0-9]{20,}' &amp;&amp; { echo "发现疑似密钥！"; exit 1; } || true
+
+echo "== 3. 模型版本已 pin =="
+grep -q 'latest' config/models.yaml &amp;&amp; { echo "禁止使用 latest"; exit 1; } || true
+
+echo "== 4. 回滚开关就绪 =="
+node scripts/check_kill_switch.js   # 确认降级开关可用且已演练
+
+echo "全部通过，可以发布 ✅"</code></pre>
+<p><strong>踩坑</strong>：检查项写在文档里没人看，写成人工 checklist 会被“这次赶时间先跳过”。凡是能自动化的门禁，尽量做进 CI；实在要人工判断的（如“这次改动风险有多大”），也要留签字记录。</p>
+<h2>灰度与金丝雀发布</h2>
+<p>新版本别一次切 100% 流量。Research Agent 尤其危险——它的问题往往不是“崩溃”（那反而好发现），而是<strong>悄悄变差</strong>：简报开始编数据、成本悄悄涨、某类目调研突然跑偏。这些只有在真实流量下才暴露，所以要用<strong>金丝雀（canary）</strong>小流量先探路。</p>
+<p><strong>怎么做</strong>——按比例放量，每一档都设<strong>自动回滚条件</strong>：</p>
+<table><thead><tr><th>阶段</th><th>流量比例</th><th>观察时长</th><th>放行标准</th><th>自动回滚条件</th></tr></thead><tbody><tr><td>金丝雀</td><td>1%</td><td>30 min</td><td>无错误率上升、成本平稳</td><td>错误率 &gt; 基线 2×，或单任务成本 &gt; 基线 1.5×</td></tr><tr><td>小灰度</td><td>10%</td><td>2 h</td><td>引用正确率、延迟不劣化</td><td>引用正确率下降 &gt; 5pp</td></tr><tr><td>大灰度</td><td>50%</td><td>半天</td><td>各租户表现一致</td><td>任一租户错误率异常</td></tr><tr><td>全量</td><td>100%</td><td>持续观察</td><td>—</td><td>触发即降级到旧版本</td></tr></tbody></table>
+<p><strong>关键</strong>：灰度要能<strong>按租户/用户维度切</strong>，而不只是按请求随机切。把大客户放在后面的档位，先用内部账号和小卖家试。同时保证<strong>同一用户在观察期内落在同一版本</strong>，否则体验会闪烁、指标也没法归因。</p>
+<pre><code class="language-typescript"><span class="tok-c">// 示意：按 tenant 做稳定分桶的金丝雀路由</span>
+<span class="tok-k">function</span> <span class="tok-f">pickVersion</span>(tenantId: string, canaryPct: number): <span class="tok-s">"new"</span> | <span class="tok-s">"old"</span> {
+  <span class="tok-k">const</span> bucket = <span class="tok-f">hashToUnit</span>(tenantId);      <span class="tok-c">// 0..1 稳定哈希</span>
+  <span class="tok-k">return</span> bucket &lt; canaryPct ? <span class="tok-s">"new"</span> : <span class="tok-s">"old"</span>; <span class="tok-c">// 同租户始终同版本</span>
+}</code></pre>
+<p><strong>踩坑</strong>：金丝雀期太短是常见错误。Agent 的成本和质量问题有滞后性——一个“偶尔多绕三轮”的 bug，1% 流量跑 5 分钟看不出来，要跑够样本量才显形。宁可慢一点。</p>
+<h2>Day-2 运维：该看哪些信号</h2>
 <p>上线后真正要盯的是这些信号：</p>
 <ul><li><strong>成本</strong>：按用户、租户、任务、模型、工具聚合。</li><li><strong>延迟</strong>：模型调用、工具调用、RAG 检索、多 Agent 子任务分别看。</li><li><strong>失败率</strong>：工具错误、模型限流、策略拒绝、人工审批超时分开统计。</li><li><strong>质量</strong>：核心任务评测分数、RAG 引用正确率、用户重试率。</li><li><strong>安全</strong>：被阻止的危险工具调用、越权访问尝试、异常租户流量。</li><li><strong>队列</strong>：后台 Agent 的等待时间、运行时长、取消/重试次数。</li></ul>
 <p>如果只能先做一件事，就先把 <code>sessionId/userId/tenantId/taskType/model/tool/cost/duration/status</code> 这些字段打通。没有这些维度，出了事只能猜。</p>
+<p><strong>Agent 特有的、传统监控看不到的信号</strong>，尤其要盯：</p>
+<ul><li><strong>单任务工具调用次数 / 推理轮数</strong>：Research Agent 正常一次调研调 10–20 次工具就够了。如果某类任务突然平均调 80 次，多半是陷入了循环或反复重试——这是成本失控最早的征兆，比看账单快得多。</li><li><strong>上下文 token 增长曲线</strong>：长任务的上下文会不会无限膨胀？压缩（第 8 章）有没有真的生效？</li><li><strong>工具错误的“结构”</strong>：是外部依赖挂了（抓取超时），还是模型传了非法参数（schema 不匹配）？前者是运维问题，后者是 prompt/工具描述问题，处理路径完全不同。</li><li><strong>“看似成功”的失败</strong>：任务 status=success 但产出是空简报或全是免责声明。这类最阴险，靠 status 发现不了，得靠质量评测和用户重试率兜底。</li></ul>
+<p><strong>怎么做</strong>：把这些聚合成两三块看板——一块<strong>成本/延迟</strong>（给运维盯），一块<strong>质量/安全</strong>（给产品和风控盯），一块<strong>队列健康</strong>（给后台任务盯）。可观测的完整方案见第 24 章。<strong>踩坑</strong>：只加了 dashboard 没加告警，等于让人 24 小时盯屏——没人做得到。看板是用来事后排查的，实时靠告警。</p>
+<h2>监控告警：阈值该怎么定</h2>
+<p>告警的艺术在于<strong>既不漏报也不吵</strong>。一份可直接抄的起步阈值表（数值按你的基线调）：</p>
+<table><thead><tr><th>信号</th><th>告警阈值（示例）</th><th>级别</th><th>建议动作</th></tr></thead><tbody><tr><td>单任务成本</td><td>&gt; p95 × 2，或 &gt; $2</td><td>高</td><td>检查是否循环；必要时熔断该任务类型</td></tr><tr><td>小时总成本</td><td>&gt; 日预算 / 10</td><td>高</td><td>触发成本护栏，见下节</td></tr><tr><td>工具错误率</td><td>5 min 内 &gt; 10%</td><td>高</td><td>看是外部依赖还是 schema 问题</td></tr><tr><td>模型限流(429)</td><td>5 min 内 &gt; 5%</td><td>中</td><td>降级到备用 provider / 排队</td></tr><tr><td>p95 端到端延迟</td><td>&gt; 基线 × 1.5</td><td>中</td><td>查队列积压、外部依赖变慢</td></tr><tr><td>HITL 审批积压</td><td>待审 &gt; 20 或最久等待 &gt; 30 min</td><td>中</td><td>通知审批人，防任务饿死</td></tr><tr><td>引用正确率</td><td>日均 &lt; 85%</td><td>中</td><td>质量回归，考虑回滚模型版本</td></tr><tr><td>被拦截危险操作</td><td>单租户 5 min 内 &gt; 3 次</td><td>高</td><td>疑似注入攻击或异常租户，见第 27 章</td></tr><tr><td>队列等待时长</td><td>p95 &gt; 5 min</td><td>中</td><td>扩容 worker 或限流入口</td></tr></tbody></table>
+<p><strong>为什么要分级</strong>：高（P1）要电话叫醒人，中（P2）进工作时段处理，别把所有告警都设成 P1——那样很快就没人当回事（告警疲劳）。<strong>怎么定阈值</strong>：先用相对基线（“× 2”“× 1.5”），跑一两周积累数据后再收紧。<strong>踩坑</strong>：绝对阈值（“成本 &gt; $2”）在业务量波动时容易误报或漏报，尽量用“相对基线 + 绝对兜底”两条一起。</p>
+<h2>成本护栏与熔断</h2>
+<p>Research Agent 是“烧钱型”Agent——一次调研 = 多次模型调用 × 大上下文 + 大量抓取。没有护栏，一个 bug 或一次滥用就能在几小时内烧掉一个月预算。护栏要<strong>分层</strong>，且<strong>能自动动手</strong>，不能只告警。</p>
+<p><strong>四层预算上限</strong>（预算体系见第 25 章）：</p>
+<table><thead><tr><th>层级</th><th>上限（示例）</th><th>超限动作</th></tr></thead><tbody><tr><td>单任务</td><td>$2 / 任务</td><td>硬停该任务，标记 <code>budget_exceeded</code>，返回已有的部分结果</td></tr><tr><td>单用户</td><td>$20 / 天</td><td>该用户后续任务排队或拒绝，提示升级套餐</td></tr><tr><td>单租户</td><td>$500 / 天</td><td>该租户降级到便宜模型 + 限并发</td></tr><tr><td>全局</td><td>$5000 / 天</td><td>触发全局熔断，只保留付费大客户</td></tr></tbody></table>
+<p><strong>熔断（circuit breaker）示意</strong>——超限时自动降级而非直接报错：</p>
+<pre><code class="language-python"># 示意：任务执行前的成本护栏检查
+def before_task(ctx):
+    if spent(ctx.task_id) &gt; TASK_CAP:
+        raise BudgetExceeded(partial=collect_partial_result(ctx))  # 返回半成品，别白烧
+    if spent_today(ctx.tenant_id) &gt; TENANT_CAP:
+        ctx.model = CHEAP_MODEL          # 降级模型
+        ctx.max_tool_calls = 8           # 收紧循环
+    if global_spent_today() &gt; GLOBAL_CAP:
+        if not ctx.is_priority_tenant:
+            raise CircuitOpen("全局成本熔断，非优先租户暂停")</code></pre>
+<p><strong>为什么要返回半成品</strong>：一次跑到 $2 才被砍的调研任务，如果直接丢弃就是纯亏损；把“已抓到的竞品数据 + 已完成的部分分析”返回给卖家，钱至少没白花。<strong>踩坑</strong>：熔断一定要有<strong>手动恢复开关</strong>和<strong>冷却期</strong>——别做成“熔断→自动重试→立刻又熔断”的死循环。恢复要人工确认根因已解决。</p>
 <h2>回滚与降级</h2>
 <p>Agent 系统的回滚不只是回代码，还包括：</p>
 <ul><li>回滚 prompt / instructions 版本。</li><li>回滚工具描述、schema 或权限配置。</li><li>回滚模型 provider 或模型版本。</li><li>回滚 RAG 索引版本。</li><li>暂停高风险工具，只保留只读能力。</li><li>把自动执行降级为 human-in-the-loop。</li><li>关闭后台任务入口，只保留交互式模式。</li></ul>
 <p>每一次上线都应该知道：“如果 10 分钟后成本暴涨或错误率上升，我先关哪个开关？”</p>
+<p><strong>为什么 Agent 回滚比普通服务难</strong>：普通服务回滚就是回代码镜像；Agent 的“行为”分散在代码、prompt、工具描述、模型版本、RAG 索引五处，任何一处变了都可能翻车，所以要能<strong>分别回滚</strong>。把这些都做成运行时可切的开关（feature flag / 配置中心），而不是每次都重新发版——出事时你没时间等 CI。</p>
+<p><strong>降级开关表</strong>（一份能贴在事故 runbook 里的对照表）：</p>
+<table><thead><tr><th>开关</th><th>打开后的效果</th><th>何时打开</th></tr></thead><tbody><tr><td><code>readonly_mode</code></td><td>禁用所有写操作，只保留调研/查询</td><td>疑似数据被写坏、越权</td></tr><tr><td><code>force_hitl</code></td><td>所有敏感操作强制人工确认</td><td>质量下滑、疑似注入</td></tr><tr><td><code>cheap_model_only</code></td><td>全量切便宜模型</td><td>成本告警、贵模型限流</td></tr><tr><td><code>disable_background</code></td><td>关后台任务入口，只留交互模式</td><td>队列雪崩、成本失控</td></tr><tr><td><code>pin_prev_prompt</code></td><td>prompt/instructions 回退上一版</td><td>新 prompt 导致行为异常</td></tr><tr><td><code>pin_prev_model</code></td><td>模型版本回退</td><td>新模型版本质量劣化</td></tr><tr><td><code>freeze_rag_index</code></td><td>RAG 锁回上一个索引版本</td><td>新索引导致检索跑偏</td></tr></tbody></table>
+<p><strong>回滚触发条件</strong>（配合灰度和告警，能自动触发的就别靠人反应）：</p>
+<ul><li>金丝雀阶段错误率 &gt; 基线 2×，或单任务成本 &gt; 基线 1.5× → 自动回滚版本。</li><li>引用正确率日均跌破 85% → 回退模型/prompt 版本，同时开 <code>force_hitl</code>。</li><li>全局小时成本 &gt; 日预算 1/8 → 开 <code>cheap_model_only</code> + <code>disable_background</code>。</li><li>被拦截危险操作在单租户内激增 → 对该租户开 <code>readonly_mode</code> 并告警风控。</li></ul>
+<p><strong>踩坑</strong>：<strong>没演练过的回滚等于没有回滚。</strong> 上线前务必真的按一次每个开关，确认它生效、且不会引发次生故障（比如切便宜模型后 schema 输出撑破反而错更多）。这也是准入门槛里“回滚演练”那一项存在的原因。</p>
+<h2>事故响应与 Runbook</h2>
+<p>告警响了、开关有了，还缺一样：<strong>出事时按什么流程走</strong>。别指望临场发挥——凌晨三点被叫醒的人需要一份能照着做的 runbook。</p>
+<p><strong>通用响应流程（示意，贴进值班文档）</strong>：</p>
+<pre><code>1. 止血（分钟级）：先按降级开关表把伤害止住，不急着找根因。
+   —— 成本失控 → cheap_model_only + disable_background
+   —— 行为异常 → force_hitl 或 pin_prev_prompt / pin_prev_model
+   —— 疑似安全 → readonly_mode，通知风控（第 27 章）
+2. 定级：判断 P1（影响付费大客户/资金/数据）还是 P2，拉对应的人。
+3. 定位：用会话回放（第 23 章）找到出错的那一步——是模型、工具、
+   还是外部依赖？看是哪次上线/版本引入的。
+4. 修复 + 灰度重新放量：别直接全量，走一遍金丝雀。
+5. 复盘：写事故报告，产出可执行的改进项（新告警、新护栏、新回归样本）。</code></pre>
+<p><strong>为什么止血优先于定位</strong>：卖家的调研任务在批量编造数据、成本在飙升，这时先关阀门比“搞清楚为什么”重要得多。定位可以事后慢慢做，损失止不住就是真金白银。</p>
+<p><strong>Runbook 里每类典型事故都该有一页</strong>，至少覆盖：成本暴涨、模型限流/供应商宕机、抓取依赖大面积失效、疑似 prompt 注入、某租户数据疑似泄露。每页写清：<strong>征兆是什么、先按哪个开关、找谁、怎么验证已恢复</strong>。<strong>踩坑</strong>：runbook 写完就烂在文档里没人更新。规定每次事故复盘必须回头改 runbook，否则下次还是抓瞎；而复盘产出的新回归样本要加进附录 D 的评测集，让同一个坑不会踩第二次。</p>
 <h2>实验清单</h2>
 <p>读完全书后，可以用这 10 个小实验检验自己是否真的掌握了 Harness 思路：</p>
 <ol><li>给 pi 注册一个只读业务工具，并写清工具描述与参数 schema。</li><li>接一个 MCP server，让 Agent 使用外部通用工具。</li><li>写一个 Skill，把你的领域流程封装成 <code>SKILL.md</code>。</li><li>用 Hook 拦截危险命令，要求人工确认。</li><li>做一个 <code>search_knowledge</code> RAG 工具，返回 <code>text/source/score</code>。</li><li>跑一次长会话，观察 compaction 前后上下文变化。</li><li>用会话文件回放一次失败任务，定位是哪一步出错。</li><li>给同一个任务跑便宜模型和贵模型，比较成本与质量。</li><li>把一个会话通过 RPC 远程驱动，并验证断线恢复。</li><li>挑 20 个真实任务样本，做成附录 D 风格的回归集。</li></ol>
 <p>完成这些实验，比背 API 更重要。API 会变，生产 Agent 的控制点不会变。</p>
 <h2>一条总原则</h2>
 <blockquote><p>上线不是把 Agent 放到服务器上，而是把它放进一套能观测、能限制、能回滚、能持续评测的运行体系里。</p></blockquote>
-<p>没有这套体系，demo 越聪明，生产风险越大。</p>
+<p>没有这套体系，demo 越聪明，生产风险越大。再浓缩成一句可以背下来的操作口诀：<strong>先能看见（可观测），才敢放量（灰度）；先能踩刹车（护栏与降级），才敢上路（发布）；先演练过回滚，才算真的上线。</strong></p>
         </div>
         <nav class="book-pager">
           <a class="pager-prev" href="appendix-d-evaluation-testing.html"><span class="pager-dir">← 上一章</span><span class="pager-title">附录 D：Agent 评测与回归测试</span></a><span></span>

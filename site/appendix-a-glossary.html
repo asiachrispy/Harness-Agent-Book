@@ -93,6 +93,19 @@
 <p><strong>上下文工程（Context Engineering）</strong> 在有限窗口里编排出“最有用的信息组合”的艺术。（第 8 章）</p>
 <p><strong>策略治理（Policy Governance）</strong> 定义 Agent 能/不能做什么并可审计：规则 + 执行点 + 审计。（第 26 章）</p>
 <p><strong>Token 预算控制</strong> 把成本当一等约束，把预算检查嵌进循环，多层设限。（第 25 章）</p>
+<h2>易混概念辨析</h2>
+<p>术语单独看都懂，放一起就容易混。下面几组是读者最常搞混的，用对比表钉清楚。</p>
+<h3>Storage / Memory / State / Context：四个“存东西的地方”</h3>
+<p>这四个词都和“记住什么”有关，但管的东西、活多久完全不同。一句话记忆：<strong>Storage 记「聊过什么」、Memory 记「用户是谁」、State 记「进行到哪」、Context 记「这次额外参考什么」。</strong></p>
+<table><thead><tr><th>概念</th><th>存什么</th><th>生命周期</th><th>典型例子</th><th>主书对应</th></tr></thead><tbody><tr><td><strong>Storage（存储）</strong></td><td>会话记录、会话状态</td><td>可持久化，程序重启后仍在</td><td>聊天历史、session 数据</td><td>第 9、11 章</td></tr><tr><td><strong>Memory（记忆）</strong></td><td>用户的长期偏好和事实</td><td>可持久化，跨会话使用</td><td>用户名、语言偏好、常用技术栈</td><td>第 9 章</td></tr><tr><td><strong>State（状态）</strong></td><td>当前会话里正在变化的数据</td><td>随会话变化，会话结束多失效</td><td>当前步骤、计数器、表单进度</td><td>第 8、11 章</td></tr><tr><td><strong>Context（上下文）</strong></td><td>本次运行临时注入的外部资料</td><td>通常只对这一次调用有效</td><td>当前新闻、用户权限、临时配置</td><td>第 8 章</td></tr></tbody></table>
+<p>容易踩的判断：</p>
+<ul><li>“用户喜欢简短回答” → <strong>Memory</strong>（长期偏好，跨会话都成立）。</li><li>“购物车里现在有 3 件商品” → <strong>State</strong>（本次会话内在变，会结束就没了）。</li><li>“这次运行时查到的最新汇率” → <strong>Context</strong>（临时注入，用完即弃）。</li><li>“上周五那次对话说了什么” → <strong>Storage</strong>（持久化的历史记录，能翻回来）。</li></ul>
+<h3>Tools / Knowledge / Memory：三种“给 Agent 补充能力”的方式</h3>
+<table><thead><tr><th>概念</th><th>作用</th><th>数据来源</th><th>是否主动行动</th><th>主书对应</th></tr></thead><tbody><tr><td><strong>Tools（工具）</strong></td><td>让 Agent 调用外部能力去“做事”</td><td>函数、API、工具包</td><td>是，模型主动调</td><td>第 3 章</td></tr><tr><td><strong>Knowledge（知识库）</strong></td><td>让 Agent 检索外部资料再回答</td><td>文档、网页、数据库片段</td><td>否，主要用于检索</td><td>第 10 章</td></tr><tr><td><strong>Memory（记忆）</strong></td><td>让 Agent 记住用户信息以个性化</td><td>从对话中提炼的偏好与事实</td><td>否，主要用于个性化</td><td>第 9 章</td></tr></tbody></table>
+<p>一句话区分：<strong>搜网页是 Tool（要主动调）、查公司文档是 Knowledge（先检索）、“用户偏好短答案”是 Memory（长期个性化）。</strong></p>
+<h3>Description / Instructions / Context：三层提示词</h3>
+<table><thead><tr><th>概念</th><th>更像什么</th><th>应该写什么</th><th>主书对应</th></tr></thead><tbody><tr><td><strong>Description（角色描述）</strong></td><td>你是谁</td><td>身份、领域、能力边界（稳定，少改）</td><td>第 3 章</td></tr><tr><td><strong>Instructions（行为指令）</strong></td><td>你做事的规则</td><td>输出格式、工具使用原则、安全边界（可版本化、可测试）</td><td>第 3 章</td></tr><tr><td><strong>Context（运行时上下文）</strong></td><td>这次的已知事实</td><td>当前用户、会话状态、检索结果（短命，用完即弃）</td><td>第 3、8 章</td></tr></tbody></table>
+<p>实践原则：<strong>稳定的身份放 Description、稳定的规则放 Instructions、每次都变的信息放 Context</strong>——别把“本轮才有效”的事实误写成“永久规则”。</p>
         </div>
         <nav class="book-pager">
           <a class="pager-prev" href="ch42-agno-full-build.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 42 章 · Agno 综合实战：Research Agent</span></a><a class="pager-next" href="appendix-b-pattern-guide.html"><span class="pager-dir">下一章 →</span><span class="pager-title">附录 B：模式选择指南</span></a>

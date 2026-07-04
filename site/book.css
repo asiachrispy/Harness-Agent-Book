@@ -24,6 +24,8 @@ body {
   background: linear-gradient(180deg, #fbfbff 0%, #ffffff 26rem), #ffffff;
 }
 
+a, a:hover, a:focus { text-decoration: none; }
+
 .hero-grad {
   background: linear-gradient(283.01deg, #834CD6 8.03%, #9546E2 34.85%, #B935D9 100%);
 }
@@ -70,6 +72,67 @@ body {
   box-shadow: 0 10px 24px -12px rgba(107, 70, 193, .5); transition: opacity .2s ease;
 }
 .nav-cta:hover { opacity: .95; }
+
+/* ---- 顶部 Books 下拉（与 Agents 同交互） ---- */
+.nav-dropdown { position: relative; }
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #4b5563;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.nav-dropdown-trigger:hover,
+.nav-dropdown:focus-within .nav-dropdown-trigger { color: var(--brand); }
+.nav-dropdown-trigger.is-active { color: var(--brand); font-weight: 600; }
+.nav-dropdown-chevron { width: .875rem; height: .875rem; opacity: .5; }
+.nav-dropdown-panel {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 50;
+  padding-top: .5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.nav-dropdown:hover .nav-dropdown-panel,
+.nav-dropdown:focus-within .nav-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-dropdown-menu {
+  min-width: 15.5rem;
+  padding: .5rem 0;
+  border: 1px solid rgba(237, 233, 254, .8);
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 20px 50px -24px rgba(91, 33, 182, .35);
+}
+.nav-dropdown-menu a {
+  display: block;
+  margin: 0 .25rem;
+  padding: .65rem 1rem;
+  border-radius: .5rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.nav-dropdown-menu a:hover { background: var(--brand-soft); color: var(--brand-strong); }
+.nav-dropdown-menu a.is-active { background: var(--brand-soft); }
+.nav-dropdown-item-title { display: block; font-weight: 700; line-height: 1.35; }
+.nav-dropdown-item-desc { display: block; margin-top: .15rem; color: var(--muted); font-size: .75rem; font-weight: 500; line-height: 1.4; }
 
 /* ---- 书籍布局：左侧栏 + 阅读区 ---- */
 .book-layout {
@@ -160,7 +223,7 @@ body {
   font-weight: 800;
 }
 .book-breadcrumb a { color: var(--brand-strong); text-decoration: none; }
-.book-breadcrumb a:hover { text-decoration: underline; }
+.book-breadcrumb a:hover { color: var(--brand); }
 .book-breadcrumb .sep { color: var(--line); }
 
 .book-body { color: #374151; font-size: 1.05rem; line-height: 1.95; }
@@ -189,7 +252,8 @@ body {
   font-weight: 700;
 }
 .book-body p { margin: 1.05rem 0; }
-.book-body a { color: var(--brand-strong); text-decoration: underline; text-underline-offset: 2px; }
+.book-body a { color: var(--brand-strong); text-decoration: none; font-weight: 600; }
+.book-body a:hover { color: var(--brand); }
 
 .book-body ul, .book-body ol { margin: 1.25rem 0; padding-left: 1.4rem; }
 .book-body ul { list-style: none; padding-left: 0; }
@@ -336,8 +400,8 @@ body {
   font-weight: 700;
 }
 .book-meta-val { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
-.book-meta-val a { color: var(--brand-strong); text-decoration: none; }
-.book-meta-val a:hover { text-decoration: underline; }
+.book-meta-val a { color: var(--brand-strong); text-decoration: none; font-weight: 600; }
+.book-meta-val a:hover { color: var(--brand); }
 
 .book-parts-grid { display: grid; gap: 1rem; margin: 1.5rem 0; }
 .book-part-card {
