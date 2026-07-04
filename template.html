@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PAGE_TITLE}} | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="{{PAGE_DESC}}" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="{{PAGE_TITLE}} | Harness Agent" />
+  <meta property="og:description" content="{{PAGE_DESC}}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{{PAGE_URL}}" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="{{PAGE_URL}}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v={{CSS_VER}}" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        {{SIDEBAR}}
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        {{BREADCRUMB}}
+        <div class="article-body book-body">
+          {{CONTENT}}
+        </div>
+        <nav class="book-pager">
+          {{PAGER}}
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

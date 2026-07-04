@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 6 章 · Skills 技能系统 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="Agent Skills 标准与 pi 的按需加载技能" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 6 章 · Skills 技能系统 | Harness Agent" />
+  <meta property="og:description" content="Agent Skills 标准与 pi 的按需加载技能" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch06-skills.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch06-skills.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html" class="is-current"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 2 · 工具与扩展</span></div>
+        <div class="article-body book-body">
+          <h1>第 6 章 · Skills 技能系统</h1>
+<h2>工具越加越多，Agent 反而变笨了</h2>
+<p>那个卖家的 Agent 越来越能干：会查销量、查竞品、读 GitHub、发通知、操作表格……工具一个个加上去，某天他发现——<strong>Agent 变笨了</strong>。</p>
+<p>原因藏在一个容易忽略的地方。每个工具的说明、参数格式、使用示例，都得塞进模型的上下文里。工具一多，问题就来了：</p>
+<ul><li>上下文被几十个工具的说明撑得老长，每次调用都在为它们烧 token。</li><li>模型面对满屏工具，反而挑花了眼，该用 A 时用了 B，选择质量下降。</li><li>大部分工具在某次具体任务里根本用不上，却始终占着位置。</li></ul>
+<p>这就像新员工第一天上班，你把公司<strong>所有部门</strong>的操作手册全堆在他桌上。他需要的不是“全部手册常备手边”，而是“用到哪本时，能找到那本”。</p>
+<h2>模式：把能力打包成“按需加载”的技能</h2>
+<p><strong>Skills（技能）</strong> 就是这个思路：把一个完整的能力——包括<strong>说明、工作流步骤、辅助脚本、参考资料</strong>——打包成一个自包含的单元，平时不占上下文，<strong>只有任务需要时才加载进来</strong>。</p>
+<p>一个技能通常分两层：</p>
+<ul><li><strong>简介（始终可见）</strong>：这个技能是什么、什么时候该用它。这部分很短，一直摆在模型眼前，供它判断“要不要加载”。</li><li><strong>正文（按需加载）</strong>：详细的步骤、注意事项、最佳实践、附带的脚本和模板。只有技能被激活后，这些才进入上下文。</li></ul>
+<p>于是模型的决策变成了两层：先扫一眼简短的技能清单（“哦，我有一个‘导出合规报告’的技能”），判断当前任务用不用得上；用得上，才把完整内容拉进来。<strong>上下文从“全部常备”变成了“按需调取”</strong>——这就从根上解决了上面那个“工具越多越笨”的问题。</p>
+<h2>用 pi 实现：Agent Skills 标准</h2>
+<p>pi 实现了 <a href="https://agentskills.io/specification">Agent Skills 标准</a>——这是一个<strong>跨工具通用</strong>的技能格式（Claude Code 等也遵循）。这意味着你写的技能可以在支持该标准的不同 Agent 之间复用。</p>
+<p>一个技能就是一个目录，核心是一份 <code>SKILL.md</code>：</p>
+<pre><code>.pi/skills/export-compliance-report/
+  SKILL.md          ← 技能定义（简介 + 正文）
+  scripts/
+    export.py       ← 辅助脚本
+  templates/
+    report.html     ← 参考模板</code></pre>
+<p><code>SKILL.md</code> 长这样，注意开头那段 frontmatter：</p>
+<pre><code class="language-markdown">---
+name: export-compliance-report
+description: 把销售数据导出为符合欧盟 VAT 要求的合规报告。当用户要求"导出/生成合规报告、VAT 报告"时使用。
+---
+
+# 导出合规报告
+
+## 步骤
+1. 用 query_sales 工具拉取指定季度的销售数据
+2. 运行 scripts/export.py 生成报告
+3. 用 templates/report.html 作为版式模板
+4. 把生成的文件路径返回给用户
+
+## 注意
+- 金额一律保留两位小数，币种标注 EUR
+- 缺失税号的订单要单独列出提醒</code></pre>
+<p>关键全在 frontmatter 的 <strong><code>description</code></strong>：它始终对模型可见，是模型判断“要不要加载这个技能”的唯一依据。所以它必须写清<strong>触发条件</strong>——“当用户要求导出合规报告时使用”。而正文里的详细步骤，只有技能被激活后才进上下文，平时一分钱 token 不花。</p>
+<p>pi 里技能放两个位置都会被自动发现：<code>~/.pi/agent/skills/</code>（全局，所有项目可用）和 <code>.pi/skills/</code>（项目内，随仓库走）。</p>
+<h2>Skills 和 Tools 到底差在哪</h2>
+<p>这是最容易混的地方，一句话钉死：</p>
+<blockquote><p><strong>Tool 是一个“动作”，Skill 是一套“工作流 + 知识”。</strong></p></blockquote>
+<table><thead><tr><th></th><th>Tool（工具）</th><th>Skill（技能）</th></tr></thead><tbody><tr><td>粒度</td><td>单个原子操作</td><td>一整套流程 + 说明 + 资源</td></tr><tr><td>加载</td><td>注册后常驻上下文</td><td>按需加载，平时只留一行简介</td></tr><tr><td>内容</td><td>一个可执行函数</td><td>Markdown 指南 + 脚本 + 模板</td></tr><tr><td>例子</td><td><code>query_sales</code>、<code>send_slack</code></td><td>“如何做竞品调研”、“如何出合规报告”</td></tr></tbody></table>
+<p>它们不是二选一，而是互补：技能的工作流里，往往会<strong>调用</strong>若干工具。技能负责“怎么组织这些动作、按什么步骤、注意什么”，工具负责“每个动作具体怎么执行”。上面那个合规报告技能，第一步就用到了第 3 章的 <code>query_sales</code> 工具。</p>
+<h2>动手看看</h2>
+<p>pi 自带一个 <code>dev-browser</code> 技能（第 30 章会用到），是很好的真实范本——它把“如何驱动浏览器做开发调试”的整套工作流打包成了一个技能。找到它的 <code>SKILL.md</code>，重点看两处：它的 <code>description</code> 怎么写触发条件；正文怎么把一系列浏览器操作组织成清晰的步骤。仿照它，你就能给自己的领域方法论写技能了。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：description 写不清触发条件。</strong></p>
+<ul><li>现象：技能明明该用，模型却没加载。</li><li>原因：简介没说清“什么时候用它”。</li><li>对策：在 description 里明确“当用户要做 X 时使用”，把触发场景说透。</li></ul>
+<p><strong>坑二：把技能写成工具。</strong></p>
+<ul><li>现象：一个“技能”里只有一个动作。</li><li>原因：混淆了技能与工具的粒度。</li><li>对策：技能要包含流程和知识，单个动作用工具。</li></ul>
+<p><strong>坑三：正文塞太多无关内容。</strong></p>
+<ul><li>现象：技能一加载就占掉大量上下文。</li><li>原因：正文没聚焦，堆了太多参考资料。</li><li>对策：正文只留真正需要的步骤和注意点，参考资料拆成附件。</li></ul>
+<p><strong>坑四：忘了技能可以调工具。</strong></p>
+<ul><li>现象：在技能里重复描述工具已有的能力。</li><li>原因：没分清“编排”和“执行”的职责。</li><li>对策：技能负责编排，具体动作交给工具，别重复。</li></ul>
+<h2>对比：其他框架</h2>
+<p>“按需加载能力包”这个一等概念，各家成熟度不一：</p>
+<table><thead><tr><th>框架</th><th>有无“按需加载技能”机制</th><th>说明</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>无原生概念</td><td>用<strong>子图</strong>或工具分组近似，加载逻辑自己设计</td></tr><tr><td><strong>CrewAI</strong></td><td>无一等机制</td><td>靠给角色配“任务 + 工具集”近似</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>无内建技能系统</strong></td><td>需自己实现“按任务动态加载指令/工具”</td></tr><tr><td><strong>Agno</strong></td><td>部分近似</td><td>用 Knowledge + Toolkit 组合，加载模型与标准不同</td></tr><tr><td><strong>pi</strong></td><td>遵循 <strong>Agent Skills 标准</strong></td><td>含 <code>SKILL.md</code> 的自包含目录，可跨工具复用</td></tr></tbody></table>
+<p>Agent Skills 之所以正在成为标准，是因为它解决的是<strong>上下文经济学</strong>问题——如何在有限窗口里，只加载当下真正需要的能力。这是每个想让 Agent 更能干的团队都会撞上的墙。</p>
+<h2>小结</h2>
+<ol><li>工具太多会撑爆上下文、拖垮模型的选择质量；<strong>Skill 用“按需加载”破解</strong>：简介常驻供判断，详细工作流只在需要时加载。</li><li>pi 遵循<strong>跨工具通用的 Agent Skills 标准</strong>，技能是含 <code>SKILL.md</code> 的自包含目录，靠 <code>description</code> 里的触发条件被模型选中。</li><li>记住区别：<strong>Tool 是动作，Skill 是工作流 + 知识</strong>，且技能常常在内部调用工具，二者互补。</li><li>它本质解决的是<strong>上下文经济学</strong>——有限窗口里只放当下该放的能力。</li></ol>
+<p>下一章讲 pi 最有特色的扩展机制——<strong>Hooks 与事件系统</strong>：如何在循环运行时插入你自己的规则和控制。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch05-structured-output.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 5 章 · 结构化输出</span></a><a class="pager-next" href="ch07-hooks-events.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 7 章 · Hooks 与事件系统</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

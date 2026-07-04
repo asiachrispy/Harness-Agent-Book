@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 18 章 · Handoff 机制 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="Agent 之间的任务交接与上下文传递" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 18 章 · Handoff 机制 | Harness Agent" />
+  <meta property="og:description" content="Agent 之间的任务交接与上下文传递" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch18-handoff.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch18-handoff.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html" class="is-current"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 5 · 多 Agent 编排</span></div>
+        <div class="article-body book-body">
+          <h1>第 18 章 · Handoff 机制</h1>
+<h2>一次交接把买家惹火了</h2>
+<p>那个卖家的售后 Swarm 上线没几天，就收到一条差评。复盘对话记录，问题出在一次交接上。</p>
+<p>买家先跟前台 Agent 掰扯了半天：报了订单号、说明了包裹在海关卡了两周、还说自己已经跟物流公司确认过是清关问题。前台一看是物流的事，交给了物流 Agent。结果物流 Agent 上来第一句：“您好，请问您的订单号是多少？遇到了什么问题？”——买家刚说完的一切，它一概不知，等于让人从头再讲一遍。买家当场炸了。</p>
+<p>反过来还有另一种翻车：有次前台图省事，把跟买家的<strong>全部</strong>闲聊记录（包括“今天天气真好”“你们客服态度不错”这类废话）一股脑全塞给了退款 Agent，退款 Agent 被淹在无关信息里，愣是没抓住“买家要退的是哪一件”这个重点。</p>
+<p>一个丢信息、一个塞太多——<strong>交接（Handoff）是多 Agent 协作里最容易出问题的环节</strong>。上一章我们说 Swarm 的灵魂是交接，这一章就把它单独讲透。</p>
+<h2>Handoff 是什么：转移控制权 + 传递恰当的上下文</h2>
+<p>一次好的交接，包含两个动作，缺一不可：</p>
+<ol><li><strong>转移控制权（transfer of control）</strong>：明确宣告“从现在起，由 B 负责了”，A 随之退场。责任清晰——不会两个 Agent 都以为对方在处理（结果都没做），也不会两个都抢着处理（结果重复做）。</li><li><strong>传递恰当的上下文（context passing）</strong>：把 B 需要的信息交给它——<strong>不多不少</strong>。</li></ol>
+<p>第 2 点是精髓，也是那两次翻车的根源：前台交给物流时<strong>传少了</strong>（丢了订单号和清关信息），交给退款时<strong>传多了</strong>（塞进一堆废话）。恰当，是一门分寸的艺术。</p>
+<h2>上下文传递的三种粒度</h2>
+<p>到底传多少？有三种粒度，各有取舍，选对了交接就成功了一大半：</p>
+<ul><li><strong>全量传递（full context）</strong>：把 A 的完整对话历史原样交给 B。信息最全，一点不丢——但<strong>容易污染</strong>（B 被无关内容淹没，就像退款 Agent 那次），而且历史越长越贵。适合交接双方职责高度连续、上下文都相关的场景。</li><li><strong>摘要传递（summary）</strong>：让 A 把整个过程总结成一段“交接说明”交给 B——现状如何、已做了什么、接下来要注意什么。这通常是<strong>最佳平衡</strong>：干净、聚焦、又不丢关键信息。前台那次要是给物流 Agent 一句“买家订单 #12345，包裹海关卡两周，买家已确认是清关问题，需协助催办”，就不会翻车。</li><li><strong>结构化传递（structured）</strong>：只传关键字段——用户 ID、问题类型、已确认的事实、待办项。最干净、最省，下游解析也最省事——但要求交接内容能被结构化成固定字段，不是所有场景都做得到。</li></ul>
+<p>一个好记的类比：<strong>好的交接像医院的“交班”</strong>。护士换班时，不会把病人厚厚一摞病历原样甩给接班的人，而是给一份“重点交班记录”——病人现状、已经做了什么处置、接下来要盯什么。摘要传递，就是给 Agent 之间做一份这样的交班记录。</p>
+<h2>用 pi 实现：可寻址会话让交接自然</h2>
+<p>回顾第 11 章，pi 的会话是<strong>结构化、可持久化、可寻址</strong>的——每个会话有自己的 <code>sessionId</code>，能被精确定位、随时取用。这个基础让交接变得顺理成章：交接，本质上就是“把一个会话的控制权，连同一段交接上下文，转移给另一个 Agent”。</p>
+<p>概念上：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：交接 = 转移控制权 + 传递摘要式上下文（而非全量历史）</span>
+<span class="tok-k">async</span> <span class="tok-k">function</span> <span class="tok-f">handoff</span>(fromAgent, toAgent, session) {
+  <span class="tok-c">// 1. 让当前 Agent 生成一段"交班记录"——摘要，而非全量对话</span>
+  <span class="tok-k">const</span> briefing = <span class="tok-k">await</span> fromAgent.<span class="tok-f">summarizeForHandoff</span>(session, {
+    include: [<span class="tok-s">"用户意图"</span>, <span class="tok-s">"订单/账号等关键字段"</span>, <span class="tok-s">"已确认的事实"</span>, <span class="tok-s">"待处理事项"</span>],
+  });
+
+  <span class="tok-c">// 2. 用交班记录初始化目标 Agent 的上下文，正式转移控制权</span>
+  <span class="tok-k">return</span> toAgent.<span class="tok-f">takeOver</span>({ briefing, sessionId: session.id });
+}</code></pre>
+<p>这里 <code>summarizeForHandoff</code> 走的是<strong>摘要传递</strong>，<code>include</code> 里那几项则带上了<strong>结构化</strong>的关键字段——两种粒度混用，既干净又不丢重点。</p>
+<p>因为会话是<strong>可寻址</strong>的（有 <code>sessionId</code>），交接甚至能<strong>跨进程、跨机器</strong>发生：物流 Agent 可以跑在另一台服务器上，前台把 <code>sessionId</code> 和交班记录一发，它就能接手同一个会话。这正好衔接第 23 章的 <strong>RPC 远程驱动</strong>——一个 Agent 把任务交接给另一台机器上的 Agent，底层就是这套可寻址会话 + 远程调用。</p>
+<h2>交接的三种触发方式</h2>
+<p>交接这个动作，可以由不同的角色来发起，对应不同的控制哲学：</p>
+<ul><li><strong>模型主动交接</strong>：Agent 通过“交接工具”（第 17 章的 <code>handoff_to</code>）<strong>自己判断</strong>该交给谁——最灵活，是 Swarm 的做法。适合走向难料的开放场景。</li><li><strong>规则交接</strong>：按<strong>预设规则</strong>路由，比如“消息里含‘退款’关键词就转账务 Agent”“金额超过 1 万转人工”——可预测、好审计，适合结构化场景。</li><li><strong>主管调度</strong>：由<strong>主管 Agent</strong> 统一分派（第 15 章 Supervisor），下属之间不直接交接，都听主管的——中心化控制，最好调试。</li></ul>
+<p>三种方式对应“谁做主”这个老问题的不同答案，而且可以<strong>混用</strong>：比如平时走规则交接（可控），遇到规则覆盖不了的复杂情况，再让模型主动交接（灵活）。</p>
+<h2>动手看看</h2>
+<p>拿前台惹火买家那次交接，动手写三个版本的交接上下文：一个全量（把整段对话贴上）、一个摘要（一句话交班）、一个结构化（订单号 / 问题类型 / 已确认事实 / 待办 四个字段）。然后分别设想接手的物流 Agent 拿到后会怎么反应——哪个版本让它既不用重新问、又不会被废话带偏？</p>
+<p>你多半会得出和本章一样的结论：摘要或结构化最好用。再想一步：什么情况下你会宁可用全量？（提示：当交接双方职责高度连续、几乎所有历史都相关时，摘要反而可能漏掉后面才用得上的细节。）</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：交接丢上下文，接手方从头再问。</strong></p>
+<ul><li>现象：B 接手后让用户重报一遍已经说过的信息，体验割裂。</li><li>原因：交接时传得太少，关键字段没带过去。</li><li>对策：用摘要 + 结构化字段，把接手方必需的信息（意图、关键字段、已确认事实、待办）明确带上。</li></ul>
+<p><strong>坑二：交接传全量，污染下游。</strong></p>
+<ul><li>现象：B 被无关的历史信息淹没，抓不住重点、还更贵。</li><li>原因：图省事直接把完整对话历史甩过去。</li><li>对策：默认用摘要传递；只在双方职责高度连续时才考虑全量。</li></ul>
+<p><strong>坑三：责任不清，活儿悬空或重复。</strong></p>
+<ul><li>现象：交接后两个 Agent 都以为对方在处理（都没做），或都动手（重复做）。</li><li>原因：控制权没有明确转移，缺一个“现在归谁”的清晰标记。</li><li>对策：交接时显式标记控制权归属，A 交出后即退场，同一时刻只有一个 Agent 负责。</li></ul>
+<p><strong>坑四：摘要把关键细节也压没了。</strong></p>
+<ul><li>现象：为了干净，摘要过度精简，把后面才用得上的关键细节丢了。</li><li>原因：摘要时不知道下游到底需要什么，一刀切地压缩。</li><li>对策：按接手方的职责定制摘要的 <code>include</code> 项；拿不准的关键字段用结构化字段原样保留，别揉进摘要。</li></ul>
+<h2>对比：其他框架</h2>
+<p>就“交接时怎么转移控制权、传递多少上下文”这件事：</p>
+<table><thead><tr><th>框架</th><th>Handoff 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>交接就是图里一次<strong>状态转移（边）</strong>，随之流动的 state 就是上下文，传多少由你写进 state</td><td>控制权“轮到哪个节点”由图明确管理，责任不含糊</td></tr><tr><td><strong>CrewAI</strong></td><td>前一任务输出作为后一任务的 <code>context</code> 传入，隐含交接</td><td>粒度偏“整段输出”，摘要式精简得自己做</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>无专门 handoff 原语</strong>，靠“一个 Agent 把另一个当工具/子调用”完成</td><td>传递的是强类型对象，天然契合“结构化传递”</td></tr><tr><td><strong>Agno</strong></td><td>Team 的 route / coordinate 转交成员时携带上下文，框架帮管一部分</td><td>传递粒度由协作模式与成员配置决定</td></tr><tr><td><strong>pi</strong></td><td>基于<strong>可寻址会话</strong>，交接只传一段摘要式“交班记录”，还能跨进程/跨机器</td><td>衔接第 23 章 RPC 远程驱动</td></tr></tbody></table>
+<p>底层都是“<strong>转移控制权 + 传递上下文</strong>”，差别在于框架传的是整段输出、图状态、还是强类型对象；而“<strong>传摘要而非全量</strong>”这门分寸，是各家都要自己把握的。PydanticAI 虽无专门原语，但它的强类型对象恰好天然适合结构化传递，算是“弱在编排、巧在类型”。</p>
+<h2>小结</h2>
+<ol><li><strong>Handoff = 转移控制权（责任清晰、不重不漏）+ 传递恰当上下文（不多不少）</strong>，是多 Agent 协作最易翻车的环节。</li><li>上下文传递有三种粒度：<strong>全量</strong>（全但易污染）、<strong>摘要</strong>（通常最佳平衡）、<strong>结构化</strong>（最干净但要求可结构化）——像医院交班一样传“重点记录”。</li><li>pi 的<strong>可寻址会话</strong>让交接自然，凭 <code>sessionId</code> 甚至能<strong>跨进程、跨机器</strong>交接（衔接第 23 章 RPC）。</li><li>交接可由<strong>模型主动、规则、或主管</strong>触发——对应不同控制哲学，可混用。</li></ol>
+<p>Part 5 到此完整：从编排基础、DAG、Swarm 到 Handoff，多 Agent 协作的核心模式你已经握在手里了。Part 6 我们更进一步，看几种<strong>高级推理</strong>范式——让 Agent（乃至 Agent 群体）去啃更难、更开放的问题。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch17-swarm.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 17 章 · Swarm 模式</span></a><a class="pager-next" href="ch19-tree-of-thoughts.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 19 章 · Tree-of-Thoughts</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

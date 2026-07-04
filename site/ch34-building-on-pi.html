@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 34 章 · Building on the Harness — pi | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="综合实战：给 pi 写一套扩展，做成垂直领域 Agent" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 34 章 · Building on the Harness — pi | Harness Agent" />
+  <meta property="og:description" content="综合实战：给 pi 写一套扩展，做成垂直领域 Agent" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch34-building-on-pi.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch34-building-on-pi.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html" class="is-current"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 9 · 前沿实践</span></div>
+        <div class="article-body book-body">
+          <h1>第 34 章 · Building on the Harness — pi</h1>
+<h2>从“学模式”到“造东西”</h2>
+<p>恭喜你走到这里。全书从那个查竞品价格的卖家开始，一路陪着他：给 Agent 装工具查销量、接 MCP 复用现成能力、用技能封装竞品分析流程、拿扩展加合规门、让多个研究员并行调研再综合成报告、把成本压下来、把它挪到后台自己跑……三十一章，模式一个个铺开。</p>
+<p>现在是把它们<strong>合起来</strong>的时候。这一章不引入任何新概念，只回答一个问题：</p>
+<blockquote><p><strong>当你要真正做一个属于自己的、生产可用的 Agent 时，该怎么把这些模式组装起来？</strong></p></blockquote>
+<p>答案就藏在本书的标题里：<strong>Building on the Harness（在宿主之上构建）</strong>。</p>
+<p>回到书名——《AI Agent：如何构建企业级 Harness 智能体》。走到这里你应该能体会到：所谓“企业级 Harness 智能体”，从来不是某一个模式、某一段代码，而是<strong>把前面三十一章的模式，全部落到同一个 Harness 之上、拼成一个达到企业标准的整体</strong>。这一章，就是那次拼装。</p>
+<h2>核心心法：不要造 harness，要在 harness 上构建</h2>
+<p>这是全书最重要的一条经验，值得单独拎出来：</p>
+<blockquote><p>你几乎永远不该从零造一个 agent harness。那些 ReAct 循环、工具调用、上下文管理、会话持久化、多 provider 适配、compaction……都是又难又琐碎、又不产生业务差异的工程。一个成熟的 harness（如 pi）已经把它们做好了。<strong>你的价值，在于在它之上构建你独有的东西。</strong></p></blockquote>
+<p>那“你独有的东西”是什么？回顾全书，pi 给了你四个清晰的<strong>扩展面（extension surfaces）</strong>——这四个面，就是本章要贯穿到底的主线：</p>
+<ol><li><strong>工具（Tools，第 3 章）</strong>：接入你的业务系统——内部 API、数据库、专有服务。</li><li><strong>技能（Skills，第 6 章）</strong>：封装你的领域工作流——“我们公司怎么做竞品分析”“怎么写合规报告”。</li><li><strong>扩展 / Hooks（Extensions，第 7 章）</strong>：注入你的规则与控制——权限门、审计、检查点、自定义压缩。</li><li><strong>编排（Orchestration，Part 5）</strong>：组合你的多 Agent 协作——研究、辩论、流水线。</li></ol>
+<p><strong>你独有的业务价值，通过这四个面注入 harness；通用的苦活，harness 替你扛。</strong> 这就是心法。剩下的，是看它怎么落地。</p>
+<h2>四个扩展面，各注入什么</h2>
+<p>把四个面拆开看，每个面回答一个不同的问题：</p>
+<ul><li><strong>工具</strong>回答“Agent 能碰到你的哪些系统”。查自家销售库、抓竞品页、下单改价——都是工具。通用能力（网页搜索、文件系统）接 MCP（第 4 章）就行，别自己造。</li><li><strong>技能</strong>回答“Agent 按你的方法论怎么干活”。同样是“做竞品分析”，你公司有自己的口径：看哪些维度、按什么顺序、报告长什么样。把它写进 <code>SKILL.md</code>，Agent 就按你的流程走，而不是每次即兴发挥。</li><li><strong>扩展 / Hooks</strong> 回答“Agent 被你的规则约束到什么程度”。在生命周期点（<code>beforeToolCall</code>、<code>afterModelCall</code>、<code>beforeCompact</code>……）挂上你的逻辑：敏感数据不许外传、每步记账、危险操作要确认、上下文按你的方式压缩。</li><li><strong>编排</strong>回答“多个 Agent 怎么分工协作”。一个研究员扛不动全网竞品，就让多个并行调研（发散）、再由综合 Agent 收敛成一份报告（第 21 章）。</li></ul>
+<p>四个面从“能碰什么”到“怎么干”“受什么约束”“怎么协作”，正好覆盖了一个 Agent 的全部业务个性。而这一切之下的通用运行时，一行都不用你写。</p>
+<h2>用 pi 实现：一次完整的组装</h2>
+<p>把贯穿全书的跨境电商 Research Agent，落成一个真正构建在 pi 之上的产品。注意这段代码只写“你独有的部分”，四个扩展面一一对应：</p>
+<pre><code class="language-ts"><span class="tok-c">// 在 pi 之上构建一个跨境电商竞品研究 Agent —— 只写你独有的部分</span>
+<span class="tok-k">export</span> <span class="tok-k">default</span> <span class="tok-k">function</span> <span class="tok-f">competitorResearchAgent</span>(pi) {
+  <span class="tok-c">// 面 1 · 工具（第 3 章）：接入你的业务数据</span>
+  pi.<span class="tok-f">registerTool</span>({ name: <span class="tok-s">"query_our_sales"</span>,       <span class="tok-c">/* 查自家销售库（只读） */</span> });
+  pi.<span class="tok-f">registerTool</span>({ name: <span class="tok-s">"fetch_competitor_page"</span>, <span class="tok-c">/* 抓竞品页面 */</span> });
+  <span class="tok-c">// 通用检索接 MCP（第 4 章），不自己造轮子</span>
+
+  <span class="tok-c">// 面 2 · 技能（第 6 章）：封装你的领域方法论</span>
+  <span class="tok-c">//   .pi/skills/competitor-analysis/SKILL.md</span>
+  <span class="tok-c">//   —— 写清"我们公司做竞品分析的标准流程：看哪些维度、报告什么格式"</span>
+
+  <span class="tok-c">// 面 3 · 扩展/Hooks（第 7 章）：注入规则与控制</span>
+  pi.<span class="tok-f">on</span>(<span class="tok-s">"beforeToolCall"</span>, guardSensitiveData);  <span class="tok-c">// 数据合规门（第 26 章）</span>
+  pi.<span class="tok-f">on</span>(<span class="tok-s">"afterModelCall"</span>, trackBudget);         <span class="tok-c">// 预算控制（第 25 章）</span>
+
+  <span class="tok-c">// 面 4 · 编排（Part 5）：多 Agent 分工</span>
+  <span class="tok-c">//   研究员并行调研各竞品（第 21 章）→ 综合 Agent 汇成报告</span>
+}</code></pre>
+<p>看这段代码有多“薄”——它只写了业务独有的部分，却<strong>免费继承了 pi 的一切</strong>：ReAct 循环、上下文压缩、会话持久化、多 provider 与分层、RPC 远程驱动、可观测性……它白天能在终端交互调试，晚上挂上 cron 就成了后台 Agent（第 32 章）。<strong>这就是“在 harness 上构建”的杠杆——薄薄一层业务代码，撬动一整套成熟运行时。</strong></p>
+<h2>示例仓库应该长什么样</h2>
+<p>如果把这章落成一个可跟做的 <code>examples/harness-research-agent/</code>，最小结构可以这样设计：</p>
+<pre><code class="language-text">examples/harness-research-agent/
+  README.md                    # 跑起来的最短路径
+  .pi/
+    skills/competitor-analysis/SKILL.md
+    extensions/guard-and-budget.ts
+  src/
+    tools/query-our-sales.ts
+    tools/search-knowledge.ts
+    tools/fetch-competitor-page.ts
+    workflows/research-synthesis.ts
+  evals/
+    cases/rag-compliance.json
+    cases/competitor-summary.json
+    replay.ts
+  ops/
+    launch-checklist.md
+    env.example</code></pre>
+<p>每个目录对应全书一条主线：</p>
+<ul><li><code>.pi/skills/</code> 对应第 6 章，把领域方法论写成可加载技能。</li><li><code>.pi/extensions/</code> 对应第 7、25、26 章，放危险操作确认、预算追踪和策略门。</li><li><code>src/tools/</code> 对应第 3、4、10 章，接业务系统、MCP 和 RAG。</li><li><code>src/workflows/</code> 对应 Part 5、6，组织 Research-Synthesis。</li><li><code>evals/</code> 对应附录 D，把真实会话固化成回归集。</li><li><code>ops/</code> 对应附录 E，记录上线参数、密钥、回滚和运维清单。</li></ul>
+<p>这样读者不是“读完一章感觉懂了”，而是能沿着同一个 Research Agent，把工具、RAG、技能、Hooks、编排、评测和上线串起来。</p>
+<h2>动手看看</h2>
+<p>打开你自己关心的一个业务场景，别急着写代码，先在纸上按四个扩展面填空：<strong>工具</strong>要接哪几个系统？<strong>技能</strong>要沉淀哪几条你独有的方法论？<strong>扩展</strong>要挂哪几道规则门？<strong>编排</strong>要不要多 Agent，怎么分工？填完你会发现——绝大部分格子都是你的业务知识，几乎没有一格是“造 harness”。</p>
+<p>再翻一遍 pi 的扩展与技能目录（<code>.pi/extensions/</code>、<code>.pi/skills/</code>），对照上面的组装代码，看真实的注册点长什么样。你会更笃定一件事：你要写的，从来不是循环和上下文管理，而是<strong>只有你懂的那部分</strong>。</p>
+<h2>从原型到生产的检查清单</h2>
+<p>把这个 Agent 从“能跑”推到“能上生产”，用全书后半部分逐项过一遍：</p>
+<ul><li>[ ] <strong>上下文</strong>：长任务会压缩吗？关键信息保得住吗？（第 8 章）</li><li>[ ] <strong>记忆</strong>：需要记住用户/项目的偏好吗？（第 9 章）</li><li>[ ] <strong>知识库/RAG</strong>：检索结果带来源、分数和版本吗？回答会引用依据吗？（第 10 章）</li><li>[ ] <strong>状态</strong>：会话、任务进度和后台 run 可寻址、可恢复吗？（第 11、23、32 章）</li><li>[ ] <strong>成本</strong>：设了预算上限吗？简单步骤用便宜模型了吗？（第 25、33 章）</li><li>[ ] <strong>可观测</strong>：会话都持久化了吗？成本能归因吗？（第 24 章）</li><li>[ ] <strong>评测</strong>：核心任务集、高风险样本、RAG 命中回归跑过吗？（附录 D）</li><li>[ ] <strong>安全/HITL</strong>：不可信操作隔离了吗？危险操作有确认门或人工审批吗？（第 7、26、27 章）</li><li>[ ] <strong>治理</strong>：敏感数据访问有策略和审计吗？（第 26 章）</li><li>[ ] <strong>部署/运维</strong>：要 Web/后台驱动吗？多租户吗？有回滚和降级开关吗？（第 23、28、32 章，附录 E）</li></ul>
+<p>走完这张清单，你手上的竞品研究 Agent 就从一段“能跑的原型”变成了一个真正的生产级产品。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：忍不住从零造 harness。</strong></p>
+<ul><li>现象：嫌现成 harness“不够贴合”，自己动手写循环、写上下文管理、写会话持久化。</li><li>原因：低估了这些通用工程的复杂度，也误以为它们是你的业务差异所在。</li><li>对策：把力气全押在四个扩展面上，通用运行时交给成熟 harness——它们不产生业务价值，只消耗你的时间。</li></ul>
+<p><strong>坑二：把业务逻辑焊死在 harness 内部。</strong></p>
+<ul><li>现象：改了 pi 的核心代码来塞业务逻辑，harness 一升级就冲突、难以维护。</li><li>原因：没走扩展面，而是侵入式改动运行时。</li><li>对策：业务只从工具/技能/扩展/编排四个面注入，和 harness 内核解耦，升级无痛。</li></ul>
+<p><strong>坑三：原型直接上生产，跳过检查清单。</strong></p>
+<ul><li>现象：demo 跑得漂亮就上线，结果长任务爆上下文、成本失控、敏感数据外泄。</li><li>原因：把“能跑”当成“能上生产”，漏了成本、安全、可观测、治理。</li><li>对策：上线前逐项走完上面的检查清单，一项都别跳。</li></ul>
+<p><strong>坑四：把 pi 的 API 当成要学的重点。</strong></p>
+<ul><li>现象：死记某个函数签名，pi 一更新就慌，觉得白学了。</li><li>原因：学的是具体 API 而非背后的模式。</li><li>对策：记模式、忘 API——<code>registerTool</code> 明天可能改名，但“工具是描述+请求+执行”永远不变。</li></ul>
+<h2>对比：四家框架 vs pi 的定位差异</h2>
+<p>全书每章都拿这四家框架和 pi 对照。收尾时把它们放在一起看，差别不在“谁更强”，而在<strong>定位与心智模型</strong>——你在哪一层思考、被框住多少、能扩展多少。</p>
+<table><thead><tr><th>框架</th><th>定位与心智模型</th><th>你在它之上做什么</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>把 Agent 建模成<strong>状态图</strong>，控制流最显式、最精细，也最啰嗦</td><td>画一张流程图，让 Agent 沿图跑——适合精确控制复杂流程</td></tr><tr><td><strong>CrewAI</strong></td><td>核心是<strong>团队 + 角色 + 任务</strong>，抽象层次高，多 Agent 上手直观</td><td>组建一个有角色分工的团队</td></tr><tr><td><strong>PydanticAI</strong></td><td>主打<strong>类型安全与结构化输出</strong>，像写普通 Python 一样写 Agent</td><td>用类型系统约束 Agent 的输入输出</td></tr><tr><td><strong>Agno</strong></td><td><strong>电池全含</strong>的应用层框架，Agent/Team/Workflow/Memory 一应俱全</td><td>开箱即用地拼装一个 Agent 应用</td></tr><tr><td><strong>pi</strong></td><td><strong>harness / 运行时视角</strong>——你在它之上构建，而非被它框住</td><td>从四个扩展面注入业务，继承整套运行时</td></tr></tbody></table>
+<p>它们底层跑的都是同一套模式（ReAct、工具与技能、上下文工程、多 Agent 发散收敛、成本分层），差别只在<strong>抽象层次和心智模型</strong>。理解了模式，你在哪家框架里都能很快上手——这正是本书的用意。</p>
+<h2>最后：模式会留下，框架会变</h2>
+<p>本书从头到尾用 pi 做参考，但请记住前言里的话——<strong>我们学的是模式，不是 pi 的 API</strong>。</p>
+<p>pi 会更新，它的 orchestrator 还是实验性的，某些接口明天可能就变了。但你在本书学到的东西——ReAct 循环、工具与技能的分工、上下文工程、多 Agent 的发散与收敛、成本分层、安全隔离——这些<strong>不会过时</strong>。</p>
+<p>哪天你换用 Claude Agent SDK、LangGraph、或某个还没诞生的 harness，你会发现：<strong>你早就懂它了</strong>。因为你理解的是 Agent 系统背后那套不变的设计模式，而任何 harness，都只是这些模式的一种具体实现。这，就是“Building on the Harness”最深的一层含义——<strong>先懂模式，再用任何工具。</strong></p>
+<h2>小结</h2>
+<ol><li><strong>核心心法：不造 harness，在其之上构建</strong>——通用的循环、上下文、持久化交给成熟 harness，你的价值在业务独有的那部分。</li><li>pi 给你<strong>四个扩展面</strong>注入价值：<strong>工具（业务系统）、技能（领域工作流）、扩展/Hooks（规则控制）、编排（多 Agent）</strong>——它们覆盖一个 Agent 的全部业务个性。</li><li>一个垂直 Agent 的代码可以很<strong>薄</strong>——只写独有部分，免费继承 harness 的 ReAct 循环、压缩、持久化、多 provider、RPC、可观测性。</li><li>推荐用一个示例仓库把全书串起来：工具、RAG、技能、Hooks、编排、评测和运维各有目录，而不是散落在章节里。</li><li>用<strong>“原型到生产检查清单”</strong>把 Agent 推上生产：上下文、记忆、RAG、状态、成本、可观测、评测、安全、治理、部署，一项都别跳。</li><li>最重要的：<strong>模式会留下，框架会变</strong>——你学的是不变的设计模式，能迁移到任何 harness，包括还没诞生的那个。</li></ol>
+<p>到这里，正文结束了。感谢你读完这趟从单体到生产级的旅程——从那个想查竞品价格的卖家，到一个构建在成熟 harness 之上、能上生产的跨境电商 Research Agent。接下来的附录，是你日后随手查阅的工具箱。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch33-model-tiering.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 33 章 · 分层模型策略</span></a><a class="pager-next" href="ch35-agno-practice-track.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 35 章 · 进入 Agno 实战轨</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

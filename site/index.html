@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent：如何构建企业级 Harness 智能体 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="以开源 agent harness「pi」为参考实现，讲透从单体 Agent 到生产级多智能体的设计模式" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="AI Agent：如何构建企业级 Harness 智能体 | Harness Agent" />
+  <meta property="og:description" content="以开源 agent harness「pi」为参考实现，讲透从单体 Agent 到生产级多智能体的设计模式" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/index.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/index.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        
+        <div class="article-body book-body">
+          
+<div class="book-cover hero-grad">
+  <h1>AI Agent：如何构建企业级 Harness 智能体</h1>
+  <p>以开源 agent harness「pi」为参考实现，讲透从单体 Agent 到生产级多智能体的设计模式</p>
+</div>
+<div class="book-meta">
+  <div class="book-meta-row"><span class="book-meta-key">作者</span><span class="book-meta-val">黄昭中</span></div>
+  <div class="book-meta-row"><span class="book-meta-key">项目主页</span><span class="book-meta-val"><a href="https://github.com/asiachrispy/pi-app">pi-app</a> · <a href="https://github.com/asiachrispy/pi">pi</a></span></div>
+  <div class="book-meta-row"><span class="book-meta-key">GitHub</span><span class="book-meta-val"><a href="https://github.com/asiachrispy/Harness-Agent-Book">asiachrispy/Harness-Agent-Book</a></span></div>
+  <div class="book-meta-row"><span class="book-meta-key">License</span><span class="book-meta-val"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span></div>
+</div>
+<p>本书以开源 agent harness <a href="https://github.com/earendil-works/pi"><code>earendil-works/pi</code></a>（pi）为贯穿全书的参考实现，讲透从单个 Agent 的最小闭环，一路走到生产级多智能体系统的设计模式。</p>
+<blockquote><p>不是框架文档，而是让你理解 Agent 系统设计模式的实战指南。每章遵循「先讲问题 → 再讲模式 → 用 pi 实现 → 与其他框架对比」。</p></blockquote>
+<h2>目标读者</h2>
+<ul>
+  <li>想快速上手构建 Agent 的开发者</li>
+  <li>关注 Agent 运行时与生产级架构的工程师</li>
+</ul>
+<h2>内容结构</h2>
+<p>先读 <a href="preface.html">前言</a>，再按 Part 顺序推进。</p>
+<div class="book-parts-grid"><div class="book-part-card"><h3>Part 1 · Agent 基础</h3><p class="part-theme">Agent 的本质与最小闭环</p><div class="part-chapters"><a href="ch01-agent-nature.html">1. Agent 的本质</a><a href="ch02-react-loop.html">2. ReAct 循环</a></div></div><div class="book-part-card"><h3>Part 2 · 工具与扩展</h3><p class="part-theme">让 Agent 拥有能力：工具、协议、结构化输出、技能、事件</p><div class="part-chapters"><a href="ch03-function-calling.html">3. 工具调用基础</a><a href="ch04-mcp.html">4. MCP 协议详解</a><a href="ch05-structured-output.html">5. 结构化输出</a><a href="ch06-skills.html">6. Skills 技能系统</a><a href="ch07-hooks-events.html">7. Hooks 与事件系统</a></div></div><div class="book-part-card"><h3>Part 3 · 上下文与记忆</h3><p class="part-theme">有限窗口下的上下文、记忆与知识库</p><div class="part-chapters"><a href="ch08-context-engineering.html">8. 上下文工程</a><a href="ch09-memory.html">9. 记忆架构</a><a href="ch10-rag-knowledge.html">10. RAG 与知识库</a><a href="ch11-multi-turn.html">11. 多轮对话设计</a></div></div><div class="book-part-card"><h3>Part 4 · 单 Agent 模式</h3><p class="part-theme">让单个 Agent 更聪明：规划、反思、思维链</p><div class="part-chapters"><a href="ch12-planning.html">12. Planning 规划</a><a href="ch13-reflection.html">13. Reflection 反思</a><a href="ch14-cot.html">14. Chain-of-Thought</a></div></div><div class="book-part-card"><h3>Part 5 · 多 Agent 编排</h3><p class="part-theme">从单体到协作：编排、DAG、Swarm、Handoff</p><div class="part-chapters"><a href="ch15-orchestration-basics.html">15. 编排基础</a><a href="ch16-dag-workflow.html">16. DAG 工作流</a><a href="ch17-swarm.html">17. Swarm 模式</a><a href="ch18-handoff.html">18. Handoff 机制</a></div></div><div class="book-part-card"><h3>Part 6 · 高级推理</h3><p class="part-theme">更强的推理范式：树搜索、辩论、研究—综合</p><div class="part-chapters"><a href="ch19-tree-of-thoughts.html">19. Tree-of-Thoughts</a><a href="ch20-debate.html">20. Debate 模式</a><a href="ch21-research-synthesis.html">21. Research-Synthesis</a></div></div><div class="book-part-card"><h3>Part 7 · 生产架构</h3><p class="part-theme">把 Agent 送上生产：远程驱动、可观测性</p><div class="part-chapters"><a href="ch22-architecture.html">22. 运行时架构设计</a><a href="ch23-rpc-remote.html">23. RPC 与远程驱动</a><a href="ch24-observability.html">24. 可观测性</a></div></div><div class="book-part-card"><h3>Part 8 · 企业级特性</h3><p class="part-theme">预算、治理、安全、多租户</p><div class="part-chapters"><a href="ch25-token-budget.html">25. Token 预算控制</a><a href="ch26-policy-governance.html">26. 策略治理</a><a href="ch27-secure-execution.html">27. 安全执行</a><a href="ch28-multi-tenancy.html">28. 多租户设计</a></div></div><div class="book-part-card"><h3>Part 9 · 前沿实践</h3><p class="part-theme">Deep Research、Computer Use、Agentic Coding、后台 Agent</p><div class="part-chapters"><a href="ch29-deep-research.html">29. Deep Research</a><a href="ch30-computer-use.html">30. Computer Use</a><a href="ch31-agentic-coding.html">31. Agentic Coding</a><a href="ch32-background-agents.html">32. Background Agents</a><a href="ch33-model-tiering.html">33. 分层模型策略</a><a href="ch34-building-on-pi.html">34. Building on the Harness — pi</a></div></div><div class="book-part-card"><h3>Part 10 · Agno 实战附册</h3><p class="part-theme">用 Agno 把主书模式落到可运行的 Agent 应用</p><div class="part-chapters"><a href="ch35-agno-practice-track.html">35. 进入 Agno 实战轨</a><a href="ch36-agno-tools-mcp.html">36. Agno Tools 与 MCP</a><a href="ch37-agno-knowledge-rag.html">37. Agno Knowledge 与 RAG</a><a href="ch38-agno-memory-storage.html">38. Agno Storage、Memory 与 State</a><a href="ch39-agno-team-workflow.html">39. Agno Team 与 Workflow</a><a href="ch40-agno-agentos-runtime.html">40. Agno AgentOS 与运行时</a><a href="ch41-agno-governance-deploy.html">41. Agno 治理、安全与部署</a><a href="ch42-agno-full-build.html">42. Agno 综合实战：Research Agent</a></div></div></div>
+<h2>附录</h2>
+<div class="part-chapters"><a href="appendix-a-glossary.html">附录 A：术语表</a><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></div>
+
+        </div>
+        <nav class="book-pager">
+          <span></span><a class="pager-next" href="preface.html"><span class="pager-dir">下一章 →</span><span class="pager-title">前言</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

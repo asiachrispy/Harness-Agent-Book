@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 11 章 · 多轮对话设计 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="会话格式、会话树与状态持久化" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 11 章 · 多轮对话设计 | Harness Agent" />
+  <meta property="og:description" content="会话格式、会话树与状态持久化" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch11-multi-turn.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch11-multi-turn.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html" class="is-current"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 3 · 上下文与记忆</span></div>
+        <div class="article-body book-body">
+          <h1>第 11 章 · 多轮对话设计</h1>
+<h2>一次谈崩了又救回来的报价</h2>
+<p>做外贸的老周，手底下有个 Agent 专门陪他谈单。上周有个德国客户来问一批户外椅的报价，来回聊了二十多轮：先是确认材质和认证，再算海运和清关，最后卡在付款方式上。聊到第十八轮，老周手一抖把终端关了。</p>
+<p>他心里咯噔一下——这二十轮的上下文，客户的每一句偏好、Agent 算过的每一笔运费，全在里头。要是没了，等于从头再谈一遍。</p>
+<p>结果他重开 pi，会话原样回来了：材质、认证、运费，一条不落。他松了口气，接着往下谈。谈到付款方式时又出岔子——Agent 顺着“预付 30%”的方向算，越算越发现客户其实想要信用证（L/C）。老周没有把这一路推倒重来，而是<strong>回到第十五轮那个岔路口</strong>，从那里另开一条分支，让 Agent 沿“信用证”重新往下推。原来那条“预付”的路还在，随时能切回去对比。</p>
+<p>一次会话，关掉能恢复、走错能回退、还能同时留着两条路。这不是聊天框里“清空/重来”两个按钮能干的事，它背后是一整套<strong>多轮对话设计</strong>：会话（session）怎么结构化、状态怎么持久化、以及一个很多人没意识到的关键——<strong>会话本质上是一棵树，不是一条线</strong>。</p>
+<h2>消息不是纯文本，是带角色的结构化记录</h2>
+<p>先纠正一个常见误解：多轮对话的“历史”，不是把几段文字拼在一起的长字符串。它是一串<strong>结构化消息（structured messages）</strong>，每条消息都带一个<strong>角色（role）</strong>。</p>
+<p>第 2 章的 ReAct 循环里，我们不停地往 <code>session.messages</code> 里 push 东西——push 进去的正是这些带角色的消息。角色一共就几种，务必记牢：</p>
+<ul><li><strong><code>user</code>（用户）</strong>：人说的话，或系统代表用户塞进去的输入。</li><li><strong><code>assistant</code>（助手 / 模型）</strong>：模型的回复，可能是纯文本，也可能包含一个或多个<strong>工具调用请求</strong>（tool call，第 3 章）。</li><li><strong><code>tool</code>（工具结果）</strong>：工具执行后回填的结果，也就是 ReAct 里的 Observation。它通过 <code>toolCallId</code> 和上面那条 assistant 消息里的调用请求一一对应。</li><li><strong><code>system</code>（系统）</strong>：系统提示（system prompt），设定 Agent 的身份、规则、可用能力，通常排在最前面。</li></ul>
+<p>为什么非要区分角色？因为模型是靠角色来理解对话结构的：哪句是人问的、哪句是自己上轮说的、哪个是工具吐回来的事实。角色错乱，模型就会把工具结果当成用户指令、或者忘了自己刚说过什么。一条消息除了 <code>role</code> 和内容，通常还挂着元数据（metadata）：时间戳、token 用量、模型名、工具调用 id。概念上一条消息长这样：</p>
+<pre><code class="language-ts"><span class="tok-k">interface</span> Message {
+  role: <span class="tok-s">"user"</span> | <span class="tok-s">"assistant"</span> | <span class="tok-s">"tool"</span> | <span class="tok-s">"system"</span>;
+  content: string | ContentBlock[]; <span class="tok-c">// 可能是纯文本，也可能是文本/图片/思考等内容块</span>
+  timestamp: number;                <span class="tok-c">// Unix 毫秒</span>
+  toolCallId?: string;              <span class="tok-c">// tool 消息用它对应到某次调用请求</span>
+}</code></pre>
+<p>把内容拆成<strong>内容块（content block）</strong>是现代 harness 的普遍做法：一条 assistant 消息里可以同时有文本块、思考块（thinking）、工具调用块。这样图片、推理过程、调用请求就能在同一条消息里各归各位，而不是硬塞进一段字符串。</p>
+<h2>状态持久化：关掉还能接着聊</h2>
+<p>有了结构化消息，下一个问题是：<strong>怎么让会话关掉重开还在？</strong> 这就是<strong>状态持久化（state persistence）</strong>。</p>
+<p>做法说穿了不神秘：把整个会话的消息序列 + 元数据，<strong>序列化（serialization）</strong>成一种能落盘的格式（文本或二进制），写进磁盘；下次要用时再<strong>反序列化</strong>读回内存。能这样存了再原样读回来的会话，就叫<strong>可恢复的（resumable）</strong>。</p>
+<p>老周关掉终端还能接着谈，靠的就是这个——他的二十轮对话早就一条条写进了磁盘文件，重开时按序读回，内存里的会话和关掉前一模一样。</p>
+<p>这里有个容易被忽略的点：<strong>“状态”不只是消息</strong>。要真正恢复到原样，得连同上下文一起存。一个完整的会话状态，通常包含：</p>
+<ul><li><strong>消息序列</strong>（含每次工具调用的请求与结果）</li><li><strong>元数据</strong>：用的什么模型、累计 token 用量、花了多少钱、各条时间戳</li><li><strong>当前工作目录 / 项目上下文</strong>：这个会话是在哪个项目下跑的</li><li><strong>已加载的技能（skills）、已激活的扩展（extensions）</strong></li></ul>
+<p>漏掉任何一项，恢复出来的会话就“缺了点什么”——比如少了工作目录，Agent 就不知道该在哪个项目里干活；少了工具调用结果，模型就看不到自己上轮查到的事实。所以持久化的粒度，决定了恢复的保真度。</p>
+<h2>会话是一棵树，不是一条线</h2>
+<p>现在讲这一章最反直觉、也最重要的一点。</p>
+<p>大多数人默认会话是<strong>线性的(linear)</strong>：消息一条接一条，像聊天记录一样从上滚到下。这个模型够用，但不够。真正强大的会话应该理解成一棵<strong>树(session tree)</strong>。</p>
+<p>想想老周的场景：谈到第十五轮，他想试试“信用证”这条路，又不想丢掉“预付”那条。如果会话是线性的，他要么覆盖掉原来的路(丢了)，要么复制一整份(乱了)。但如果会话是树，他只需要<strong>从第十五轮那个节点分叉(fork)</strong>出一条新分支——两条路共享前十五轮，从第十六轮开始各走各的：</p>
+<pre><code>用户问报价 → … → 第15轮(算完运费)
+                    ├── 预付分支:第16轮 → 第17轮 → …
+                    └── 信用证分支:第16轮 → 第17轮 → …(fork 出来的新枝)</code></pre>
+<p>树结构的价值在几个场景里立刻显现：</p>
+<ul><li><strong>回退重试</strong>:Agent 走错了方向，回到岔路口重来，前面的上下文全部保留，不用从头。</li><li><strong>多方案并行</strong>：同一个问题，让 Agent 从同一个节点分叉出几条思路，横向对比。</li><li><strong>调试</strong>：排查“它当时为什么这么答”，可以回到那个节点，改一句提示再往下跑，其他分支不受影响。</li></ul>
+<p>线性列表不是被否定了，而是<strong>树退化成单条路径的特例</strong>。一旦你需要“回到过去换个方向”，树的价值就压倒性地显现出来。实现上，树的秘密很简单：每条消息除了自己的 <code>id</code>，还记一个 <code>parentId</code>(父节点 id)。顺着 <code>parentId</code> 往上就是一条完整路径；一个父节点下挂两个子节点，就是一次分叉。</p>
+<h2>用 pi 实现：会话格式与会话树</h2>
+<p>道理讲完，看 pi 怎么落地。pi 把会话格式做得非常显式，文档里有专门的 <a href="https://github.com/earendil-works/pi-mono"><code>session-format.md</code></a>。</p>
+<p><strong>存在哪。</strong> 会话数据存在 <code>~/.pi/agent/sessions/</code> 下，每个项目一个目录。目录名会<strong>编码来源路径</strong>——把工作目录里的 <code>/</code> 换成 <code>-</code>，比如项目 <code>/Users/mk/codespace/agno</code> 就存进 <code>--Users-mk-codespace-agno--</code>。这就是为什么 pi 能“按项目”帮你找回上次的会话：它按 cwd 分组。</p>
+<p><strong>用什么格式。</strong> 每个会话是一个 <strong>JSONL(JSON Lines)</strong> 文件——一行一条 JSON 记录。这个选择很讲究：JSONL 天生适合“只追加(append-only)”，每来一条消息就往文件尾巴上加一行，不用重写整个文件，崩溃时也顶多丢最后一行。</p>
+<p><strong>怎么成树。</strong> 关键就在上一节说的：每条记录带 <code>id</code> 和 <code>parentId</code>。pi 的会话树导航实现在 <code>agent-session-tree.ts</code>(<code>packages/coding-agent/src/core/</code>)里，靠这两个字段<strong>在同一个文件内原地分叉(in-place branching)</strong>，不必为每条分支另开新文件。pi 的会话格式还带版本号，老版本(线性序列)加载时会自动迁移到新版本(树结构)，历史会话不会因为格式升级而读不了。</p>
+<p>概念上，恢复和分叉的代码是这样(概念示意):</p>
+<pre><code class="language-ts"><span class="tok-c">// 加载一个已有会话,反序列化回内存,恢复到上次关掉时的状态</span>
+<span class="tok-k">const</span> session = <span class="tok-k">await</span> pi.<span class="tok-f">loadSession</span>(sessionId);
+
+<span class="tok-c">// 从某条消息 fork 出一条新的探索分支</span>
+<span class="tok-c">// 底层就是:新建一个节点,把它的 parentId 指向 messageId</span>
+<span class="tok-k">const</span> branch = session.<span class="tok-f">forkFrom</span>(messageId);
+branch.<span class="tok-f">append</span>({ role: <span class="tok-s">"user"</span>, content: <span class="tok-s">"换个思路:如果改用信用证付款呢?"</span> });</code></pre>
+<p><code>loadSession</code> 对应<strong>可恢复</strong>,<code>forkFrom</code> 对应<strong>会话树的分叉</strong>。这两个操作合起来，就撑起了老周那次“关掉能救回、走错能回退”的体验。</p>
+<p>还有一层：因为会话是<strong>结构化、可寻址(addressable)</strong>的——每个会话有 id、每条消息有 id——它就能被<strong>远程驱动</strong>。pi 的 RPC 模式(<code>packages/coding-agent/src/modes/rpc/</code>)正是靠这一点：远端发来“加载会话 X、在节点 Y 追加一条消息、跑一轮”这样的指令，本地照着操作。<strong>RPC(Remote Procedure Call，远程过程调用)</strong>在这里的意思是，一个进程可以隔着网络驱动另一个进程里的会话，就像调本地函数一样。pi-web / pi-app 的远程访问，底层就是这套 RPC。</p>
+<h2>真实案例：pi-app 里的会话管理</h2>
+<p>pi 的 Web + macOS 界面 <strong>pi-app</strong>(github.com/asiachrispy/pi-app)把“会话是可持久化的树”这件事，变成了看得见摸得着的功能。它不另存一份数据，而是<strong>直接读取本机 <code>~/.pi/agent/sessions/</code> 里的会话文件</strong>——和 CLI 同一份。于是你能：</p>
+<ul><li><strong>按项目找回历史</strong>：所有会话自动按工作目录(cwd)分组，不用在终端里翻文件、记路径。点开某个项目，历史会话一目了然——这正是“目录名编码来源路径”那条设计的用户侧回报。</li><li><strong>放心试不同方向</strong>：从任意一条历史消息<strong>重新开始</strong>，或<strong>复制出一条独立分支</strong>去探索新方案——原来的对话丝毫不乱。这正是本章“会话是树、可从任意点分叉”的直接落地，老周那次“回到第十五轮开信用证分支”，在 pi-app 里就是点一下的事。</li><li><strong>CLI 与 Web 无缝续接</strong>：终端里跑到一半的会话，浏览器或 macOS 应用里打开就能接着聊，因为状态都在磁盘上、可寻址。反过来也一样，Web 上开的会话，回终端 <code>/resume</code> 也能续。</li><li><strong>远程访问</strong>:pi-app 支持配对(pairing)、扫 QR、token、以及 Tailscale / Cloudflare 隧道等方式远程连回你的机器——手机上就能盯着家里那台机器上跑的 Agent。它的顶栏还实时显示<strong>上下文占用、累计花费、压缩状态、系统提示</strong>，让你对会话的“健康度”心里有数。这些远程能力，底层都走上一节说的 RPC。</li></ul>
+<p>pi-app 的设计约束里有一条说得很干脆：<strong>“会话文件格式以 pi 为准，不 fork 独立存储。”</strong> 界面再花哨，也只是同一份会话数据的不同视图。这不是偷懒，而是刻意的分层：<strong>会话格式是唯一事实来源(single source of truth)</strong>,CLI、Web、macOS 三个前端都只是这份数据的渲染器。这样任何一端做的改动(新加一轮、fork 一条分支)，其他端立刻看得到，永远不会出现“CLI 和 Web 各存一份、对不上”的分裂。</p>
+<h2>动手看看</h2>
+<p>想把这一章从“听懂”变成“确信”，最好的办法是去翻 pi 的真实文件。</p>
+<p>先读那份权威文档 <code>session-format.md</code>(在 pi 仓库的 <code>packages/coding-agent/docs/</code> 下，或你本机 <code>node_modules/@earendil-works/pi-coding-agent/docs/</code> 里)。重点看三处：消息的<strong>内容块</strong>类型(<code>TextContent</code> / <code>ThinkingContent</code> / <code>ToolCall</code> …)、每条记录的 <code>id</code> / <code>parentId</code> 字段、以及会话的版本号和自动迁移说明——对照本章讲的“结构化消息”“树结构”验证一遍。</p>
+<p>再去 <code>~/.pi/agent/sessions/</code> 底下逛逛。用 <code>ls</code> 看看目录名是怎么把项目路径编码进去的(那些 <code>--...--</code> 的目录)；挑一个 <code>.jsonl</code> 文件，一行一行读，看每条消息的 <code>role</code>、<code>id</code>、<code>parentId</code> 长什么样。如果你之前 fork 过会话，试着顺着 <code>parentId</code> 把树的形状画出来——你会直观地看到“两条分支共享前半段”。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：恢复时丢了非消息状态。</strong></p>
+<ul><li>现象：会话恢复后消息都在，但 Agent 突然在错误的目录里干活，或者忘了之前加载过的技能。</li><li>原因：持久化时只存了消息序列，漏掉了工作目录、已激活扩展等上下文。</li><li>对策：把完整会话状态(消息 + 元数据 + cwd + 技能/扩展)一起持久化，别只存消息。</li></ul>
+<p><strong>坑二：工具结果和调用请求对不上。</strong></p>
+<ul><li>现象：恢复或分叉后，模型报“找不到对应的工具调用”，或把工具结果当成用户输入。</li><li>原因：<code>tool</code> 消息的 <code>toolCallId</code> 没和对应的 assistant 调用请求一起保留，配对断了。</li><li>对策：序列化时保证“调用请求 + 工具结果”成对完整；fork 时不要在一次调用和它的结果中间切断分支点。</li></ul>
+<p><strong>坑三：把 fork 当成复制整份会话。</strong></p>
+<ul><li>现象：每 fork 一次就复制一整个大文件，磁盘暴涨，分支之间还各存各的前半段。</li><li>原因：用“整份拷贝”来实现分叉，而不是靠 <code>parentId</code> 在同一文件内原地分枝。</li><li>对策：用父子指针(<code>id</code> / <code>parentId</code>)表达树，分支共享公共祖先，只追加各自新增的节点。</li></ul>
+<p><strong>坑四：会话越滚越长，拖慢又烧钱。</strong></p>
+<ul><li>现象：长会话每轮都把全部历史发给模型，越到后面越慢越贵，甚至撑爆上下文窗口。</li><li>原因：持久化解决了“存得下”，但没解决“每轮都全量发”。</li><li>对策：配合上下文压缩(compaction，第 8 章)——把久远的历史摘要化；需要细节时再从会话树里回溯原始节点。</li></ul>
+<h2>对比：其他框架</h2>
+<p>就“多轮会话的状态怎么存、怎么恢复”这件事，五家各有侧重：</p>
+<table><thead><tr><th>框架</th><th>会话状态怎么存/恢复</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>用 checkpointer 持久化图的 state，可从任意检查点恢复，甚至从检查点分叉出新分支</td><td>和 pi 的“树 + 恢复”理念最接近，只是存的是“图的状态”而非“消息树”</td></tr><tr><td><strong>CrewAI</strong></td><td>偏“任务跑一趟”，多轮会话不是一等抽象；有 memory 组件跨执行保留信息，完整会话恢复/回溯需自接持久化</td><td>以任务为中心，不为长会话优化</td></tr><tr><td><strong>PydanticAI</strong></td><td>把一次运行的消息暴露为可序列化的 message history，自己存下、下次回灌以续接</td><td>只给“消息可存取”这块积木，树/分叉/按项目恢复要自己搭</td></tr><tr><td><strong>Agno</strong></td><td>内置 storage + memory，能把 session 落库并跨轮恢复，还带长期记忆</td><td>“开箱即用的会话持久化”最省事，但抽象偏应用层，不暴露会话树</td></tr><tr><td><strong>pi</strong></td><td>会话以 JSONL 结构化文件按项目存盘(<code>id</code>/<code>parentId</code> 成树),<code>loadSession</code> 恢复、<code>forkFrom</code> 分叉，并以此支撑 RPC 远程驱动</td><td>把<strong>会话树 + 持久化</strong>做成 harness 核心能力，可从任意节点精细操作</td></tr></tbody></table>
+<p>底层其实都是同一件事：<strong>把消息序列 + 元数据序列化存下来，再加载回去</strong>。真正的分水岭在两点——存的是<strong>消息树</strong>还是<strong>图状态</strong>，以及有没有把<strong>分叉/回溯</strong>当成一等能力。</p>
+<h2>小结</h2>
+<ol><li>多轮对话的历史是一串<strong>带角色的结构化消息(structured messages)</strong>,<code>role</code> 分 <code>user</code> / <code>assistant</code> / <code>tool</code> / <code>system</code>，靠 <code>toolCallId</code> 把工具结果和调用请求配对——不是拼在一起的长字符串。</li><li><strong>状态持久化(state persistence)</strong>把消息 + 元数据<strong>序列化(serialization)</strong>落盘，使会话<strong>可恢复(resumable)</strong>；要恢复到原样，还得连同工作目录、技能、扩展一起存。</li><li>会话本质是一棵<strong>会话树(session tree)</strong>而非线性列表：靠 <code>id</code>/<code>parentId</code> 表达父子关系，可从任意节点<strong>fork(分叉)</strong>，让回退重试、多方案并行、调试各得其所。</li><li>pi 把会话存成按项目分组的 <strong>JSONL</strong> 文件，用 <code>loadSession</code> 恢复、<code>forkFrom</code> 分叉，并因会话<strong>可寻址</strong>而支持 <strong>RPC 远程驱动</strong>;pi-app 直接读同一份数据，做到 CLI/Web/macOS 三端一致。</li><li><strong>会话格式是唯一事实来源</strong>——所有前端只是它的视图，这条分层约束保证了多端永不分裂。</li></ol>
+<p>会话解决了“记得住、恢复得了、走错能回头”，让单个 Agent 有了连贯而可探索的对话。但会话再完整，Agent 也还只是在“想一步做一步”。要让它面对复杂任务时先谋后动、把大目标拆成有序的小步骤，就得给它加上<strong>规划(Planning)</strong>的能力——这正是下一章要展开的。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch10-rag-knowledge.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 10 章 · RAG 与知识库</span></a><a class="pager-next" href="ch12-planning.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 12 章 · Planning 规划</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

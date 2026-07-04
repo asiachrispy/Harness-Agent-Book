@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 39 章 · Agno Team 与 Workflow | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="角色分工与固定流程的边界和组合方式" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 39 章 · Agno Team 与 Workflow | Harness Agent" />
+  <meta property="og:description" content="角色分工与固定流程的边界和组合方式" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch39-agno-team-workflow.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch39-agno-team-workflow.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html" class="is-current"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 10 · Agno 实战附册</span></div>
+        <div class="article-body book-body">
+          <h1>第 39 章 · Agno Team 与 Workflow</h1>
+<h2>一个 Agent 扛不动一份像样的市场报告</h2>
+<p>还是那个跨境卖家。他现在有了一个能查资料、能记住偏好的 Research Agent，于是给了它一个真实任务：“帮我出一份德国玩具市场的机会与风险报告。”这份报告要联网搜最新政策、要查竞品的财务表现、要核对合规手册、最后还要写成一份结论清晰的中文简报。</p>
+<p>他把这些能力一股脑全塞进一个 Agent：搜索工具、财务工具、合规知识库、写作指令……结果 Agent 开始犯迷糊——该搜政策时去查了财报，该核合规时又跑去搜新闻，最后输出一篇东拼西凑、结论和依据对不上的报告。<strong>不是能力不够，是一个脑子同时干四件专业活，必然顾此失彼。</strong></p>
+<p>这正是第 15、16 章处理的问题：当任务复杂到单个 Agent 扛不动时，要么按<strong>角色</strong>把它拆给多个 Agent 协作，要么按<strong>步骤</strong>把它拆成一条可控的流水线。Agno 对应两类能力——<strong>Team</strong> 和 <strong>Workflow</strong>。这一章要讲清它们各自怎么落地、以及一个关键判断：<strong>什么时候用 Team，什么时候用 Workflow，什么时候两个都别用。</strong></p>
+<h2>概念与主书映射：两种编排，别混用</h2>
+<p>第 15 章讲多 Agent 协作（谁来做），第 16 章讲 DAG 工作流（按什么步骤做）。Agno 把这两种思路做成了两个不同的原语：</p>
+<ul><li><strong>Team（对应第 15 章）</strong>：多个各有专长的 Agent 分工协作，由一个协调者动态决定“这一步该问谁”。适合需要<strong>专业角色判断</strong>、且下一步取决于上一步结果的开放任务。</li><li><strong>Workflow（对应第 16 章）</strong>：把任务拆成固定的步骤序列，每一步叫什么、谁负责、输入输出是什么都写死。适合<strong>流程明确、要恢复、要审计</strong>的任务。</li></ul>
+<p>一句话区分：<strong>Team 解决“谁来做”，Workflow 解决“按什么步骤做”。</strong> Team 的路径是模型运行时决定的、有弹性；Workflow 的路径是你事先编排的、可预测。这个差别决定了它们各自的适用场景，也决定了它们的可观测性——后面会看到，Workflow 的每一步天然可追踪，Team 的协调过程则需要额外观测。</p>
+<h2>Team：按角色分工</h2>
+<p>先看 Team。把那个手忙脚乱的 Research Agent 拆成三个专职角色——搜索、财务、主编，每个成员只拿自己该用的工具，由 <code>coordinate</code> 模式的协调者统筹：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.team.team import Team
+from agno.tools.duckduckgo import DuckDuckGoTools
+from agno.tools.yfinance import YFinanceTools
+
+web_agent = Agent(
+    name="Web Researcher",                   # 成员必须有清晰的 name
+    role="搜索最新市场与政策信息",             # role 告诉协调者“这一步该不该问我”
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[DuckDuckGoTools()],               # 只给搜索工具
+    instructions="用中文总结资料，并尽量附上来源链接。",
+    markdown=True,
+)
+
+finance_agent = Agent(
+    name="Finance Analyst",
+    role="查询公司与市场财务数据",
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[YFinanceTools(stock_price=True, company_info=True)],  # 只给财务工具
+    instructions="解释财务数据，避免堆砌过度专业的术语。",
+    markdown=True,
+)
+
+team = Team(
+    mode="coordinate",                       # 协调模式：由 leader 动态分派给成员
+    members=[web_agent, finance_agent],
+    model=OpenAIChat(id="gpt-4o"),           # 这是协调者（leader）用的模型
+    instructions=[
+        "你是中文商业研究主编。",
+        "整合成员的信息，先给结论，再列依据。",
+        "成员意见冲突时，明确标出不确定性，不要强行调和。",
+    ],
+    markdown=True,
+)
+
+team.print_response("分析某类跨境玩具在德国市场的机会与风险。", stream=True)</code></pre>
+<p><code>mode="coordinate"</code> 是关键：协调者读完任务后，根据每个成员的 <code>role</code> 决定先问谁、后问谁、要不要追问，最后把结果整合成一份报告。这正是第 15 章讲的“协调者模式”——有一个负责统筹的角色，成员各司其职。</p>
+<p>Team 的核心不是把 Agent 越拆越多，而是让每个成员的<strong>能力边界更清楚</strong>。工具越多，单个 Agent 越容易选错；按角色分配工具，等于给每个成员划定最小权限：</p>
+<table><thead><tr><th>角色</th><th>应该拥有</th><th>不应该拥有</th></tr></thead><tbody><tr><td>搜索 Agent</td><td>联网搜索、资料整理</td><td>财务解释、最终决策权</td></tr><tr><td>财务 Agent</td><td>财务数据工具</td><td>公开网页搜索的全量权限</td></tr><tr><td>合规 Agent</td><td>政策知识库</td><td>改价、下单等写操作</td></tr><tr><td>主编 Agent</td><td>综合、取舍、输出结构</td><td>随意调用所有危险工具</td></tr></tbody></table>
+<p>这张表其实就是第 15 章“分工即降低选择空间”的落地：Team 的价值之一，正是把工具按角色切开，让每个成员面对的选择更少、更不容易出错。</p>
+<h2>Workflow：按步骤流水线</h2>
+<p>如果任务的步骤是固定的——比如“检索资料 → 写草稿 → 人审 → 发布”——那么用 Workflow 比 Team 更稳。因为你不需要模型每次临场决定顺序，顺序本身就是确定的：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.workflow.v2 import Step, Workflow
+
+researcher = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    instructions="收集德国玩具市场的资料，列出关键发现和来源。",
+)
+
+writer = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    instructions="把研究要点写成一份结构清晰的中文摘要。",
+)
+
+workflow = Workflow(
+    name="研究写作流程",
+    steps=[
+        Step(name="研究阶段", agent=researcher),   # 每一步有名字、有负责的 agent
+        Step(name="写作阶段", agent=writer),       # 上一步的输出自动成为下一步的输入
+    ],
+)
+
+workflow.print_response("研究德国玩具市场的合规风险", markdown=True)</code></pre>
+<p>Workflow 的优势是<strong>可控与可回放</strong>：每一步叫什么、谁负责、输入输出是什么，都能被记录下来。这更接近第 16 章的 DAG 思维——步骤是事先画好的图，不是模型临场发挥。</p>
+<p>除了这种顺序执行，Workflow 还能表达更复杂的编排结构：</p>
+<ul><li><strong>顺序（sequential）</strong>：步骤一个接一个，前一步的输出喂给后一步——上面的例子就是。</li><li><strong>并行（parallel）</strong>：几个互不依赖的步骤同时跑，比如“同时搜政策、查财务、核合规”，再汇总。对应第 16 章 DAG 里的并行分支，能显著压缩总耗时。</li><li><strong>条件（conditional）</strong>：根据上一步的结果决定走哪条分支，比如“如果检索到高风险条款，就多加一个法务复核步骤”。</li><li><strong>循环（loop）</strong>：反复执行某一步直到满足条件，比如“草稿质量不达标就重写，最多三次”。</li></ul>
+<p>这四种结构合起来，就把第 16 章讲的 DAG 从概念变成了可执行的编排。关键在于：<strong>它们都是你事先声明的，路径可预测、可测试</strong>——这正是 Workflow 相对 Team 的根本优势。</p>
+<h2>Team 和 Workflow 组合起来</h2>
+<p>真实项目里，二者常常一起用。Workflow 管大阶段，Team 管某个阶段内部的智能协作：</p>
+<pre><code class="language-text">Workflow: 选题 → 研究 → 审校 → 发布
+                 │
+                 └─→ 这一步内部是一个 Team：
+                     搜索 Agent + 合规 Agent + 财务 Agent 协作产出研究结论</code></pre>
+<p>也就是说，<strong>Workflow 定骨架，Team 填某个关节里的智能</strong>。这个结构比“一个超级 Agent 干所有事”更适合生产，因为它同时拿到了两种编排的好处：</p>
+<ul><li>每个阶段可观测——卡在哪一步一目了然。</li><li>每个角色权限更小——搜索的碰不到改价。</li><li>某一步失败可以单独重试，不用从头再来。</li><li>人审节点可以插在任意阶段之间。</li><li>评测可以按阶段拆分，而不是只看最终一锤子输出。</li></ul>
+<h2>深入一层：coordinate 到底在做什么，以及和 pi 的分野</h2>
+<p><strong><code>coordinate</code> 模式下，协调者是怎么决定问谁的？</strong> 它本质上把每个成员<strong>当成一个工具</strong>来调用——成员的 <code>name</code> 和 <code>role</code> 就是这个“工具”的名字和说明。协调者读完任务，像调用工具一样“调用”某个成员、拿到结果、再决定下一步。所以第 3 章那条“工具的 docstring 就是模型看到的说明”在这里同样成立：<strong>成员的 <code>role</code> 写得含糊，协调者就会分派错人。</strong> 把 <code>role</code> 当成“这个成员的招聘启事”来写，才不会出现该搜政策却问了财务的情况。</p>
+<p><strong>Team 和 Workflow 最本质的区别在哪？</strong> 在于<strong>路径由谁决定</strong>。Team 的执行路径是协调者在运行时动态决定的——灵活，但也意味着每次跑的路径可能不同，较难精确复现和审计。Workflow 的路径是你事先编排死的——可预测、可回放、可按步测试。所以一条经验法则是：<strong>步骤能事先画出来的，用 Workflow；下一步取决于上一步内容、画不出固定图的，才用 Team。</strong> 对“要审计、要恢复”的生产流程，Workflow 的确定性几乎总是更值钱。</p>
+<p><strong>这和 pi 的做法什么关系？</strong> 第 15、16 章里，pi 作为 harness 并不内建 Team 或 Workflow 这样的高层原语——多 Agent 协作在 pi 里是“把子 Agent 当成一个工具/服务来调用”，工作流是“你自己写的编排代码或状态机”。pi 给你的是最底层的积木和完全的掌控；Agno 则把“协调者调度成员”和“步骤编排”封装成了 <code>Team</code> 和 <code>Workflow</code> 两个现成组件。同样一套多 Agent 与 DAG 方法论，Agno 换来的是几行代码就能起一个团队或流水线，代价是协调逻辑、路径选择这些细节被收进了框架内部，观测和调优要顺着它的接口来。</p>
+<h2>什么时候别上 Team/Workflow</h2>
+<p>不要为了显得高级而过早编排。以下情况，单个 Agent 反而更合适：</p>
+<ul><li>任务只需要一个工具或一个知识库就能完成。</li><li>没有清晰的角色边界——硬拆只会增加协调开销。</li><li>步骤不固定，每次都高度开放——那 Workflow 的确定性用不上。</li><li>还没有评测样本，无法判断“拆了之后到底有没有变好”。</li></ul>
+<p>正确的顺序是：<strong>先用单 Agent 跑通，再根据真实的失败点去拆。</strong> 第 15 章说得很直接——编排是为了<strong>解决</strong>复杂性，不是<strong>制造</strong>复杂性。没有 baseline 就上多 Agent，往往只是把一个可控的问题拆成了几个更难观测的问题。</p>
+<h2>动手看看</h2>
+<p>拿本章的例子做起点，做三个小实验：</p>
+<ol><li>给上面的 Team 再加一个 <code>compliance_agent</code>（挂第 37 章那个合规知识库），问一个同时涉及政策、财务、合规的问题，打开 <code>show_tool_calls</code>，观察协调者是<strong>按什么顺序</strong>分派给三个成员的——你会直观看到 <code>role</code> 如何影响分派。</li><li>把某个成员的 <code>role</code> 故意写得很含糊（比如只写“帮忙”），再跑一次，看协调者是不是开始分派错人。这就是“role 即招聘启事”的反面教材。</li><li>把 Workflow 的两步顺序流，改成先并行跑“搜索”和“财务”两步、再汇总的结构（如果 API 支持声明并行步骤），对比总耗时的变化——这是 DAG 并行分支省时的直接体现。</li></ol>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：成员 <code>role</code> 写得含糊，协调者分派错人。</strong></p>
+<ul><li>现象：该让搜索 Agent 干的活，被派给了财务 Agent，输出驴唇不对马嘴。</li><li>原因：<code>coordinate</code> 模式把成员当工具调，<code>role</code> 就是模型看到的说明，含糊等于没说清。</li><li>对策：把每个成员的 <code>role</code> 当“招聘启事”写清楚——擅长什么、什么任务该找它、什么不该。</li></ul>
+<p><strong>坑二：该用 Workflow 的固定流程，硬上了 Team。</strong></p>
+<ul><li>现象：一个明明是“检索→写→审→发”的固定流程，用 Team 跑得每次路径都不一样，没法复现也没法审计。</li><li>原因：把“步骤确定的任务”交给了运行时动态调度，白白丢掉了确定性。</li><li>对策：步骤能事先画出来的用 Workflow，只有下一步取决于上一步内容时才用 Team。</li></ul>
+<p><strong>坑三：工具没按角色切，每个成员都能碰危险操作。</strong></p>
+<ul><li>现象：搜索 Agent 居然也能调改价工具，越权风险散落在每个成员身上。</li><li>原因：图省事给所有成员挂了同一套全量工具，没有按角色做最小权限分配。</li><li>对策：按上文那张角色权限表分配工具，写操作只给该有的成员，配合第 36 章的 human-in-the-loop。</li></ul>
+<p><strong>坑四：没有单 Agent baseline 就上多 Agent。</strong></p>
+<ul><li>现象：拆成 Team 后感觉“更专业”，但说不清到底比单 Agent 好在哪，成本还翻了几倍。</li><li>原因：没有评测样本作对照，编排的收益全靠感觉。</li><li>对策：先跑通单 Agent 并留下评测样本，再按真实失败点拆分，用数据证明编排确实更好。</li></ul>
+<h2>Agno vs 主书 pi 做法</h2>
+<table><thead><tr><th>能力</th><th>Agno 怎么做</th><th>pi（harness）怎么做</th><th>各自适合谁</th></tr></thead><tbody><tr><td>多 Agent 协作</td><td><code>Team(mode="coordinate", members=[...])</code>，协调者动态分派</td><td>把子 Agent 当成工具/服务调用，自己写调度逻辑</td><td>Agno 几行起一个团队；pi 完全掌控调度</td></tr><tr><td>角色与权限</td><td>成员的 <code>name</code>/<code>role</code> + 各自的 <code>tools</code> 切分</td><td>每个子 Agent 的能力与权限由你在接入时定义</td><td>两者理念一致，Agno 把角色做成了字段</td></tr><tr><td>步骤编排</td><td><code>Workflow(steps=[Step(...)])</code>，声明顺序/并行/条件/循环</td><td>自己写编排代码或状态机表达 DAG</td><td>Agno 声明式更快；pi 灵活到任意控制流</td></tr><tr><td>路径可预测性</td><td>Workflow 路径事先编排、可回放；Team 路径运行时动态</td><td>编排逻辑是你写的代码，可预测性由你保证</td><td>要审计/恢复选 Workflow 或 pi 的显式编排</td></tr><tr><td>组合使用</td><td>Team 可嵌进 Workflow 的某个 Step</td><td>自由组合，边界由你的代码定义</td><td>Agno 提供现成组合；pi 无框架约束</td></tr></tbody></table>
+<p>分野和前几章一致：Agno 是<strong>应用框架</strong>，把“协调者调度成员”和“步骤编排”封装成 <code>Team</code> 和 <code>Workflow</code> 两个开箱即用的原语，让你几行代码就能起一个团队或一条流水线；pi 是 <strong>harness</strong>，把多 Agent 协作看作“调用子 Agent 服务”、把工作流看作“你自己写的编排代码”，更灵活、也更要求你亲手把路径和权限编排清楚。底层是同一套方法论——<strong>协调者模式、DAG 编排</strong>——只是抽象层次不同。而“该用 Team 还是 Workflow、该不该编排”的判断，无论用哪个框架，都得回到那句话：<strong>编排是为了解决复杂性，不是制造复杂性。</strong></p>
+<h2>工程检查项</h2>
+<ul><li>每个 Team 成员是否有清晰的 <code>name</code>/<code>role</code>/<code>instructions</code>？</li><li>工具是否按角色做了最小化分配，写操作是否只给了该有的成员？</li><li>Workflow 的每一步是否有可测试的输入输出？</li><li>高风险步骤之间是否插入了人审节点？</li><li>是否能记录每个成员、每个步骤的成本、延迟和失败？</li><li>是否有单 Agent baseline，用来证明 Team/Workflow 确实带来了改进？</li></ul>
+<h2>小结</h2>
+<ol><li><strong>Team 解决“谁来做”</strong>（对应第 15 章）：<code>mode="coordinate"</code> 由协调者按成员 <code>role</code> 动态分派，适合需要专业角色判断、路径开放的任务。</li><li><strong>Workflow 解决“按什么步骤做”</strong>（对应第 16 章）：<code>Step</code> 声明顺序/并行/条件/循环，路径事先编排、可预测、可回放，适合要恢复、要审计的固定流程。</li><li><strong>二者可组合</strong>：Workflow 定骨架，Team 填某个关节里的智能协作——比“一个超级 Agent”更可观测、权限更小、失败可重试。</li><li><strong>成员 <code>role</code> 就是招聘启事</strong>：<code>coordinate</code> 把成员当工具调，<code>role</code> 写含糊就会分派错人；工具要按角色做最小权限切分。</li><li><strong>别过早编排</strong>：先用单 Agent 跑通并留下评测 baseline，再按真实失败点拆分——编排是为了解决复杂性，不是制造复杂性。</li></ol>
+<p>现在 Research Agent 已经从单打独斗成长为一支分工明确、流程可控的团队。但它仍然只活在一个本地 Python 脚本里，跑完就停。下一章，我们把这套能力推上运行时——让它变成一个能被远程调用、能观测、能恢复、能取消的服务。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch38-agno-memory-storage.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 38 章 · Agno Storage、Memory 与 State</span></a><a class="pager-next" href="ch40-agno-agentos-runtime.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 40 章 · Agno AgentOS 与运行时</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

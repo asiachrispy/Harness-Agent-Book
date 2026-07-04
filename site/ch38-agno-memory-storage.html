@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 38 章 · Agno Storage、Memory 与 State | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="会话恢复、长期偏好、任务状态与临时上下文" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 38 章 · Agno Storage、Memory 与 State | Harness Agent" />
+  <meta property="og:description" content="会话恢复、长期偏好、任务状态与临时上下文" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch38-agno-memory-storage.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch38-agno-memory-storage.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html" class="is-current"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 10 · Agno 实战附册</span></div>
+        <div class="article-body book-body">
+          <h1>第 38 章 · Agno Storage、Memory 与 State</h1>
+<h2>关掉页面，它就把你忘得一干二净</h2>
+<p>还是那个跨境卖家。上一章他给 Research Agent 接上了知识库，问“含锂电池玩具能不能发德国”，Agent 能翻手册、能引条款，答得有理有据。他很满意，第二天打开电脑继续昨天的选品讨论——结果 Agent 一脸茫然：不记得他是谁、不记得昨天聊到哪、更不记得他反复强调过“报告要中文、只看欧盟市场”。每次对话都像第一次见面。</p>
+<p>问题不在模型笨，而在于<strong>它没有记忆</strong>。前两章的工具和知识库，能力都只在“当前这一次调用”里有效：函数返回了、检索命中了，一旦这次 <code>run</code> 结束，用户是谁、聊过什么、任务进行到哪一步，全部随进程消散。一个记不住事的 Agent，永远只能当一次性问答机器，做不成能托付业务的长时系统。</p>
+<p>这正是第 8、9、11 章反复处理的问题：<strong>上下文的持久化与记忆的分层</strong>。第 11 章讲多轮会话如何保存和恢复，第 8、9 章讲上下文里什么该留、什么该丢。这一章要做的，是看 Agno 用 Storage、Memory、State、Context 四件工具，把这套模式落成可运行的代码——并且讲透一个最容易搞混的问题：<strong>这四个东西到底各管什么。</strong></p>
+<h2>四个概念，一句话辨析</h2>
+<p>初学者最大的困惑是 Storage、Memory、State、Context 听起来都像“记东西”，于是随手乱塞，最后 Memory 里堆满过期资料、State 污染进用户画像、Context 爆了窗口。其实它们回答的是四个完全不同的问题，记住这组对应关系，后面就不会错：</p>
+<ul><li><strong>Storage = 聊过什么</strong>：这次会话的完整消息记录，用来让系统能恢复、回放、审计。对应第 11 章的会话持久化。</li><li><strong>Memory = 用户是谁</strong>：跨会话仍有价值的长期偏好和稳定事实，比如“这个卖家只做欧盟、报告要中文”。对应第 8、9 章讲的“长期记忆”。</li><li><strong>State = 进行到哪</strong>：当前这个任务跑到第几步、查过哪些来源、审批过没有。是运行中的机器状态，任务结束就该丢。</li><li><strong>Context = 本次额外参考</strong>：这一轮临时注入给模型看的资料，比如当前店铺、当前品类、刚检索命中的片段。不一定持久，也不一定值得记住。</li></ul>
+<p>一个生活化的类比：Storage 是<strong>聊天记录</strong>，Memory 是<strong>通讯录里对这个人的备注</strong>，State 是<strong>这次通话的便签</strong>，Context 是<strong>通话时手边翻开的那份文件</strong>。四者独立又配合，混用就是灾难。下面逐个落到 Agno 代码上。</p>
+<h2>Storage：让会话能被恢复</h2>
+<p>Storage 负责“这次会话发生了什么”。给 Agent 挂上 <code>SqliteStorage</code>，配合 <code>add_history_to_messages</code>，它就能在下次以同一个 <code>session_id</code> 启动时，把最近几轮对话自动拼回上下文：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.storage.sqlite import SqliteStorage
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    user_id="seller_001",                    # 谁在用（贯穿会话与记忆的主键）
+    session_id="research_2026_07_04",        # 哪一次会话（同 id 才能续上）
+    storage=SqliteStorage(
+        table_name="agent_sessions",
+        db_file="tmp/agents.db",             # 会话落地到本地 SQLite
+    ),
+    add_history_to_messages=True,            # 把历史消息自动拼进本轮提示
+    num_history_responses=3,                 # 只回填最近 3 轮，控制窗口和成本
+    instructions="你是跨境电商研究助手，回答时参考最近对话。",
+    markdown=True,
+)
+
+# 第二天用同一个 session_id 再跑，Agent 就能接上昨天的对话
+agent.print_response("接着昨天的选品，德国那边还有别的品类值得看吗？", stream=True)</code></pre>
+<p>这和第 11 章的会话持久化是同一件事。要抓住一个关键点：<strong>Storage 的价值不是“让模型自动记住一切”，而是让系统能恢复、回放、审计</strong>。存进 SQLite 的是原始消息流，模型并不会自动“理解”它——真正让模型看见历史的是 <code>add_history_to_messages</code> 这个开关，而 <code>num_history_responses</code> 决定回填多少。存下来和喂进去是两件事，别混。</p>
+<h2>Memory：让它记住用户是谁</h2>
+<p>Storage 存的是“说过的话”，Memory 存的是“从话里提炼出的、关于这个用户的长期事实”。开启 <code>enable_user_memories</code> 后，Agno 会在对话中自动抽取值得长期记住的偏好，写进独立的 Memory 库；下次即便换了新会话，这些偏好依然生效：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.memory.v2.db.sqlite import SqliteMemoryDb
+from agno.memory.v2.memory import Memory
+from agno.models.openai import OpenAIChat
+from agno.storage.sqlite import SqliteStorage
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    user_id="seller_001",
+    session_id="research_2026_07_05",        # 换了新会话，但 user_id 不变
+    memory=Memory(
+        db=SqliteMemoryDb(                   # Memory 用独立的库，和会话物理隔离
+            table_name="user_memory",
+            db_file="tmp/user_memory.db",
+        ),
+    ),
+    storage=SqliteStorage(
+        table_name="agent_sessions",
+        db_file="tmp/agents.db",
+    ),
+    enable_user_memories=True,               # 自动抽取并保存用户长期偏好
+    enable_session_summaries=True,           # 为每次会话生成摘要，便于跨会话回顾
+    add_history_to_messages=True,
+    instructions=[
+        "你是跨境电商研究助手。",
+        "可以使用记住的用户偏好，但不要重复暴露其隐私信息。",
+    ],
+    markdown=True,
+)</code></pre>
+<p>Memory 和 Storage 用两个独立的库，不是偶然——它们的生命周期和删除策略完全不同。会话可以定期归档清理，用户偏好却要长期保留、还要支持用户自己查看和删除。哪些该进 Memory，是一条工程红线：</p>
+<p>适合进 Memory 的：用户偏好的语言/格式/详细程度、常做的业务类型、明确要求长期记住的事实、稳定且非敏感的工作背景。</p>
+<p><strong>绝对不能</strong>进 Memory 的：密码/API Key/银行卡等凭据、一次性任务参数、某次 RAG 检索命中的资料片段（上一章的坑四）、高敏感个人信息。核心判断标准就一条：<strong>它是“关于这个人的稳定事实”，还是“这次任务的临时数据”？</strong> 前者进 Memory，后者不进。</p>
+<h2>State：记住任务进行到哪一步</h2>
+<p>State 是运行中的机器状态：研究任务跑到第几步、已经查过哪些来源、审批是否通过。它服务当前任务，可恢复、可检查、也可丢弃。在 Agno 里，State 就是 <code>session_state</code> 这个字典，工具函数可以直接读写它：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+
+def mark_source_checked(agent: Agent, source: str) -&gt; str:
+    """记录一个已经核查过的资料来源，避免重复核查。"""
+    # 工具直接读写 agent.session_state，这就是 State 的落点
+    checked = agent.session_state.setdefault("checked_sources", [])
+    if source in checked:
+        return f"来源已核查过，跳过：{source}"
+    checked.append(source)
+    return f"已记录来源：{source}（累计 {len(checked)} 个）"
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    session_state={"checked_sources": []},   # 任务开始时的初始状态
+    tools=[mark_source_checked],
+    add_state_in_messages=True,              # 让模型在提示里看得到当前 state
+    instructions=[
+        "调研时记录已经检查过的来源。",
+        "不要重复检查同一个来源。",
+    ],
+)
+
+agent.print_response("帮我核查德国玩具合规的三个官方来源，别重复。", stream=True)</code></pre>
+<p>State 的特点是<strong>贴着任务、随任务生灭</strong>。任务结束后，最多把有长期价值的结论提炼进 Memory（比如“该品类德国主管机构是 X”），绝不要把完整的运行过程全写进去——那只会把用户画像变成一堆流水账。</p>
+<h2>Context：这一轮的额外参考资料</h2>
+<p>Context 是本次运行注入给模型的临时资料，比如当前市场、当前品类、当前文件 ID。它用 <code>context=</code> 传入，配合 <code>add_state_in_messages</code>（或在 instructions 里用占位符引用），就能把这些值渲染进本轮提示：</p>
+<pre><code class="language-python">agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    context={"market": "Germany", "category": "toys"},   # 本轮参考，不持久
+    instructions=[
+        "当前市场：{market}",
+        "当前品类：{category}",
+        "回答时紧扣这个市场和品类，不要泛泛而谈。",
+    ],
+    add_state_in_messages=True,
+)
+
+agent.print_response("这个市场这个品类，最近有什么值得关注的动向？", stream=True)</code></pre>
+<p>Context 和 State 形态上都像“运行时的一个字典”，区别在语义：State 是<strong>任务自己在推进中改写</strong>的进度，Context 是<strong>你从外部注入</strong>的本轮参考。检索命中的知识片段就是典型的 Context——它只应该活在这一轮，不该顺手写进 Memory。</p>
+<h2>深入一层：为什么 Agno 把它们做成四个东西</h2>
+<p><strong>为什么不合并成一个“记忆”系统？</strong> 因为它们的数据生命周期、删除策略、隐私等级完全不同。Storage 要支持审计和归档，Memory 要支持用户查看和被遗忘权，State 要支持任务中断续跑，Context 用完即弃。合并成一个，等于把四种截然不同的治理需求塞进一个抽象里——这恰恰是第 8、9 章反复警告的“上下文一锅烩”。Agno 把它们拆成四个配置位，本质是把这条治理边界<strong>显式化</strong>了。</p>
+<p><strong>这和 pi 的做法有什么不同？</strong> 第 11 章里，pi 作为 harness，把这些统统当作“你自己在其上管理的上下文”：历史消息要你自己决定截断多少，长期记忆要你自己写工具去存取，任务状态要你自己维护一个对象。pi 给你的是<strong>机制和完全的掌控</strong>。Agno 则把这四件事做成了开箱即用的组件——<code>add_history_to_messages</code>、<code>enable_user_memories</code>、<code>session_state</code>、<code>context</code> 各是一个开关或参数。换来的是速度，代价是：<strong>边界仍然要你自己划</strong>。框架能帮你存，但“这条信息该进哪个桶”永远是你的判断，没有任何开关能替你决定“这段检索结果算不算用户偏好”。</p>
+<p><strong><code>enable_user_memories</code> 自动抽取，靠谱吗？</strong> 它是便捷，不是保险。模型抽取偏好时可能把一次性需求误判成长期偏好（比如“这次报告我要英文的”被记成“用户偏好英文”）。所以生产系统里，Memory 需要一个<strong>用户可见、可编辑、可删除</strong>的入口，而不是全权交给自动抽取。这也对应第 9 章“记忆要可控、可纠错”的原则。</p>
+<h2>动手看看</h2>
+<p>拿本章的 Storage 示例做起点，做三个小实验，直观感受四者的差别：</p>
+<ol><li>把 <code>num_history_responses</code> 从 3 改成 0，用同一个 <code>session_id</code> 再问“接着昨天的”——你会发现 Agent 又失忆了。这说明<strong>存下来 ≠ 喂进去</strong>，回填多少完全由这个参数决定。</li><li>开启 <code>enable_user_memories</code>，先告诉它“我只做欧盟市场，报告要中文”，然后<strong>换一个新的 <code>session_id</code></strong> 再问它一个宽泛问题，看它是否还记得你的偏好。这是 Memory 跨会话生效的直接证据。</li><li>给 State 示例连续核查同一个来源两次，观察第二次是否命中 <code>mark_source_checked</code> 里的“已核查过，跳过”——你就亲眼看到 State 如何服务当前任务的去重。</li></ol>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：以为存进 Storage，模型就自动知道了。</strong></p>
+<ul><li>现象：明明配了 <code>SqliteStorage</code>，Agent 却对上一轮说过的话毫无印象。</li><li>原因：Storage 只负责把消息落地，让模型看见历史的是 <code>add_history_to_messages</code>，回填几轮由 <code>num_history_responses</code> 决定，二者没开等于白存。</li><li>对策：持久化和上下文回填是两件事，两个开关都要按需配置，并根据窗口和成本调 <code>num_history_responses</code>。</li></ul>
+<p><strong>坑二：把临时检索结果写进了长期 Memory。</strong></p>
+<ul><li>现象：某条已经过期的政策条款，被 Agent 反复当作“事实”引用，怎么都纠不过来。</li><li>原因：分不清 Knowledge/Context（本轮证据）和 Memory（长期偏好），把检索命中的片段顺手记成了长期记忆。</li><li>对策：检索结果只进本轮 Context，任务结束即弃；Memory 只存“关于用户的稳定事实”，政策资料靠知识库重新检索。</li></ul>
+<p><strong>坑三：把 State 的运行过程污染进了用户画像。</strong></p>
+<ul><li>现象：Memory 里堆满了“第 3 步查了某来源”“审批通过了”这类流水账，真正的用户偏好被淹没。</li><li>原因：任务结束时把整个 <code>session_state</code> 无差别地提炼进了 Memory。</li><li>对策：State 随任务生灭，只把有长期价值的结论（而非过程）择要写进 Memory。</li></ul>
+<p><strong>坑四：Memory 里记了敏感信息，又没有删除入口。</strong></p>
+<ul><li>现象：用户要求删除自己的数据，却发现偏好、身份信息散落各处无从下手。</li><li>原因：<code>enable_user_memories</code> 自动抽取时可能带进敏感字段，且没有为 Memory 设计用户可控的查看/删除接口。</li><li>对策：入库前做敏感信息过滤，为 Memory 提供用户可见、可编辑、可删除的入口，把生命周期写进隐私策略。</li></ul>
+<h2>Agno vs 主书 pi 做法</h2>
+<table><thead><tr><th>能力</th><th>Agno 怎么做</th><th>pi（harness）怎么做</th><th>各自适合谁</th></tr></thead><tbody><tr><td>会话持久化</td><td><code>SqliteStorage</code> + <code>add_history_to_messages</code> + <code>num_history_responses</code></td><td>自己维护消息存储，自己决定截断与回填策略</td><td>Agno 开箱即用；pi 完全掌控历史裁剪</td></tr><tr><td>长期记忆</td><td><code>Memory</code> + <code>enable_user_memories</code> 自动抽取偏好</td><td>自己写工具存取长期记忆，自己定抽取规则</td><td>Agno 省心；pi 精确控制记什么、怎么记</td></tr><tr><td>任务状态</td><td><code>session_state</code> 字典，工具内直接读写</td><td>自己维护一个任务状态对象并在循环里传递</td><td>两者理念一致，Agno 提供现成的字典入口</td></tr><tr><td>本轮上下文</td><td><code>context=</code> + <code>add_state_in_messages</code> 渲染进提示</td><td>手动把参考资料拼进本轮 prompt</td><td>Agno 用占位符更方便；pi 更贴近原语</td></tr><tr><td>数据边界</td><td>拆成四个配置位，边界显式化，但划分仍靠你</td><td>全部是“你管理的上下文”，边界从头到尾由你划</td><td>都需人工判断，Agno 把边界摆在了明面上</td></tr></tbody></table>
+<p>分野和前两章一致：Agno 是<strong>应用框架</strong>，把持久化、记忆、状态、上下文做成四个开箱即用的组件，让你几个参数就能拥有一个“记得住事”的 Agent；pi 是 <strong>harness</strong>，把这些都当作“你在其上管理的上下文”，更灵活、也更要求你亲手划清每一条边界。底层的模式是同一套——<strong>会话恢复、记忆分层、状态管理、上下文注入</strong>——只是抽象层次不同。而无论用哪个，那条“Storage=聊过什么、Memory=用户是谁、State=进行到哪、Context=本次额外参考”的边界，永远是工程师的责任，不是框架的开关。</p>
+<h2>工程检查项</h2>
+<ul><li>是否为每次会话明确 <code>user_id</code> 与 <code>session_id</code>（跨会话续接与记忆归属的主键）？</li><li>Storage 是否支持备份、审计和按需删除？</li><li>Memory 是否有敏感信息过滤，以及用户可见、可编辑、可删除的入口？</li><li>State 是否能在后台任务中断后恢复进度？</li><li>Context 是否控制了长度，避免把无关资料塞爆窗口？</li><li>是否把 Storage/Memory/State/Context 各自的数据生命周期写进了隐私策略？</li></ul>
+<h2>小结</h2>
+<ol><li><strong>四个概念一句话辨析</strong>：<strong>Storage=聊过什么</strong>（会话恢复/回放/审计）、<strong>Memory=用户是谁</strong>（跨会话的长期偏好）、<strong>State=进行到哪</strong>（当前任务进度）、<strong>Context=本次额外参考</strong>（本轮临时资料）。对应主书第 8、9、11 章。</li><li><strong>存下来 ≠ 喂进去</strong>：<code>SqliteStorage</code> 负责落地，<code>add_history_to_messages</code> 与 <code>num_history_responses</code> 才决定模型看见多少历史。</li><li><strong>Memory 只存“关于用户的稳定事实”</strong>：临时任务参数、检索片段、敏感凭据都不该进，且必须提供用户可控的删除入口。</li><li><strong>State 随任务生灭</strong>：只把有长期价值的结论提炼进 Memory，不要把运行过程污染进用户画像。</li><li>Agno 把四者做成开箱即用的配置位，但<strong>数据边界的划分永远是工程师的责任</strong>——能恢复、能回放、能删除，才是真正可上线的长期 Agent。</li></ol>
+<p>现在 Research Agent 既能动手、能查资料，又能记住用户和进度，成了一个像样的长时系统。但它仍是<strong>一个</strong> Agent 在单打独斗。下一章，我们把它拆成分工协作的团队，再用工作流把多个步骤稳稳地串起来。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch37-agno-knowledge-rag.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 37 章 · Agno Knowledge 与 RAG</span></a><a class="pager-next" href="ch39-agno-team-workflow.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 39 章 · Agno Team 与 Workflow</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

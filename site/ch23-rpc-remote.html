@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 23 章 · RPC 与远程驱动 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="用 RPC + 会话树远程驱动 agent（替代重型工作流引擎）" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 23 章 · RPC 与远程驱动 | Harness Agent" />
+  <meta property="og:description" content="用 RPC + 会话树远程驱动 agent（替代重型工作流引擎）" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch23-rpc-remote.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch23-rpc-remote.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html" class="is-current"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 7 · 生产架构</span></div>
+        <div class="article-body book-body">
+          <h1>第 23 章 · RPC 与远程驱动</h1>
+<h2>Agent 不能只活在你的终端里</h2>
+<p>那个卖家的选品 Agent 要变成给同行用的产品了，第一个现实问题就冒出来：总不能让每个卖家都在自己电脑的终端里敲命令吧？他们要的是<strong>打开浏览器就能用</strong>；而且有些调研任务一跑就是几十分钟，卖家关掉网页去忙别的、回头还能看到进度；甚至他想在手机上随时瞄一眼 Agent 跑到哪了。</p>
+<p>这些需求归结成一句话：<strong>Agent 得运行在别处(服务器)，用户通过某种协议远程驱动它</strong>。具体来说有三类场景：</p>
+<ul><li>一个 <strong>Web 界面</strong>，用户在浏览器里用 Agent——Agent 得跑在服务器上。</li><li>一个<strong>长时间任务</strong>，要跑几十分钟——不能占着你的终端。</li><li>一个 <strong>App</strong>，想调用远端的 Agent 能力。</li></ul>
+<p>而 Agent 又是<strong>有状态的(stateful)</strong>：它有会话树、上下文、正在用的工具、跑到一半的任务。远程驱动一个有状态的东西，不能只是“发个请求收个结果”那么简单——你得能中途接管、断线重连、回到会话的某个历史节点。</p>
+<h2>模式：把 Agent 变成可远程操作的有状态服务</h2>
+<p>要远程驱动一个有状态的 Agent，需要三样东西，缺一不可：</p>
+<ol><li><strong>可寻址的会话(addressable session)</strong>：每个会话有 ID，能被远程精确定位、随时“接上”(回顾第 11 章——会话是可持久化、可寻址的)。没有这个，远程端根本不知道要驱动的是哪个会话。</li><li><strong>一套远程指令协议(remote protocol)</strong>：远程端能发出“继续这个会话”“调用这个工具”“导航到会话树的某个节点”“从这里 fork 一个分支”等指令，而且指令格式两端约定好、能序列化传输。</li><li><strong>状态在服务端(server-side state)</strong>：会话状态存在服务端，客户端只是“驱动”它——这样<strong>客户端断开重连，状态还在</strong>。手机息屏了、浏览器关了，服务端那个会话照样活着。</li></ol>
+<p>这套东西通常用 <strong>RPC(Remote Procedure Call，远程过程调用)</strong> 来实现：客户端像调用本地函数一样，调用运行在远端的 Agent 操作——底层的网络传输、序列化、连接管理都被 RPC 框架藏起来了。</p>
+<h2>有状态 RPC 和无状态 REST 的区别</h2>
+<p>这里要点破一个关键区别，否则容易把它做成普通的 Web API。</p>
+<ul><li>一个<strong>无状态(stateless)</strong>的 REST 接口，每个请求都是独立的：请求里带上所有信息，服务端处理完就忘。这对“查个价、下个单”够用。</li><li>但 Agent 是<strong>有状态</strong>的：第二条消息的含义，依赖第一条建立的上下文；你回退到会话树的某个节点再 fork，依赖整棵树都还在服务端。</li></ul>
+<p>所以驱动 Agent 的 RPC 更像是“<strong>远程操作一个活着的对象</strong>”，而不是“发一串互不相干的请求”。这也解释了为什么需要“可寻址会话”——每个远程指令都得先说清“我要操作<strong>哪个</strong>会话”，服务端才能把它接到正确的状态上下文里。</p>
+<h2>用 pi 实现：RPC 与会话树导航</h2>
+<p>这正是 pi 的一项核心能力(也是它 fork 增量里的重点)。pi 提供了：</p>
+<ul><li><strong>RPC 模式</strong>(<code>packages/coding-agent/src/modes/rpc/</code>)：让外部程序通过 RPC 远程驱动 agent。</li><li><strong>会话树导航(session tree navigation)</strong>(<code>core/agent-session-tree.ts</code>)：远程端能在会话树里前后移动、分叉。</li><li><strong>pi-web 远程</strong>(<code>docs/pi-web-remote.md</code>)：一个真实的应用——Web 前端经 RPC 远程操作后端的 Agent。</li></ul>
+<p>概念上，远程驱动像这样：</p>
+<pre><code class="language-ts"><span class="tok-c">// 客户端(如 Web 后端)通过 RPC 连接到运行 Agent 的服务</span>
+<span class="tok-k">const</span> client = <span class="tok-k">await</span> pi.<span class="tok-f">connectRpc</span>({ endpoint: <span class="tok-s">"..."</span> });
+
+<span class="tok-c">// 像调本地一样:在指定会话上追加消息并推进</span>
+<span class="tok-k">await</span> client.<span class="tok-f">session</span>(sessionId).<span class="tok-f">send</span>(<span class="tok-s">"继续分析这份数据"</span>);
+
+<span class="tok-c">// 在会话树里导航:回到某个节点、开新分支</span>
+<span class="tok-k">await</span> client.<span class="tok-f">session</span>(sessionId).<span class="tok-f">navigateTo</span>(nodeId);
+<span class="tok-k">await</span> client.<span class="tok-f">session</span>(sessionId).<span class="tok-f">fork</span>();</code></pre>
+<p>注意每个调用都以 <code>session(sessionId)</code> 开头——这就是“可寻址会话”的落地：先定位到哪个会话，再对它下指令。因为<strong>状态在服务端、会话可寻址</strong>，这套机制天然支持：<strong>Web 驱动</strong>(第 32 章的后台 Agent)、<strong>跨机器交接</strong>(第 18 章的 handoff)、<strong>断线恢复</strong>(第 11 章)——客户端断了重连，<code>session(sessionId)</code> 一接，还是原来那个会话。</p>
+<h2>互操作：RPC、MCP、A2A 分别解决什么</h2>
+<p>Agent 生态里有几个相近的词，很容易混：</p>
+<table><thead><tr><th>机制</th><th>你在连接什么</th><th>典型问题</th><th>本书位置</th></tr></thead><tbody><tr><td><strong>MCP</strong></td><td>Agent 接外部工具 / 数据源</td><td>“我怎么复用别人写好的工具？”</td><td>第 4 章</td></tr><tr><td><strong>RPC</strong></td><td>客户端远程驱动一个有状态 Agent</td><td>“Web/App 怎么操作远端会话？”</td><td>本章</td></tr><tr><td><strong>A2A / Agent-to-Agent</strong></td><td>一个 Agent 把任务交给另一个 Agent 服务</td><td>“不同 Agent 系统之间怎么协作？”</td><td>第 18、23 章</td></tr></tbody></table>
+<p>判断方式很简单：</p>
+<ul><li>如果对方是一个<strong>工具能力</strong>，用 MCP 或普通工具封装。</li><li>如果对方是一个<strong>有状态会话</strong>，用 RPC 远程驱动。</li><li>如果对方是一个<strong>独立 Agent 服务</strong>，把它当成远端协作者：要定义任务输入、能力边界、会话 ID、返回格式和失败语义。</li></ul>
+<p>在 pi 视角下，A2A 不需要神秘化。最保守的做法，是把远端 Agent 暴露成一个受控工具或 RPC 服务：本地 Agent 发出任务请求，远端 Agent 在自己的会话里执行，最后返回结构化结果与 trace 链接。这样既保留了 Agent 协作能力，又不把两个系统的上下文硬塞到一起。</p>
+<p>关键原则是：<strong>跨 Agent 传任务，不传一整个脑子。</strong> 交给对方的应该是目标、约束、必要上下文和可验证输出，而不是把本地完整会话原样丢过去。</p>
+<h2>与原书的对比：轻量 RPC vs 重型工作流引擎</h2>
+<p>原书这一部分讲的是 <strong>Temporal</strong>——一个重型的分布式工作流引擎，提供持久化执行、自动重试、跨服务编排等强能力，适合大规模、高可靠的企业编排。</p>
+<p>pi 的 RPC + 会话树是一条<strong>更轻的路</strong>:</p>
+<table><thead><tr><th></th><th>Temporal(原书)</th><th>pi RPC + 会话树</th></tr></thead><tbody><tr><td>定位</td><td>重型分布式工作流引擎</td><td>轻量远程驱动有状态 Agent</td></tr><tr><td>能力</td><td>持久执行、自动重试、跨服务</td><td>远程驱动、会话导航、断线恢复</td></tr><tr><td>复杂度</td><td>高，需独立部署</td><td>低，harness 内建</td></tr><tr><td>适合</td><td>大规模企业编排</td><td>中小规模、Web/App 驱动 Agent</td></tr></tbody></table>
+<p><strong>诚实地说</strong>：如果你要做的是需要“持久执行 + 强可靠性保证”的大规模编排，Temporal 这类引擎仍是更成熟的选择——pi 的 RPC 不替代它。但对绝大多数“把 Agent 搬上 Web/服务端”的需求，pi 内建的这套已经够用，而且轻得多。<strong>用对量级，别过度工程。</strong></p>
+<h2>真实案例：pi-app 怎么远程驱动一个本地 Agent</h2>
+<p>上面讲的都是原理，来看一个真实的产品——<strong>pi-app</strong>(pi 的 Web + macOS 界面)。它就是“通过 RPC 远程驱动有状态 Agent”的活样本，而且把这件事做到了手机上：你可以用手机浏览器，完整控制跑在家里电脑上的 pi 会话——发消息、切模型、fork 分支、读文件，一样不少。</p>
+<p>它的实现恰好印证了本章的每个要点：</p>
+<ul><li><strong>状态在服务端</strong>:pi-app 不自建存储，直接读写本机的 <code>~/.pi/agent/</code> 会话目录——和 CLI 用的是同一份数据。你在终端里跑的会话，浏览器里能接着看、接着聊(第 11 章的“可寻址会话”落地)。</li><li><strong>一套远程指令经由 RPC</strong>:pi-app 的新能力统一走 <code>pi RPC → rpc-manager → UI</code> 这条链，前端只是“驱动”服务端的 <code>AgentSession</code>，而非自己实现一套 Agent 逻辑。</li><li><strong>默认关闭，显式打开</strong>：远程访问默认不开(只监听本机)。要开启，得在设置里生成<strong>配对链接 / 二维码</strong>，手机扫码写入一个 httpOnly 会话 cookie；脚本场景则用 <code>Authorization: Bearer &lt;token&gt;</code>。</li></ul>
+<p>启动远程模式就一行命令：</p>
+<pre><code class="language-bash">pi-web --remote --hostname 0.0.0.0     # 开启远程鉴权,绑定局域网
+# 配合 Tailscale 更安全:绑到 tailnet 内网地址
+pi-web --remote --hostname $(tailscale ip -4)</code></pre>
+<p>没有公网 IP?pi-app 还内建了隧道方案(Tailscale Funnel / Cloudflare Quick Tunnel)，一条命令拿到临时 HTTPS 公网 URL——但<strong>仍然要求先配对 + token 鉴权</strong>才能访问。这是一个很好的安全示范：<strong>远程能力要“默认关闭、显式开启、始终鉴权”</strong>(呼应第 26、27 章)。</p>
+<blockquote><p>值得学的一点：pi-app 坚持“能力来自 pi，表达来自 pi-web”——它不重新实现 Agent，只是给同一个 pi 运行时套一层界面。这正是第 34 章“在 harness 之上构建”的现实写照。</p></blockquote>
+<h2>动手看看</h2>
+<p>在本机试一次“远程”驱动：开启 <code>pi-web --remote</code>，用同一台机器的浏览器连上去，发一条消息，再打开终端 <code>pi</code> 列一下会话——你会发现浏览器里那个会话在终端也看得到、还能接着聊。这一步能直观地让你感到“状态在服务端、会话可寻址”到底意味着什么。</p>
+<p>再故意断一次线：网页发消息后立刻刷新(模拟断线重连)，看会话状态是不是还在、能不能接着往下。对照一下“如果状态存在客户端会怎样”——你就明白为什么第 3 样东西(服务端状态)是远程驱动的地基。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：把有状态 Agent 当无状态 API 做。</strong></p>
+<ul><li>现象：每个请求都重新初始化，上下文全丢，Agent 像失忆一样。</li><li>原因：套用了无状态 REST 的思路，没有可寻址会话。</li><li>对策：让会话在服务端持久、带 ID，每个远程指令先定位会话再执行。</li></ul>
+<p><strong>坑二：远程能力默认对公网敞开。</strong></p>
+<ul><li>现象：一开远程就监听 <code>0.0.0.0</code> 且无鉴权，任何人都能驱动你的 Agent。</li><li>原因：图省事没加鉴权，或误以为“内网安全”。</li><li>对策：遵循“默认关闭、显式开启、始终鉴权”——配对/token 必备，能绑内网就别绑公网(呼应第 27 章)。</li></ul>
+<p><strong>坑三：长任务占着连接，断线就前功尽弃。</strong></p>
+<ul><li>现象：几十分钟的任务，网络一抖就中断、进度全丢。</li><li>原因：把任务进度绑在客户端连接上，而非服务端状态上。</li><li>对策：任务状态存服务端，客户端只是“观察/驱动”；断线后靠 <code>session(id)</code> 重新接上。</li></ul>
+<p><strong>坑四：过度工程，给小需求上重型工作流引擎。</strong></p>
+<ul><li>现象：就想把 Agent 搬上 Web，却先部署了一整套 Temporal 集群。</li><li>原因：没匹配量级，盲目追求“企业级可靠”。</li><li>对策：中小规模用 harness 内建的 RPC 就够；确有“持久执行 + 强可靠”刚需时再上 Temporal。</li></ul>
+<h2>对比：其他框架</h2>
+<p>让有状态 Agent 可远程操作，各家给的方案深浅不一，核心都要解决“可寻址会话 + 远程协议 + 服务端状态”。</p>
+<table><thead><tr><th>框架</th><th>远程驱动怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>LangGraph Platform(配 LangServe)把图部署成服务，内建 checkpointer 做状态持久/恢复/分支</td><td>一等的部署方案，远程调用与断点续跑是强项</td></tr><tr><td><strong>CrewAI</strong></td><td>聚焦编排，远程部署多是“把 Crew 包成服务自己起”</td><td>无内建可寻址会话树/远程状态协议，需自行搭服务与持久化</td></tr><tr><td><strong>PydanticAI</strong></td><td>不内建远程运行时，通常嵌进自己的 Web 框架(如 FastAPI)</td><td>状态管理由你负责，融入既有应用灵活</td></tr><tr><td><strong>Agno</strong></td><td>AgentOS 就是运行时，可把 Agent 作服务运行并带监控，内建 Memory 提供持久状态</td><td>适合直接跑成可远程调用的服务</td></tr><tr><td><strong>pi</strong></td><td>内建 <strong>RPC 模式 + 可寻址会话树 + pi-web 远程</strong></td><td>harness 层的轻量远程驱动，用对量级、别过度工程</td></tr></tbody></table>
+<p>一句话点破：无论用哪家，能不能“断线重连、回到历史节点、跨机器接管”，都取决于<strong>服务端有没有把会话做成可寻址的持久状态</strong>——这才是远程驱动的地基，协议只是门面。(原书方向的 Temporal / Restate 则是更重型的持久化工作流引擎，可承载 Agent 编排。)</p>
+<h2>小结</h2>
+<ol><li><strong>生产 Agent 常需远程运行</strong>:Web 界面、长任务、App 调用——Agent 跑在别处，用户远程驱动。</li><li><strong>远程驱动有状态 Agent 需要三样</strong>：可寻址会话 + 远程指令协议 + 服务端状态，通常用 <strong>RPC</strong> 实现；它像“远程操作一个活对象”，不同于无状态 REST。</li><li><strong>pi 内建 RPC 模式 + 会话树导航 + pi-web 远程</strong>，天然支持 Web 驱动、跨机器交接、断线恢复，每个指令都以 <code>session(id)</code> 先定位会话。</li><li>MCP、RPC、A2A 不是一回事：MCP 接工具，RPC 驱动有状态会话，A2A 传递任务给远端 Agent 服务。</li><li><strong>pi-app 是活样本</strong>：手机浏览器完整驱动本机 Agent，坚持“状态在服务端、能力来自引擎、默认关闭显式开启始终鉴权”。</li><li><strong>相比原书的 Temporal(重型工作流引擎),pi 是更轻的路</strong>——中小规模、Web/App 驱动够用，用对量级、别过度工程。</li></ol>
+<p>远程跑起来了，但你怎么知道它跑得好不好、花了多少钱、错在哪？下一章讲<strong>可观测性</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch22-architecture.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 22 章 · 运行时架构设计</span></a><a class="pager-next" href="ch24-observability.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 24 章 · 可观测性</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

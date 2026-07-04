@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 33 章 · 分层模型策略 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="pi-ai 多 provider 与按任务分层选模" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 33 章 · 分层模型策略 | Harness Agent" />
+  <meta property="og:description" content="pi-ai 多 provider 与按任务分层选模" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch33-model-tiering.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch33-model-tiering.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html" class="is-current"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 9 · 前沿实践</span></div>
+        <div class="article-body book-body">
+          <h1>第 33 章 · 分层模型策略</h1>
+<h2>一张吓人的月度账单</h2>
+<p>那个卖家上个月给运营团队上了套竞品研究 Agent，跑得挺顺。月底收到 API 账单，他愣住了：比预估贵了三倍多。</p>
+<p>拉明细一看，问题不在那些真正难的活——写竞品分析报告、综合多份数据出结论，这些花钱他认。烧钱烧在别处：每天几千次“把这段抓来的页面正文总结成一句话”“判断这条用户消息是问价格还是问物流”——这些<strong>又简单又海量</strong>的小步骤，全用了最贵、最强的旗舰模型。就像雇了个博士去帮你数信封。</p>
+<p>这就是 Agent 成本失控最常见的隐形大头：<strong>用最贵的模型做所有事</strong>。而破解它的办法，叫<strong>分层模型策略（Model Tiering）</strong>。</p>
+<h2>模式：按任务难度选模型</h2>
+<p>分层模型策略的核心一句话：<strong>用便宜的模型做简单的事，把贵模型省给真正难的事。</strong></p>
+<p>因为一个 Agent 任务里，子步骤的难度天差地别：</p>
+<ul><li>“把这段工具输出总结成一句话”——很简单。</li><li>“判断用户意图属于哪一类”——简单。</li><li>“综合五份研究报告写出有深度的结论”——很难。</li><li>“在复杂代码库里定位一个隐蔽的并发 bug”——非常难。</li></ul>
+<p>典型的分三层：</p>
+<ul><li><strong>小 / 快 / 便宜模型</strong>：分类、路由、格式化、简单总结、意图识别——量大但简单。</li><li><strong>中等模型</strong>：一般的工具调用、常规对话、中等复杂度推理。</li><li><strong>大 / 强 / 贵模型</strong>：关键决策、复杂推理、最终综合、难题攻坚——少而重要。</li></ul>
+<p>关键在<strong>匹配</strong>：让每个步骤用“刚好够用”的那档模型。这往往能在几乎不损失质量的前提下把成本砍掉一大截——因为省钱恰恰省在了“占大多数的简单步骤”上。那张吓人的账单，问题不是难任务太贵，而是简单任务太多、却用了最贵的模型。</p>
+<h2>三种进阶手法：路由、升级、推理分层</h2>
+<p>匹配模型不只是“手动指定”，还有三种更聪明的做法，术语值得记牢：</p>
+<ul><li><strong>路由（Routing）</strong>：先用一个便宜模型给任务“看诊”——判断它有多难、属于哪类——再据此路由到合适的模型档位。相当于门诊分诊台。</li><li><strong>升级（Escalation）</strong>：先用便宜模型试着做，做不好、或置信度不够，再升级到贵模型重做（天然连到第 13 章反思——用反馈判断要不要升级）。相当于“先门诊，看不了再转专家”。</li><li><strong>推理分层（reasoning tiering）</strong>：需要深度思考的步骤，用推理模型并调高推理强度（第 14 章的 Chain-of-Thought / reasoning effort）；其余步骤用普通模型，不为不需要思考的活付“思考税”。</li></ul>
+<p>路由是“先分诊再派”，升级是“不行再往上转”，推理分层是“该动脑的才动脑”——三者可以叠加使用。</p>
+<h2>用 pi 实现：pi-ai 的统一多 provider</h2>
+<p>这正是 pi 的 <code>pi-ai</code> 层（第 22 章）的用武之地。它<strong>统一了多个 provider 的接口</strong>（OpenAI、Anthropic、Google，还有 fork 里加的 Agnes provider），意味着：<strong>切换模型只是换个配置，业务代码一行不用改。</strong></p>
+<p>这个统一接口是分层的前提——你可以在同一个 Agent 里，为不同步骤自由指定不同档位的模型：</p>
+<pre><code class="language-ts"><span class="tok-c">// 同一个 Agent，不同步骤用不同层级的模型</span>
+<span class="tok-c">// 1. 路由：便宜模型做意图分类（量大、简单）</span>
+<span class="tok-k">const</span> intent = <span class="tok-k">await</span> ai.<span class="tok-f">complete</span>({
+  model: <span class="tok-s">"provider/small-fast"</span>,       <span class="tok-c">// 小快便宜档</span>
+  messages: [{ role: <span class="tok-s">"user"</span>, content: userInput }],
+});
+
+<span class="tok-k">if</span> (intent.category === <span class="tok-s">"complex_research"</span>) {
+  <span class="tok-c">// 2. 只有难任务才动用贵模型 + 深度推理</span>
+  <span class="tok-k">return</span> ai.<span class="tok-f">complete</span>({
+    model: <span class="tok-s">"provider/large-strong"</span>,   <span class="tok-c">// 大强贵档</span>
+    messages: session.messages,
+    reasoningEffort: <span class="tok-s">"high"</span>,          <span class="tok-c">// 推理分层（第 14 章）</span>
+  });
+}
+<span class="tok-c">// 其余简单类别，继续用便宜档处理，不升级</span></code></pre>
+<p><code>pi-ai</code> 还带<strong>准确定价（pricing）和 service-tier 支持</strong>（第 25 章提过），这一点在分层里格外重要：它让你能真实衡量“分层到底省了多少”，而不是凭感觉。分层策略 + 预算控制（第 25 章）+ 可观测成本（第 24 章），三者合起来才是完整的<strong>成本工程</strong>——<strong>能度量，分层才有意义</strong>。</p>
+<h2>动手看看</h2>
+<p>翻 <code>pi-ai</code> 里定价和 provider 配置相关的代码，看它是怎么把不同 provider、不同模型的价格统一记账的。理解了这套记账，你才能回答“我这次分层到底省了多少钱”。</p>
+<p>再做个小实验：拿你手上一个真实的 Agent 任务，统计一下里面各类步骤的调用次数——你多半会发现“简单总结/分类”这类占了绝大多数。把这些换成便宜档跑一遍，对比前后账单和输出质量，你会对“省在大多数简单步骤上”有直观的体感。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：在关键处也用弱模型，省出了差体验。</strong></p>
+<ul><li>现象：为省钱把最终报告、重要决策也交给便宜模型，输出质量明显下滑。</li><li>原因：分层分过了头，没区分“用户感知得到”和“感知不到”的步骤。</li><li>对策：在用户感知不到差异的地方省，在决定质量的地方花——最终答案、关键决策不吝惜用强模型。</li></ul>
+<p><strong>坑二：路由本身的成本被忽略。</strong></p>
+<ul><li>现象：为了省钱给每个任务都加一次“模型判断难度”，结果路由调用的开销比直接做还贵。</li><li>原因：任务很简单时，路由这一次额外调用反而不划算。</li><li>对策：简单/高频路径可用规则或关键词先分流，把模型路由留给真正难判断的情形。</li></ul>
+<p><strong>坑三：弱模型的错误往下游传导。</strong></p>
+<ul><li>现象：分类步骤用弱模型分错了类，后面整条链路全跟着错，最后结果南辕北辙。</li><li>原因：把一个“决定后续走向”的分流点交给了不够可靠的模型。</li><li>对策：关键分流点要够可靠，宁可用中等模型；对分类结果做校验或加“兜底类别”。</li></ul>
+<p><strong>坑四：省了钱却不知道省在哪。</strong></p>
+<ul><li>现象：换了便宜模型，但说不清到底省了多少、值不值得，下次没法优化。</li><li>原因：没有准确定价和成本归因，分层全凭感觉。</li><li>对策：用 <code>pi-ai</code> 的准确定价 + 可观测成本（第 24 章）按步骤归因，用数据驱动分层决策。</li></ul>
+<h2>对比：其他框架</h2>
+<p>分层模型的前提是<strong>多 provider 支持</strong>：能不能在同一套代码里自由切换模型、按任务难度选便宜或昂贵那档。各家在这点上成熟度不一。</p>
+<table><thead><tr><th>框架</th><th>分层模型策略怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>基于 LangChain 统一模型接口，可给不同节点指定不同模型，路由用条件边显式表达</td><td>路由显式，接入现成</td></tr><tr><td><strong>CrewAI</strong></td><td>给不同角色 Agent 配不同模型——“主管用强、执行者用便宜”自然落地</td><td>以角色为分层单位</td></tr><tr><td><strong>PydanticAI</strong></td><td>支持多 provider，可按调用指定模型，类型约束让换模型更稳，但不内建自动路由</td><td>换模型稳，路由自理</td></tr><tr><td><strong>Agno</strong></td><td>内置多 provider，可为 Team 里不同角色指定不同模型，升降级由应用层决定</td><td>多 provider 现成</td></tr><tr><td><strong>pi</strong></td><td><code>pi-ai</code> 统一多 provider + <strong>准确定价</strong>，换模型只改配置，分层省多少可衡量</td><td>定价准确是差异点</td></tr></tbody></table>
+<p>共性：<strong>几乎所有框架都支持多 provider，分层本身不难；真正的差别在能不能准确度量成本</strong>——不能度量，就无从判断分层是否值得。</p>
+<h2>小结</h2>
+<ol><li>Agent 里<strong>简单步骤占多数</strong>，全用贵模型是隐形的成本大头——那张吓人的账单往往烧在海量简单步骤上。</li><li><strong>分层模型策略（Model Tiering）</strong>：便宜模型做简单事、贵模型省给难题，核心是让每步用“刚好够用”的那档。</li><li>三种进阶手法：<strong>路由（Routing）先分诊、升级（Escalation）不行再转、推理分层（reasoning tiering）该动脑才动脑</strong>，可叠加。</li><li>pi 的 <code>pi-ai</code> <strong>统一多 provider + 准确定价</strong>，让“换模型只改配置”“分层省了多少可衡量”——<strong>能度量，分层才有意义</strong>。</li><li>原则：<strong>用户感知不到的地方省，决定质量的地方花</strong>；别让弱模型的错误在关键分流点往下传导。</li></ol>
+<p>分层模型是成本工程的收尾。最后一章，我们跳出具体技术，把全书三十一章的模式<strong>合起来</strong>，看如何真正地在一个成熟宿主之上构建属于自己的 Agent——<strong>Building on the Harness</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch32-background-agents.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 32 章 · Background Agents</span></a><a class="pager-next" href="ch34-building-on-pi.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 34 章 · Building on the Harness — pi</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

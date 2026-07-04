@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 5 章 · 结构化输出 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="用 Schema 约束让 Agent 返回固定结构的数据" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 5 章 · 结构化输出 | Harness Agent" />
+  <meta property="og:description" content="用 Schema 约束让 Agent 返回固定结构的数据" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch05-structured-output.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch05-structured-output.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html" class="is-current"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 2 · 工具与扩展</span></div>
+        <div class="article-body book-body">
+          <h1>第 5 章 · 结构化输出</h1>
+<h2>当你要的不是一段话，而是一份数据</h2>
+<p>那个跨境卖家想批量处理差评：让 Agent 读每条差评，判断它属于“物流”“质量”还是“描述不符”，给出情绪分值，再建议一个回复动作。他把差评喂给 Agent，得到的却是一段热情洋溢的自然语言：</p>
+<blockquote><p>“这条差评看起来主要是抱怨物流慢，客户情绪比较负面，建议您礼貌回复并提供补偿……”</p></blockquote>
+<p>读着挺顺，可他要的是能<strong>直接入库、能驱动后续程序</strong>的东西——一条能塞进工单系统的记录：<code>{类别: "物流", 情绪: -0.8, 建议动作: "退运费券"}</code>。一段散文没法喂给数据库，也没法触发自动化。</p>
+<p>他需要的是<strong>结构化输出（Structured Output）</strong>：让 Agent 返回<strong>固定格式的数据</strong>，而不是自由发挥的文本。</p>
+<h2>为什么结构化输出如此重要</h2>
+<p>自然语言适合给人看，但一旦 Agent 要接入更大的系统，“人话”就成了障碍。结构化输出让 Agent 的结果可以：</p>
+<ul><li><strong>直接入库</strong>：字段对齐数据库列，存进去就行。</li><li><strong>驱动程序</strong>：<code>if 类别 == "物流"</code> 这样的判断，前提是“类别”是个确定的字段，而不是藏在一段话里。</li><li><strong>对接前端</strong>：页面按字段渲染卡片，不用去解析散文。</li><li><strong>喂给下一个 Agent</strong>：多 Agent 协作时（第 5 部分），上游的输出是下游的输入，结构化能让衔接不出错。</li><li><strong>稳定可测</strong>：结构固定，就能写测试断言“类别字段必须是三选一之一”。</li></ul>
+<p>一句话：<strong>只要 Agent 的输出要被“程序”而非“人”消费，就该用结构化输出。</strong></p>
+<h2>核心手段：用 Schema 约束输出</h2>
+<p>让模型产出固定结构，靠的是一份 <strong>Schema（结构定义）</strong>——它规定了“输出必须长什么样”：有哪些字段、每个字段是什么类型、是否必填、取值范围。</p>
+<p>回顾第 3 章的工具调用：我们用 JSON Schema 描述工具的<strong>输入参数</strong>。结构化输出用的是同一套机制，只不过约束的是<strong>输出</strong>：</p>
+<ul><li>你定义一份 Schema（比如“差评分析结果”含 <code>category</code>/<code>sentiment</code>/<code>action</code> 三个字段）。</li><li>模型被要求严格按这份 Schema 生成 JSON。</li><li>程序拿到的是一个<strong>保证合法</strong>的结构化对象，而非需要正则去抠的文本。</li></ul>
+<p>现代模型 API 大多原生支持这种“受约束生成”（constrained decoding / JSON mode），能从底层保证输出符合 Schema，而不只是“提示它输出 JSON、然后祈祷格式正确”。</p>
+<h2>用 pi 实现：工具即结构，JSON 模式即通道</h2>
+<p>pi 是一个 harness，它不像某些应用框架那样提供一个 <code>response_model</code> 一等参数。但结构化输出在 pi 里有两条自然、可靠的落地路径：</p>
+<p><strong>路径一（推荐）：把结构化结果做成一个工具的输入。</strong> 这是最稳的做法——你想要什么结构，就定义一个“提交结果”的工具，把 Schema 放进它的参数里。模型“调用”这个工具时，就被强制按 Schema 填字段：</p>
+<pre><code class="language-ts">pi.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"submit_review_analysis"</span>,
+  description: <span class="tok-s">"提交一条差评的分析结果。分析完差评后必须调用它来输出结构化结论。"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      category: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, <span class="tok-k">enum</span>: [<span class="tok-s">"物流"</span>, <span class="tok-s">"质量"</span>, <span class="tok-s">"描述不符"</span>, <span class="tok-s">"其他"</span>], description: <span class="tok-s">"差评类别"</span> },
+      sentiment: { <span class="tok-k">type</span>: <span class="tok-s">"number"</span>, description: <span class="tok-s">"情绪分值，-1（极负面）到 1（极正面）"</span> },
+      action: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, <span class="tok-k">enum</span>: [<span class="tok-s">"退运费券"</span>, <span class="tok-s">"补发"</span>, <span class="tok-s">"道歉说明"</span>, <span class="tok-s">"无需处理"</span>], description: <span class="tok-s">"建议动作"</span> },
+      reason: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"简短依据"</span> },
+    },
+    required: [<span class="tok-s">"category"</span>, <span class="tok-s">"sentiment"</span>, <span class="tok-s">"action"</span>],
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>(result) {
+    <span class="tok-k">await</span> db.<span class="tok-f">insert</span>(<span class="tok-s">"review_analysis"</span>, result);   <span class="tok-c">// 直接入库</span>
+    <span class="tok-k">return</span> { ok: <span class="tok-k">true</span> };
+  },
+});</code></pre>
+<p>模型读完差评，会调用 <code>submit_review_analysis</code> 并<strong>按 <code>enum</code> 和类型填好每个字段</strong>——<code>category</code> 只能是那四个值之一，<code>sentiment</code> 必是数字。你在 <code>execute</code> 里拿到的就是一个干净、合法的对象，直接入库。<strong>用 <code>enum</code> 锁死取值范围</strong>是这里的关键技巧：它把“物流/质量/描述不符”变成程序能判断的确定值。</p>
+<p><strong>路径二：JSON 事件流模式。</strong> pi 提供 <code>--mode json</code>（见 <code>json.md</code>），把整个会话的事件以 JSON 行输出到 stdout。当你要把 pi 集成进别的程序、自己解析它的每一步（消息、工具调用、结果）时，这个模式让 pi 的<strong>运行过程</strong>本身就是结构化的、可被程序消费的。</p>
+<pre><code class="language-bash">pi --mode json "分析 tmp/reviews.txt 里的每条差评"
+# stdout 逐行输出 JSON 事件：turn_start / tool_execution_start / ... 便于外部程序消费</code></pre>
+<p>路径一管“单次结果的结构”，路径二管“整个过程的结构”，按需选用。</p>
+<h2>多模态输入：图片和文件也要先变成结构</h2>
+<p>结构化输出不只服务纯文本。现实里的 Agent 经常要处理图片、PDF、截图、表格、录音转写、网页快照这些<strong>多模态输入</strong>。这时更要分清两件事：</p>
+<ul><li><strong>输入可以是多模态的</strong>：一条消息里可能同时有文本块、图片块、文件引用、工具结果块（第 11 章会讲 content block）。</li><li><strong>输出仍应尽量结构化</strong>：模型看完图片或文件后，最好交回一个稳定 schema，而不是一段自由描述。</li></ul>
+<p>例如让 Agent 处理一张商品主图，不要只让它“描述一下图片”，而是让它输出可入库的结构：</p>
+<pre><code class="language-ts">pi.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"submit_product_image_audit"</span>,
+  description: <span class="tok-s">"提交商品主图审核结果。看完图片后必须调用它输出结构化结论。"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      hasLogo: { <span class="tok-k">type</span>: <span class="tok-s">"boolean"</span>, description: <span class="tok-s">"图片是否包含品牌 logo"</span> },
+      background: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, <span class="tok-k">enum</span>: [<span class="tok-s">"纯白"</span>, <span class="tok-s">"场景图"</span>, <span class="tok-s">"复杂背景"</span>, <span class="tok-s">"不确定"</span>] },
+      visibleIssues: {
+        <span class="tok-k">type</span>: <span class="tok-s">"array"</span>,
+        items: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span> },
+        description: <span class="tok-s">"可见问题，如水印、低清晰度、主体被裁切"</span>
+      },
+      confidence: { <span class="tok-k">type</span>: <span class="tok-s">"number"</span>, description: <span class="tok-s">"0 到 1 的置信度"</span> }
+    },
+    required: [<span class="tok-s">"hasLogo"</span>, <span class="tok-s">"background"</span>, <span class="tok-s">"visibleIssues"</span>, <span class="tok-s">"confidence"</span>]
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>(result) {
+    <span class="tok-k">await</span> db.<span class="tok-f">insert</span>(<span class="tok-s">"product_image_audits"</span>, result);
+    <span class="tok-k">return</span> { ok: <span class="tok-k">true</span> };
+  },
+});</code></pre>
+<p>多模态在 Harness 里通常有三条进入路径：</p>
+<table><thead><tr><th>输入类型</th><th>推荐路径</th><th>输出方式</th></tr></thead><tbody><tr><td>PDF、Markdown、表格</td><td>先解析/切片，必要时进 RAG（第 10 章）</td><td>提取字段、引用来源、结构化摘要</td></tr><tr><td>图片、截图</td><td>能用视觉模型就直接作为 content block；能 OCR/检测就先走工具</td><td>审核结果、对象列表、置信度</td></tr><tr><td>网页/应用界面</td><td>优先用 DOM / 无障碍树；拿不到结构才截图（第 30 章）</td><td>当前页面状态、下一步动作、异常原因</td></tr></tbody></table>
+<p>关键不是“模型能不能看图”，而是<strong>看完以后系统怎么消费结果</strong>。如果结果要入库、触发流程、传给下游 Agent，就应该回到本章的原则：用 schema 锁住字段、类型和取值范围。</p>
+<p>还要注意一个边界：<strong>多模态输入不是 Computer Use 本身</strong>。给模型一张商品图让它做审核，是多模态理解；让 Agent 盯着浏览器截图决定下一步点哪里，才是第 30 章的 Computer Use。前者偏“理解内容”，后者偏“操作环境”。两者都可能用图片，但工程风险不同：Computer Use 有真实副作用，更需要隔离和确认门。</p>
+<h2>动手看看</h2>
+<p>读 pi 的 <code>packages/coding-agent/docs/json.md</code>，看它定义了哪些事件类型（<code>turn_start</code>、<code>tool_execution_start</code>、<code>compaction_start</code>……）。你会发现：pi 把 Agent 运行的<strong>每一个环节</strong>都设计成了结构化事件——这本身就是“结构化输出”在 harness 层面的体现，也是第 24 章可观测性的基础。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：让模型“输出 JSON”却不给 Schema。</strong></p>
+<ul><li>现象：只在提示里说“请返回 JSON”，结果格式时对时错、字段名飘忽。</li><li>原因：没有 Schema 约束，模型只是在“模仿” JSON，不是被强制生成。</li><li>对策：用工具参数或 API 的 JSON 模式给出明确 Schema，让底层受约束生成。</li></ul>
+<p><strong>坑二：字段用自由字符串，程序没法判断。</strong></p>
+<ul><li>现象：<code>category</code> 返回“物流方面的问题”、“快递太慢了”，五花八门，<code>if</code> 判断全落空。</li><li>原因：该用枚举的地方用了开放字符串。</li><li>对策：能枚举就用 <code>enum</code>，把取值锁死成有限集合。</li></ul>
+<p><strong>坑三：Schema 太复杂，模型填不对。</strong></p>
+<ul><li>现象：深层嵌套、几十个字段，模型漏填或填错。</li><li>原因：一次要求太多，超出模型稳定发挥的范围。</li><li>对策：拆小、扁平化；必填字段控制在少数几个，其余设为可选。</li></ul>
+<p><strong>坑四：拿到结构就完全信任，不校验。</strong></p>
+<ul><li>现象：<code>sentiment</code> 偶尔返回了 <code>1.5</code> 这种越界值，直接入库污染数据。</li><li>原因：Schema 能约束“类型”，但不总能约束“业务取值范围”。</li><li>对策：在 <code>execute</code> 里对关键字段做一次业务校验，越界就纠正或打回。</li></ul>
+<h2>对比：其他框架</h2>
+<p>结构化输出是各框架差异较明显的一块：</p>
+<table><thead><tr><th>框架</th><th>怎么做结构化输出</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>用 <code>with_structured_output()</code> 绑定 Pydantic/schema</td><td>依托 LangChain，成熟</td></tr><tr><td><strong>CrewAI</strong></td><td>任务上设 <code>output_pydantic</code> / <code>output_json</code></td><td>以任务为单位约束</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>一等能力</strong>：<code>result_type</code> 直接声明 Pydantic 模型</td><td>类型安全是其立身之本，最自然</td></tr><tr><td><strong>Agno</strong></td><td><code>response_model=</code> 传入 Pydantic 模型</td><td>应用层开箱即用</td></tr><tr><td><strong>pi</strong></td><td>工具参数 Schema / <code>--mode json</code> 事件流</td><td>harness 视角，结构即工具或事件</td></tr></tbody></table>
+<p>可以看出：应用框架（尤其 PydanticAI）把结构化输出做成了显式的一等参数，写起来最省事；而 pi 作为 harness，把它统一到“工具 Schema”和“事件流”这两套已有机制上——更底层，但也更透明、更可控。底层原理都是<strong>用 Schema 约束模型生成</strong>。</p>
+<h2>小结</h2>
+<ol><li><strong>输出要被程序（而非人）消费时，就该用结构化输出</strong>——能入库、能驱动逻辑、能对接前端和下游 Agent。</li><li>核心手段是<strong>用 Schema 约束生成</strong>：定义字段、类型、必填、取值范围，靠底层的受约束生成保证合法，而非“提示 + 祈祷”。</li><li>pi 里两条路径：<strong>把结果做成工具参数 Schema</strong>（管单次结果结构，推荐），或 <strong><code>--mode json</code> 事件流</strong>（管整个过程结构）。</li><li>多模态输入也要尽量回到结构化结果：图片、文件、截图可以作为 content block 或工具结果进入模型，但输出应有 schema，便于入库、评测和下游消费。</li><li>实用技巧：<strong>能枚举就用 <code>enum</code> 锁死取值</strong>；Schema 别太复杂；拿到结构后仍要做<strong>业务校验</strong>。</li></ol>
+<p>下一章我们回到能力封装——把一整套领域工作流打包成 Agent 能按需加载的技能。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch04-mcp.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 4 章 · MCP 协议详解</span></a><a class="pager-next" href="ch06-skills.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 6 章 · Skills 技能系统</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

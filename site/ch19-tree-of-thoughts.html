@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 19 章 · Tree-of-Thoughts | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="树状思维搜索与回溯" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 19 章 · Tree-of-Thoughts | Harness Agent" />
+  <meta property="og:description" content="树状思维搜索与回溯" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch19-tree-of-thoughts.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch19-tree-of-thoughts.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html" class="is-current"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 6 · 高级推理</span></div>
+        <div class="article-body book-body">
+          <h1>第 19 章 · Tree-of-Thoughts</h1>
+<h2>一次定价方案的纠结</h2>
+<p>那个跨境卖家又碰到难题了。他要给一款新上架的户外水壶定价，问 Agent：“帮我想个既能抢占市场、又不至于亏本的定价策略。”</p>
+<p>这个任务没有唯一答案。可以走“低价冲销量、靠复购回本”，也可以走“中高价树品牌、配赠品提转化”，还可以走“阶梯价——首周促销、之后回调”。哪条路更好，得<strong>把几条路都摊开算一遍</strong>才知道：低价路要算清广告成本会不会吃掉利润，品牌路要判断这个类目消费者认不认溢价……</p>
+<p>如果让 Agent 顺着第一直觉一条道走到黑——比如它张口就说“定 19.9 美元冲量”——那你拿到的只是“一个还凑合的答案”，而不是“比较过几种后选出的最好答案”。第 14 章的思维链（Chain-of-Thought，CoT）能让它把这一条路想清楚，却没法让它<strong>同时权衡好几条路、走不通再换</strong>。这正是本章 <strong>Tree-of-Thoughts（思维树，ToT）</strong> 要解决的问题。</p>
+<h2>CoT 是一条链，ToT 是一棵树</h2>
+<p>先把两者的关系说透，这是本章最该记牢的一点。</p>
+<p><strong>Chain-of-Thought（CoT）</strong> 让模型“一步接一步地想”，推理过程是<strong>一条直线</strong>：想法 1 → 想法 2 → 想法 3 → 结论。它的好处是清晰、省钱；它的软肋也正在这条直线上——<strong>一旦某一步想歪了，后面全跟着错，而且没法回头</strong>。就像顺着一条路走进死胡同，却没有退路。</p>
+<p>有些问题偏偏就像走迷宫：需要“试一条路，走不通就退回来换一条”。解一道逻辑谜题、规划一个多步骤方案、给一款新品定价——第一直觉往往不是最优的，得<strong>探索多个可能、比较之后再选</strong>。</p>
+<p><strong>Tree-of-Thoughts（ToT）</strong> 就是把推理从“一条链”升级成“一棵树”：</p>
+<ul><li>在每个决策点，不是只想一个下一步，而是<strong>生成多个候选</strong>（多个分支）。</li><li>对每个候选<strong>评估（evaluate）</strong>：这条路有希望吗？</li><li><strong>选择有希望的分支继续深入</strong>，放弃没希望的。</li><li>走进死胡同就<strong>回溯（backtrack）</strong>，退回上一个岔口换一条分支重来。</li></ul>
+<p>一句话：<strong>CoT 是“想一条路”，ToT 是“探索一片可能性，再选最好的”</strong>。</p>
+<h2>本质：把搜索算法跑在“想法”上</h2>
+<p>ToT 听着新，内核却是计算机科学里最老实的东西——<strong>搜索（search）</strong>。</p>
+<p>把每个“想法”当成搜索树的一个<strong>节点（node）</strong>，ToT 做的就是经典的树搜索：</p>
+<ul><li><strong>广度优先（BFS）</strong>：每一层把所有候选都铺开，横向比较。适合分支不多、要全面比对的场景（比如就三种定价策略，全摊开算）。</li><li><strong>深度优先（DFS）</strong>：顺着一条最有希望的分支一路钻到底，走不通再回溯。适合分支很多、想尽快找到一个可行解。</li><li><strong>剪枝（pruning）</strong>：评估分低的分支直接砍掉、不再扩展——这是控制成本的命门。</li></ul>
+<p>和传统搜索唯一的区别是：节点不是预先定义好的，而是<strong>用模型现场生成</strong>；节点的好坏，也<strong>用模型来打分</strong>。所以 ToT 可以概括成一句：<strong>用 LLM 既当“扩展节点的生成器”，又当“评估节点的启发函数”，把搜索算法跑在想法上。</strong></p>
+<h2>三个动作：生成—评估—选择—回溯</h2>
+<p>ToT 的骨架是一个循环，每一轮做四个动作：</p>
+<pre><code>1. 生成（Generate）：从当前节点，生成 N 个候选下一步（分支）
+2. 评估（Evaluate）：给每个候选打一个"前景分"
+3. 选择（Select）：保留最有希望的 K 个，扩展它们（剪掉其余）
+4. 回溯（Backtrack）：到达目标 → 返回；走进死路 → 退回岔口换分支</code></pre>
+<p>你会发现，“生成候选”和“评估候选”天然适合<strong>用多个 Agent 并行做</strong>（回顾 Part 5）——一批 Agent 负责生成不同思路，另一批负责打分。这就是为什么 ToT 归在“高级推理”部分：它不是单个 Agent 的独角戏，常常需要多 Agent 协作来支撑那棵树的展开。</p>
+<p>把定价这个任务套进来：第一层生成“低价冲量／中高价树品牌／阶梯价”三个分支，评估 Agent 分别给它们算利润模型打分，选出得分最高的两条继续往下展开“具体定多少、配什么赠品”，走到某个分支发现“广告成本会吃光利润”就剪掉、回溯换另一条——最后返回的，是<strong>比较过的最优路径</strong>，而不是拍脑袋的第一直觉。</p>
+<h2>用 pi 实现</h2>
+<p>pi 没有内建的 ToT 原语——它是一种<strong>你在 harness（运行时骨架）之上构建的模式</strong>。有了前面章节的积木（工具、循环、多 Agent），实现思路很清晰：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：用 Agent 生成候选、评估、选择，构成一棵思维树</span>
+<span class="tok-k">async</span> <span class="tok-k">function</span> <span class="tok-f">treeOfThoughts</span>(problem, { breadth = <span class="tok-n">3</span>, depth = <span class="tok-n">3</span> }) {
+  <span class="tok-k">let</span> frontier = [{ path: [], state: problem }]; <span class="tok-c">// 当前这一层待扩展的节点</span>
+  <span class="tok-k">for</span> (<span class="tok-k">let</span> d = <span class="tok-n">0</span>; d &lt; depth; d++) {
+    <span class="tok-k">const</span> candidates = [];
+    <span class="tok-k">for</span> (<span class="tok-k">const</span> node <span class="tok-k">of</span> frontier) {
+      <span class="tok-c">// 生成（Generate）：一个节点分出多个候选下一步，可并行</span>
+      <span class="tok-k">const</span> steps = <span class="tok-k">await</span> <span class="tok-f">generateSteps</span>(node.state, breadth);
+      <span class="tok-k">for</span> (<span class="tok-k">const</span> step <span class="tok-k">of</span> steps) {
+        <span class="tok-k">const</span> score = <span class="tok-k">await</span> <span class="tok-f">evaluate</span>(step); <span class="tok-c">// 评估（Evaluate）：用模型给前景打分</span>
+        candidates.<span class="tok-f">push</span>({ path: [...node.path, step], state: step, score });
+      }
+    }
+    <span class="tok-c">// 选择 + 剪枝（Select/Prune）：只保留最有希望的分支</span>
+    frontier = candidates.<span class="tok-f">sort</span>((a, b) =&gt; b.score - a.score).<span class="tok-f">slice</span>(<span class="tok-n">0</span>, breadth);
+    <span class="tok-k">if</span> (frontier[<span class="tok-n">0</span>].state.isSolved) <span class="tok-k">return</span> frontier[<span class="tok-n">0</span>].path; <span class="tok-c">// 到达目标，返回</span>
+  }
+  <span class="tok-k">return</span> frontier[<span class="tok-n">0</span>].path; <span class="tok-c">// 深度用尽，返回目前最优路径</span>
+}</code></pre>
+<p><code>generateSteps</code> 和 <code>evaluate</code> 各自就是一次 Agent 调用——前者是“扩展节点”，后者是“启发式打分”。整个 ToT，就是“用循环 + 多 Agent，把搜索算法跑在想法上”。这里用的是最朴素的<strong>逐层广度剪枝（beam search，束搜索）</strong>；想做深度优先或更花哨的回溯，改的只是遍历 <code>frontier</code> 的顺序，骨架不变。</p>
+<h2>动手看看</h2>
+<p>先别急着写整棵树，做个最小实验：给模型一个开放问题（比如“给这款水壶想三种定价策略”），让它<strong>一次只生成候选、不下结论</strong>，看它能不能给出真正不同的三条路（而不是换了措辞的同一条）——这一步的多样性，直接决定后面搜索有没有意义。</p>
+<p>再单独写一个“评估提示”：把三个候选喂进去，要求模型<strong>只输出打分和一句理由</strong>。对照它的排序和你自己的判断——如果模型的评估不靠谱，整棵树就是在错误的启发函数下瞎搜。ToT 能不能用，八成取决于<strong>评估这一环准不准</strong>。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：ToT 很贵，拿去做简单题。</strong></p>
+<ul><li>现象：一个本来 CoT 一步就答对的问题，用 ToT 跑了几十次调用、账单暴涨。</li><li>原因：广度 3、深度 3 就是最多 27 条路径、几十次 LLM 调用，成本是 CoT 的一个数量级以上。</li><li>对策：只对<strong>真正需要探索</strong>的难题用 ToT；简单题用 CoT 就够。用便宜模型做“生成候选”，贵模型做“关键评估”（分层，第 33 章）。</li></ul>
+<p><strong>坑二：候选之间大同小异，等于没分叉。</strong></p>
+<ul><li>现象：生成的 N 个分支措辞不同、实质一样，搜索白搭。</li><li>原因：生成提示没强调“要真正不同的思路”，或温度（temperature）太低。</li><li>对策：在提示里明确要求“给出角度迥异的候选”，适当提高采样温度，必要时给每个分支预设不同视角。</li></ul>
+<p><strong>坑三：评估函数不靠谱，越搜越偏。</strong></p>
+<ul><li>现象：模型把差分支打了高分，好分支被剪掉，最后返回一个烂答案。</li><li>原因：评估提示太笼统，模型没有明确的打分标准。</li><li>对策：给评估一套清晰的评分维度（如定价题就是“利润率／竞争力／可执行性”），让它按维度打分并给理由，别只要一个数字。</li></ul>
+<p><strong>坑四：不设上限，搜索停不下来。</strong></p>
+<ul><li>现象：树越展开越大，迟迟不收敛，token 和时间双双失控。</li><li>原因：没设 breadth / depth 上限，或没有“够好就停”的判据。</li><li>对策：显式设定广度、深度上限；设一个“满意阈值”，第一个分支达标就返回，别追求穷尽最优。</li></ul>
+<h2>对比：其他框架</h2>
+<p>ToT 是学术界提出的<strong>推理范式</strong>，本身不绑定任何框架——它是<strong>模式层面的技巧</strong>，四家框架都能实现，差别只在编排“搜索/回溯”这套控制流的便利性。</p>
+<table><thead><tr><th>框架</th><th>Tree-of-Thoughts 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>状态图天然表达“生成—评估—选择—回溯”：节点是生成/评估步骤，条件边处理“死路回退”，循环处理逐层展开</td><td>要显式画出搜索树，它最顺手，代价是图定义啰嗦</td></tr><tr><td><strong>CrewAI</strong></td><td>把“生成候选”“评估候选”拆成不同角色的 Task 让 Crew 协作</td><td>偏“角色分工完成任务”，对树搜索、回溯无一等抽象，要自己绕</td></tr><tr><td><strong>PydanticAI</strong></td><td>无内建搜索/树结构，但可让评估节点返回强类型的打分对象（分数+理由）</td><td>把“评估”做得可靠，搜索循环仍要自己用普通 Python 写</td></tr><tr><td><strong>Agno</strong></td><td>用 Workflow 编排多步、用 Team 组织“生成者/评估者”</td><td>组件齐全上手快，但无专门 ToT 原语，展开与剪枝要自己搭</td></tr><tr><td><strong>pi</strong></td><td>用工具、循环、多 Agent 这些积木自行组合成树</td><td>harness 给“能力”、模式由你拼装，控制粒度细但不替你画树</td></tr></tbody></table>
+<p>一句话点破：<strong>没有哪家框架内建 ToT 原语</strong>——它是通用推理模式，各家的差别只在“编排搜索便不便利”，本质都是“用 LLM 生成+评估节点，跑一遍树搜索”。</p>
+<h2>小结</h2>
+<ol><li><strong>ToT（Tree-of-Thoughts，思维树）把推理从“一条链”升级成“一棵树”</strong>：生成多个候选 → 评估 → 选最优 → 死路回溯，比 CoT 多了“分叉、比较、回退”的能力。</li><li><strong>它的本质是把搜索算法跑在想法上</strong>——用 LLM 既当生成节点的扩展器、又当评估节点的启发函数，可选<strong>广度优先 / 深度优先 / 剪枝</strong>等策略。</li><li><strong>与 CoT 的区别</strong>在“单线 vs 多路”：CoT 想一条路、想歪了回不来；ToT 探索一片可能、可回溯换路，代价是<strong>贵一个数量级</strong>。</li><li><strong>pi 没有内建 ToT</strong>，它是在 harness 之上构建的模式，<code>generateSteps</code> 与 <code>evaluate</code> 各是一次 Agent 调用，常需多 Agent 支撑。</li><li><strong>成败在评估</strong>：评估函数不准，整棵树就在错误的启发下瞎搜；同时务必设好 breadth/depth 上限、配合分层模型控制成本。</li></ol>
+<p>ToT 是“一个思路探索多条路”，靠的是想得更全。下一章看另一种高级推理——让<strong>多个 Agent 互相辩论</strong>来逼近正确答案，靠的是视角更多。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch18-handoff.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 18 章 · Handoff 机制</span></a><a class="pager-next" href="ch20-debate.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 20 章 · Debate 模式</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

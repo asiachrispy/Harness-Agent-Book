@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 17 章 · Swarm 模式 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="去中心化的多 Agent 群体协作" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 17 章 · Swarm 模式 | Harness Agent" />
+  <meta property="og:description" content="去中心化的多 Agent 群体协作" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch17-swarm.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch17-swarm.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html" class="is-current"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 5 · 多 Agent 编排</span></div>
+        <div class="article-body book-body">
+          <h1>第 17 章 · Swarm 模式</h1>
+<h2>一个没法提前排好流程的售后对话</h2>
+<p>那个卖家的店铺越做越大，售后消息也爆了。他想上一套 Agent 来接待海外买家的咨询，于是照着上一章的思路，想把流程画成一张 DAG——结果画不出来。</p>
+<p>因为买家开口说什么，完全没法预料。有人一上来问“我的包裹到哪了”，聊着聊着又说“对了，我还想退一件”；有人问退款，问完又冒出一句“你们这个型号支持 220V 吗”。下一步该做什么，<strong>取决于买家这一句说了什么</strong>，根本无法事先排成固定的图。DAG 那套“提前知道整个流程”的前提，在这里彻底失效。</p>
+<p>这类任务需要一种更灵活的协作：<strong>没有一个中央主管把一切排好，而是让一群 Agent 根据当前情况，自己决定把控制权交给谁</strong>。这就是 <strong>Swarm（群体）模式</strong>。</p>
+<h2>Swarm 是什么：去中心 + 动态路由</h2>
+<p>Swarm 的两个核心特征，是它和主管模式最本质的区别：</p>
+<ul><li><strong>去中心化（decentralized）</strong>：没有一个全知全能的主管发号施令，而是一群<strong>地位平等的专职 Agent</strong>——前台、物流、退款、技术，各管一摊，谁也不领导谁。</li><li><strong>动态路由（dynamic routing）</strong>：每个 Agent 处理自己擅长的部分；一旦遇到不擅长的，就<strong>把控制权交给更合适的那个 Agent</strong>。而“交给谁”这个决定，是<strong>运行时临场做出的</strong>，取决于当前对话/任务的状态——不是事先写死的规则。</li></ul>
+<p>把那个售后对话用 Swarm 跑起来，大概是这样：</p>
+<pre><code>买家："我要退一件商品，另外我的账号还登不上"
+→ 前台 Agent 接待，识别出这是"退款 + 技术"两个问题
+→ 先把控制权交给 退款 Agent，处理退款
+→ 退款处理完，退款 Agent 把控制权交给 技术 Agent，处理登录问题
+→ 每次交接都带上必要的上下文（谁、什么订单、已确认了什么）</code></pre>
+<p>没有谁提前规定“先退款再处理技术问题”，是前台 Agent 听到买家这句话之后<strong>临场决定</strong>的。这种“谁接手”的临场切换，就是下一章要讲透的 <strong>Handoff（交接）</strong>——可以说，<strong>Swarm 就是“由一连串 Handoff 驱动的去中心协作”</strong>。</p>
+<h2>关键对比：Supervisor vs Swarm</h2>
+<p>这是整个 Part 5 里最值得记死的一组对比。同样是多 Agent 协作，主管模式和群体模式是两种相反的哲学：</p>
+<table><thead><tr><th></th><th>Supervisor（主管）</th><th>Swarm（群体）</th></tr></thead><tbody><tr><td>控制</td><td>中心化，主管说了算</td><td>去中心，Agent 互相交接</td></tr><tr><td>流程</td><td>相对固定、可预测</td><td>动态、随情况而变</td></tr><tr><td>调试</td><td>容易（有中心视角）</td><td>较难（控制权到处流动）</td></tr><tr><td>成本</td><td>相对可估</td><td>难以预估</td></tr><tr><td>适合</td><td>结构化、可预排的任务</td><td>开放式、对话式、走向难料的任务</td></tr></tbody></table>
+<p>两者没有绝对的优劣，全看场景。一句话决策：<strong>结构化、能提前排好图的任务，用主管 / DAG；开放式、走一步看一步的任务，用 Swarm。</strong> 旺季备货报告那种流程固定的，主管 / DAG 最合适；售后对话这种走向难料的，才轮到 Swarm 上场。</p>
+<h2>用 pi 实现：把“交接”做成一个工具</h2>
+<p>pi 的 orchestrator（实验性）可以搭建这种去中心协作。Swarm 的实现关键，是<strong>让每个 Agent 都有能力发起“交接”</strong>——把当前任务连同上下文，转交给另一个 Agent。而 pi 里最自然的做法，是把“交接”本身实现成<strong>一个工具</strong>（回顾第 3 章）：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：给 Agent 装一个"交接工具"，让它能把控制权转给同伴</span>
+refundAgent.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"handoff_to"</span>,
+  description: <span class="tok-s">"当问题超出自己职责时，把对话交接给更合适的 Agent"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      target: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, <span class="tok-k">enum</span>: [<span class="tok-s">"tech"</span>, <span class="tok-s">"logistics"</span>, <span class="tok-s">"frontdesk"</span>] },
+      context: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"交接时要传递的关键信息（订单号、已确认事实、待办）"</span> },
+    },
+    required: [<span class="tok-s">"target"</span>, <span class="tok-s">"context"</span>],
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>({ target, context }) {
+    <span class="tok-k">return</span> orchestrator.<span class="tok-f">handoff</span>(target, { context });
+  },
+});</code></pre>
+<p>每个 Agent 手里都揣着这么一个 <code>handoff_to</code> 工具，于是控制权就能在群体里<strong>自由流动</strong>——退款 Agent 处理不了登录问题，就调 <code>handoff_to("tech", ...)</code> 转给技术 Agent；技术 Agent 发现是物流问题，再转给物流 Agent。没有中心调度，却能把活儿一路接下去。这也再次印证了工具的威力：<strong>连“交接”这种协调动作，都可以是一个普通工具</strong>——模型什么时候交、交给谁，靠它自己的判断。</p>
+<h2>自由的代价：难控</h2>
+<p>Swarm 灵活，但它的自由是有代价的，而且代价相当直接：</p>
+<ul><li><strong>难调试</strong>：控制权在 Agent 之间到处跳，一旦出问题，你很难一眼看出“到底是哪个 Agent、在哪一步、为什么这么交接的”。</li><li><strong>可能绕圈</strong>：前台把问题推给退款，退款觉得是技术问题推给技术，技术又觉得该前台管——Agent 之间反复推诿、陷入交接循环，转个不停（像极了第 2 章那个停不下来的循环）。</li><li><strong>成本不可控</strong>：动态流程的走向事先不知道，token 消耗自然难以预估，可能一次简单咨询绕出十几轮交接。</li></ul>
+<p>所以生产环境里，很多团队会<strong>限制 Swarm 的自由度</strong>：设最大交接次数、禁止某些 Agent 之间互相交接、或者只在真正需要动态性的<strong>局部</strong>用 Swarm，其余部分仍走可控的主管 / DAG。</p>
+<h2>动手看看</h2>
+<p>拿售后对话这个场景，先在纸上列出你需要哪几个 Agent（前台、物流、退款、技术……），再给每个 Agent 想一想：它遇到哪些情况该把控制权交出去、交给谁？把这些“交接规则”写下来，你就得到了一张 Swarm 的“路由意图图”。</p>
+<p>然后做个思想实验：如果买家的问题在两个 Agent 之间来回被踢，怎么防止无限循环？（提示：给交接加一个计数器，超过 N 次就强制转人工或收敛——这正是上面说的“限制自由度”。）想清楚这个，你就抓住了 Swarm 在生产里最要命的那道护栏。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：Agent 互相踢皮球，陷入交接死循环。</strong></p>
+<ul><li>现象：一个问题在两三个 Agent 之间反复交接，永远不收尾。</li><li>原因：每个 Agent 都觉得“这不归我管”，又没有循环护栏。</li><li>对策：设最大交接次数，超限就强制收敛（转人工/给兜底答复）；把职责边界写清楚，减少推诿。</li></ul>
+<p><strong>坑二：交接时上下文没带全，接手方从头问起。</strong></p>
+<ul><li>现象：退款 Agent 交给技术 Agent 后，技术 Agent 又让买家重报一遍订单号。</li><li>原因：<code>handoff_to</code> 的 <code>context</code> 传得太少或没传关键信息。</li><li>对策：把接手方必需的关键字段（订单、已确认事实、待办）明确写进交接上下文（详见第 18 章）。</li></ul>
+<p><strong>坑三：出了问题定位不到是哪一步。</strong></p>
+<ul><li>现象：对话结果不对，但控制权跳来跳去，不知道错在哪个 Agent。</li><li>原因：去中心导致缺乏中心视角，交接过程没记录。</li><li>对策：给每次交接打日志（谁交给谁、为什么、带了什么上下文），事后能还原整条控制权流动轨迹。</li></ul>
+<p><strong>坑四：该用主管的场景硬上 Swarm。</strong></p>
+<ul><li>现象：一个流程固定的任务用了 Swarm，结果又难调试又贵，还不如老老实实排个图。</li><li>原因：误以为 Swarm 更“先进”，忽略了它只适合动态场景。</li><li>对策：结构化任务用主管 / DAG，只有走向难料的开放任务才用 Swarm。</li></ul>
+<h2>对比：其他框架</h2>
+<p>就“去中心、Agent 运行时动态把控制权交给同伴”这件事，四家的成熟度差别明显：</p>
+<table><thead><tr><th>框架</th><th>Swarm 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>官方给了 swarm 思路：Agent 是节点，用交接工具触发跳转，checkpointer 记住当前活跃者</td><td>用图 + 动态边模拟去中心，仍可追踪</td></tr><tr><td><strong>CrewAI</strong></td><td>主打 hierarchical / sequential，偏“主管调度”而非平等互相交接</td><td>去中心动态路由需自己设计，非一等模式</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>无内建 Swarm/handoff 原语</strong>，去中心靠“Agent 互相当工具调用”自己拼</td><td>交接数据强类型，但调度得全手写</td></tr><tr><td><strong>Agno</strong></td><td>Team 的 <strong>route</strong> 模式最接近：协调者按情况把任务路由给成员</td><td>仍保留路由中枢，比纯去中心更可控</td></tr><tr><td><strong>pi</strong></td><td>orchestrator + <strong>交接工具</strong>（实验性）：每个 Agent 有 <code>handoff_to</code>，控制权自由流动</td><td>体现“连交接都可以是一个工具”</td></tr></tbody></table>
+<p>共性是“<strong>交接在运行时动态发生</strong>”，差别在于是否保留一个路由/协调中枢：完全去中心（pi 的交接工具、LangGraph 的 swarm）更灵活但难控，带中枢（Agno 的 route）更可预测。PydanticAI 在这一主题上没有一等特性，基本要自己拼。</p>
+<h2>小结</h2>
+<ol><li><strong>Swarm = 去中心 + 动态路由</strong>：没有主管，一群平等的 Agent 根据当前情况<strong>临场决定</strong>把控制权交给谁。</li><li>记死核心对比——<strong>Supervisor 中心化、可预测、好调试；Swarm 去中心、灵活、难控</strong>：结构化任务用前者，开放对话用后者。</li><li>实现关键是让<strong>每个 Agent 都有“交接”能力</strong>——在 pi 里，交接可以就是一个 <code>handoff_to</code> 工具。</li><li><strong>自由的代价是难控</strong>：难调试、可能绕圈、成本不可估，生产中务必设护栏（最大交接次数、局部使用）。</li></ol>
+<p>Swarm 的灵魂，全在“交接”这一个动作上。下一章我们就把它单独拎出来讲透——控制权怎么转移、上下文该传多少——<strong>Handoff 机制</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch16-dag-workflow.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 16 章 · DAG 工作流</span></a><a class="pager-next" href="ch18-handoff.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 18 章 · Handoff 机制</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

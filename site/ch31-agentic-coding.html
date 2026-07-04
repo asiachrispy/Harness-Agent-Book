@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 31 章 · Agentic Coding | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="pi 本体：自扩展的编码 Agent" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 31 章 · Agentic Coding | Harness Agent" />
+  <meta property="og:description" content="pi 本体：自扩展的编码 Agent" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch31-agentic-coding.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch31-agentic-coding.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html" class="is-current"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 9 · 前沿实践</span></div>
+        <div class="article-body book-body">
+          <h1>第 31 章 · Agentic Coding</h1>
+<h2>一个“帮我改代码”的下午</h2>
+<p>那个卖家的技术合伙人这次来了。他管着团队自研的一套跨境 ERP，里面有个老功能：把亚马逊后台导出的订单 CSV 解析进库。最近换了新的报表格式，解析器时不时报错，他没空细看，扔给 Agent 一句：“订单导入偶尔崩，你去查查，顺手修了。”</p>
+<p>普通的代码补全工具帮不上这个忙——它能替你补下一行，却读不懂整个仓库、跑不了测试、看不到报错。而一个真正的编码 Agent 会这样做：先 grep 出解析相关的文件，读懂现有逻辑，写一个能复现崩溃的测试，跑，看报错，改代码，再跑，直到测试变绿，最后告诉你：“根因是新格式多了一列表头，旧的按列序取值就错位了。”</p>
+<p>这就是 <strong>Agentic Coding（智能体编程）</strong>——让 Agent 在真实代码库里独立完成“读—改—验证—修复”的完整闭环。而 pi 恰恰<strong>本身就是一个 Agentic Coding 工具</strong>，所以这一章我们讲的不是“用 pi 搭个编码 Agent”，而是“pi 自己是怎么做到的”。</p>
+<h2>编码为什么特别适合 Agent：真实反馈</h2>
+<p>Agentic Coding 效果好，是因为编程有一个别的领域羡慕不来的东西：<strong>廉价、客观、即时的反馈（feedback）</strong>。</p>
+<p>回顾第 13 章的反思（Reflection）——最有效的反思来自真实反馈，而不是让模型自己“觉得”对不对。编码恰好把这种反馈免费送到手上：</p>
+<ul><li><strong>编译器 / 类型检查（type check）</strong>：代码写错了，<code>tsc</code>、<code>cargo build</code> 当场报错，精确到行。</li><li><strong>测试（test）</strong>：逻辑对不对，跑一遍单测立见分晓，红变绿就是硬指标。</li><li><strong>Linter</strong>：风格、隐患，工具替你挑出来。</li><li><strong>运行时输出</strong>：跑一下，行为不符预期，报错栈直接指路。</li></ul>
+<p>把这些接进 ReAct 循环（第 2 章），就得到一条<strong>带真实反馈的 ReAct</strong>——这正是 Agentic Coding 的模式内核：</p>
+<pre><code>Thought      → 我需要给 CSV 解析加一个表头校验
+Action       → 编辑 parseOrders.ts
+Action       → 运行测试 npm test parseOrders
+Observation  → 2 个测试失败：TypeError: cannot read 'city' of undefined
+Thought      → 哦，新格式列错位了，我按列名取值而不是列序
+Action       → 改成按 header 映射，再跑测试
+Observation  → 全部通过 ✅</code></pre>
+<p>这里的关键在于：<strong>Observation 不是模型脑补的，而是编译器、测试真刀真枪跑出来的</strong>。模型没法自欺，错了就是红的。这就是 Agentic Coding 比很多其他 Agent 应用更可靠的根本原因——它把“对不对”这件事外包给了客观世界。</p>
+<h2>编码 Agent 的一天：闭环怎么转</h2>
+<p>把上面的模式展开成一个真实任务的完整轨迹，感受一下这个闭环：</p>
+<pre><code>Thought      → 先定位订单导入的代码在哪
+Action       → grep -r "parseOrders" src/
+Observation  → src/import/parseOrders.ts，被 import/index.ts 调用
+
+Thought      → 读懂现有解析逻辑
+Action       → read_file: parseOrders.ts
+Observation  → 用 row[3] 硬取 city，依赖固定列序
+
+Thought      → 写个能复现崩溃的测试，锁住 bug
+Action       → 新建 parseOrders.test.ts，喂新格式 CSV
+Action       → 运行测试
+Observation  → 果然崩在 row[3]，复现成功
+
+Thought      → 改成按表头名映射列，不再依赖列序
+Action       → 编辑 parseOrders.ts + 跑测试
+Observation  → 全绿 ✅
+
+Answer       → 根因：新报表多了一列，旧代码按列序取值错位。
+               已改为按 header 名映射，并补了回归测试</code></pre>
+<p>注意“先写一个复现测试再改”这一步——它把模糊的“偶尔崩”变成了一个<strong>客观、可重复的红灯</strong>。这是编码 Agent 的老练之处：先让反馈信号变清晰，再动手，改完还留下一道回归测试防止复发。</p>
+<h2>用 pi 实现：pi 本身就是答案</h2>
+<p>pi 的 <code>@earendil-works/pi-coding-agent</code> 就是一个交互式编码 Agent CLI。它不是“用某个框架搭出来的示范”，而是把全书的模式集于一身的<strong>活样本</strong>：</p>
+<table><thead><tr><th>全书模式</th><th>在 pi 编码 Agent 里的体现</th></tr></thead><tbody><tr><td>ReAct 循环（第 2 章）</td><td>读代码 → 改 → 跑测试 → 看结果 → 再改</td></tr><tr><td>工具（第 3 章）</td><td>文件读写、shell 执行、grep、运行测试</td></tr><tr><td>技能（第 6 章）</td><td>dev-browser 等按需加载的工作流</td></tr><tr><td>扩展 / Hooks（第 7 章）</td><td>危险命令确认、git 检查点、路径保护</td></tr><tr><td>上下文压缩（第 8 章）</td><td>长编码会话自动 compaction</td></tr><tr><td>记忆（第 9 章）</td><td>memory 扩展记住项目约定</td></tr><tr><td>会话树（第 11 章）</td><td>改错方向可回溯、可分叉重试</td></tr><tr><td>规划（第 12 章）</td><td>复杂改动先列待办清单</td></tr><tr><td>反思（第 13 章）</td><td>靠测试/报错自我纠错</td></tr></tbody></table>
+<p>真正让编码闭环转起来的，是 pi 把“运行命令、看输出”做成了第一等能力。概念上，一个“跑测试并把结果作为 Observation 回填”的工具大致长这样：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：把测试结果变成可被模型消费的反馈信号</span>
+pi.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"run_tests"</span>,
+  description: <span class="tok-s">"运行项目测试，返回通过/失败数与失败详情，供 Agent 自我纠错"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      filter: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"只跑匹配的测试，如 parseOrders"</span> },
+    },
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>({ filter }) {
+    <span class="tok-k">const</span> { stdout, stderr, code } = <span class="tok-k">await</span> <span class="tok-f">sh</span>(<span class="tok-s">`npm test ${filter ?? ""}`</span>);
+    <span class="tok-k">return</span> {
+      passed: code === <span class="tok-n">0</span>,          <span class="tok-c">// 客观信号：绿还是红</span>
+      output: <span class="tok-f">truncate</span>(stderr || stdout, <span class="tok-n">4000</span>), <span class="tok-c">// 截断，别撑爆上下文</span>
+    };
+  },
+});</code></pre>
+<p>模型拿到 <code>passed: false</code> 和报错文本，就会在下一轮 Thought 里定位、修复、重跑——<strong>闭环由此自动运转，不需要人来判断对错</strong>。这也是为什么全书用 pi 做参考：你学的每个模式，都能在它身上看到能读源码的落地。</p>
+<h2>动手看看</h2>
+<p>打开 <code>pi-coding-agent</code> 的源码，找到它内置的 shell / 文件工具，看看它们的 <code>description</code> 是怎么写的——尤其是“跑命令看输出”这一类工具，如何把外部世界的反馈规整成模型能消费的 Observation。</p>
+<p>再做个小实验：在一个有测试的小项目里，故意改坏一个函数让测试挂掉，然后让 pi “修一下测试”。全程盯着它的轨迹，数一数它跑了几次测试、每次报错后 Thought 怎么变——你会直观看到“带真实反馈的 ReAct”到底长什么样。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：不给它跑测试的能力，它只能靠猜。</strong></p>
+<ul><li>现象：Agent 改完代码信誓旦旦说“应该好了”，实际没验证过，一跑还是错。</li><li>原因：没给它执行测试/编译的工具，反馈闭环断了，退化成“只推理不观察”。</li><li>对策：务必提供跑测试、编译、类型检查的工具，让客观信号回到循环里。</li></ul>
+<p><strong>坑二：一次改一大堆，错了不知错在哪。</strong></p>
+<ul><li>现象：Agent 同时改五个文件，测试全红，越修越乱。</li><li>原因：步子太大，反馈信号无法定位到具体改动。</li><li>对策：小步快跑——改一小块、跑一次测试，绿了再往前，把每次反馈锁定到一处。</li></ul>
+<p><strong>坑三：报错输出太长，撑爆上下文。</strong></p>
+<ul><li>现象：一次编译失败刷出上千行报错，全塞回对话，几轮就把上下文顶满。</li><li>原因：工具没截断就把 stderr 原样回填。</li><li>对策：在工具里截断/摘要（如只留前 N 行 + 失败计数），配合上下文压缩（第 8 章）。</li></ul>
+<p><strong>坑四：危险操作没设门，自动化程度一高就出事。</strong></p>
+<ul><li>现象：Agent 为“清理干净”跑了 <code>git reset --hard</code> 或 <code>rm -rf</code>，误删未提交的改动。</li><li>原因：高风险命令没有确认或拦截，隔离也没做。</li><li>对策：用扩展在 <code>beforeToolCall</code> 拦危险命令（第 7 章）、用 git 做检查点、自动化程度高时在容器里跑（第 27 章）。</li></ul>
+<h2>对比：其他框架</h2>
+<p>Agentic Coding 是一种<strong>形态</strong>：让 Agent 在真实代码库里读写文件、跑测试、看编译反馈自我纠错。它更多由<strong>专用编码 harness</strong>（Claude Code、Cursor、Aider、OpenHands）承担；通用 Agent 框架并非为编码而生，但都能把编码工具接进各自的编排里。</p>
+<table><thead><tr><th>框架</th><th>Agentic Coding 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>不内建编码能力，但能把“改代码→跑测试→读反馈→再改”画成带循环的状态图，反馈作条件边</td><td>控制显式，需自己接工具</td></tr><tr><td><strong>CrewAI</strong></td><td>组“程序员+审查者”团队按角色推进，真实文件读写/测试执行需接外部工具</td><td>角色分工直观，无原生 harness</td></tr><tr><td><strong>PydanticAI</strong></td><td>强在让模型返回<strong>类型化补丁/操作</strong>再由你落盘，不提供编码 harness 本身</td><td>结构化输出稳，闭环靠自己织</td></tr><tr><td><strong>Agno</strong></td><td>挂文件/shell/测试类工具可搭简单编码 Agent，紧密纠错循环仍需自织</td><td>工具生态全，非编码专用</td></tr><tr><td><strong>pi</strong></td><td><code>pi-coding-agent</code> 本身就是开源、可读源码的编码 harness，工具/技能/扩展协作可见</td><td>一等公民，最佳学习样本</td></tr></tbody></table>
+<p>共性：<strong>编码可靠的根本在“真实反馈”（编译、测试、类型检查），不在框架</strong>；差别在于是否为编码这一形态预置了紧密的读写—验证循环。</p>
+<h2>小结</h2>
+<ol><li><strong>Agentic Coding 是“带真实反馈的 ReAct”</strong>：编译器、测试、类型检查（type check）提供客观、即时的反馈信号，让 Agent 自我纠错——这是它比多数 Agent 应用更可靠的根本原因。</li><li>编码 Agent 的老练做法是<strong>先让反馈信号变清晰再动手</strong>：写复现测试锁住 bug，改完留回归测试防复发。</li><li>pi 的 <code>pi-coding-agent</code> <strong>本身就是全书模式的集大成实现</strong>，可读源码，是最好的学习样本。</li><li>关键实践：<strong>让它跑测试、小步快跑、报错截断、危险操作设门、隔离环境运行</strong>。</li><li>反馈闭环一旦断了（没给它跑测试的能力），编码 Agent 就退化成“只推理不观察”——<strong>闭环是它的命根子</strong>。</li></ol>
+<p>Agentic Coding 通常是“你盯着它干”。下一章看当 Agent <strong>不需要你盯着</strong>、在后台自主运行时会发生什么——Background Agents。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch30-computer-use.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 30 章 · Computer Use</span></a><a class="pager-next" href="ch32-background-agents.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 32 章 · Background Agents</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

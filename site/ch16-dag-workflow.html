@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 16 章 · DAG 工作流 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="有向无环图编排与依赖调度" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 16 章 · DAG 工作流 | Harness Agent" />
+  <meta property="og:description" content="有向无环图编排与依赖调度" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch16-dag-workflow.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch16-dag-workflow.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html" class="is-current"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 5 · 多 Agent 编排</span></div>
+        <div class="article-body book-body">
+          <h1>第 16 章 · DAG 工作流</h1>
+<h2>一份卡在半路的旺季备货报告</h2>
+<p>那个卖家要做一份旺季备货决策报告。他一开始让编排系统“从头到尾一步步来”：先拉过去两年销量、再拉当前库存、再查供应商交期、再算补货量、再画趋势图、最后排版成稿。跑是能跑，但慢得让人抓狂——明明“拉销量”和“查供应商交期”是两件互不相干的事，系统却傻等着前一件做完才做后一件。</p>
+<p>他心一横，改成“全部一起并行”。这下更糟：负责“算补货量”的 Agent 在销量数据还没拉回来时就开工了，算出一堆基于空数据的废话；“排版成稿”的 Agent 在正文和图表都没好的时候就开始排，排了个空壳。</p>
+<p>问题的根子在于：这些任务之间有<strong>依赖关系（dependency）</strong>——有的能同时做，有的必须等别人做完才能做。全串行浪费时间，全并行破坏依赖。他需要一种办法，<strong>精确描述“谁依赖谁”，让能并行的并行、该等待的等待</strong>。这种办法，就是 <strong>DAG 工作流</strong>。</p>
+<h2>DAG 是什么：节点、边、无环</h2>
+<p>DAG 是 <strong>Directed Acyclic Graph（有向无环图）</strong> 的缩写，拆开看正好是三个关键概念：</p>
+<ul><li><strong>节点（node）</strong>：一个个任务，或负责该任务的 Agent。“拉销量”“查交期”“算补货量”各是一个节点。</li><li><strong>有向边（directed edge）</strong>：表示依赖关系。一条从 A 指向 B 的边（A → B）意思是“<strong>B 依赖 A 的输出</strong>，B 必须等 A 完成才能开始”。方向不能反，所以叫“有向”。</li><li><strong>无环（acyclic）</strong>：整张图里不能存在循环依赖。如果 A 等 B、B 又等 A，谁也没法先开始，就<strong>死锁</strong>了。DAG 用“无环”这条硬性约束从根上排除死锁。</li></ul>
+<p>把旺季备货报告画成 DAG，依赖关系一目了然：</p>
+<pre><code>拉销量 ─┐
+        ├─→ 算补货量 ─┐
+查库存 ─┘             ├─→ 排版成稿
+拉销量 ───→ 画趋势图 ─┘
+查交期 ───→ 算补货量
+设计模板 ─────────────→ 排版成稿</code></pre>
+<p>“拉销量”“查库存”“查交期”“设计模板”没有任何前置依赖，可以<strong>一起并行起步</strong>；“算补货量”要等销量、库存、交期都到齐；“排版成稿”要等补货量、趋势图、模板全好。</p>
+<h2>DAG 的调度逻辑：既并行又保序</h2>
+<p>有了这张图，调度就变成一套清晰的机械流程，不用人操心先后：</p>
+<ol><li>找出当前所有“<strong>依赖已满足</strong>”的节点（一开始就是那些没有入边的节点），<strong>全部并行执行</strong>。</li><li>某个节点完成后，检查它的下游节点：如果某个下游的所有前置依赖都满足了，就解锁它、投入执行。</li><li>重复第 2 步，直到所有节点完成。</li></ol>
+<p>这就是工作流引擎（workflow engine）的核心逻辑。它的价值在于<strong>同时拿到两个好处</strong>：一方面榨干了并行的效率（能同时跑的绝不排队），另一方面严格保证了依赖顺序（该等的一定等到)。旺季备货报告用 DAG 跑，四个数据源并行拉、算补货量自动等数据齐、排版自动等三样都好——又快又不出错。</p>
+<p>回头看第 15 章的三种基础结构：<strong>Pipeline（流水线）就是一条直线的 DAG，Parallel（并行）就是一批没有相互依赖的节点</strong>。DAG 是它俩的一般化——能表达任意复杂的依赖，而不只是“一条线”或“一起上”。</p>
+<h2>用 pi 实现：声明依赖，调度交给编排层</h2>
+<p>pi 的 orchestrator（实验性，第 15 章提醒过）可以表达这种带依赖的编排。它的思路是<strong>声明式</strong>的——你只描述任务和它们的依赖，剩下的并行与等待交给编排层去算：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：声明任务与依赖，编排层自动并行 + 等待</span>
+<span class="tok-k">const</span> workflow = orchestrator.<span class="tok-f">createWorkflow</span>({
+  pullSales:      { agent: salesAgent },
+  checkStock:     { agent: stockAgent },
+  checkLeadTime:  { agent: supplierAgent },
+  designTemplate: { agent: templateAgent },
+  calcRestock:    { agent: restockAgent, dependsOn: [<span class="tok-s">"pullSales"</span>, <span class="tok-s">"checkStock"</span>, <span class="tok-s">"checkLeadTime"</span>] },
+  makeCharts:     { agent: chartAgent,   dependsOn: [<span class="tok-s">"pullSales"</span>] },
+  layout:         { agent: layoutAgent,  dependsOn: [<span class="tok-s">"calcRestock"</span>, <span class="tok-s">"makeCharts"</span>, <span class="tok-s">"designTemplate"</span>] },
+});
+
+<span class="tok-k">const</span> report = <span class="tok-k">await</span> workflow.<span class="tok-f">run</span>();
+<span class="tok-c">// 前四个无依赖，并行起步；</span>
+<span class="tok-c">// calcRestock 等三个数据源齐了才跑，makeCharts 等销量就能跑；</span>
+<span class="tok-c">// layout 等补货量、图表、模板都好才排版。</span></code></pre>
+<p><code>dependsOn</code> 声明的就是那些<strong>有向边</strong>，编排层据此构建 DAG 并调度。你<strong>只描述依赖关系</strong>，完全不用手写“先做什么、后做什么、谁等谁”的调度逻辑——这正是声明式的好处：把“要什么”和“怎么调度”分开，你负责前者，引擎负责后者。</p>
+<h2>静态 DAG vs 动态 DAG</h2>
+<p>DAG 什么时候定下来，分两种：</p>
+<ul><li><strong>静态 DAG（static）</strong>：像上面这样，整张依赖图在<strong>运行前就固定</strong>好了。适合流程稳定、可预测的任务——定期报表、ETL 数据管道、CI 流水线。它清晰、可控、好调试，出了问题你对着图就能定位。</li><li><strong>动态 DAG（dynamic）</strong>：Agent 在<strong>运行过程中根据情况动态生成</strong>子任务和依赖。比如调研时发现某家竞品又出了新品，临时加一个“调研新品”的节点挂进图里。它更灵活，能应对事先想不全的情况，但也更难预测、更难调试——图长什么样得跑起来才知道。</li></ul>
+<p>一条生产经验：<strong>能用静态 DAG 就别用动态。</strong> 生产环境里“可预测性”的价值极高——你能提前知道要跑哪些任务、大概花多少钱、哪一步可能卡住。动态 DAG 那种“跑起来才知道”的不确定性，在生产里往往是负担。这也呼应了后面第 23 章要讲的主题：可靠、可预测的编排。</p>
+<h2>动手看看</h2>
+<p>拿旺季备货报告（或你手头任何一个多步任务），把它画成 DAG：先列出所有任务节点，再逐对问“这个必须等那个吗”，是就画一条有向边。画完检查一遍有没有环——如果发现 A 等 B、B 又绕回来等 A，说明你的任务拆分有问题，得重新拆。</p>
+<p>画完你会发现一个规律：<strong>图里“最长的那条依赖链”决定了整个流程最快能多快完成</strong>（其余分支都能藏在这条链的时间里并行跑完）。这条最长链就是所谓的“关键路径”——想加速整个流程，优化它才有用，优化旁支是白费力气。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：不小心画出了环，直接死锁。</strong></p>
+<ul><li>现象：工作流跑不起来，或某几个节点永远处于等待。</li><li>原因：任务之间存在循环依赖（A 等 B、B 等 A），违反了“无环”。</li><li>对策：画图时逐条边检查方向；发现环就重新拆分任务，打破循环。</li></ul>
+<p><strong>坑二：依赖声明漏了，下游拿到空数据。</strong></p>
+<ul><li>现象：某个 Agent 在前置数据还没好时就开工，算出一堆废话。</li><li>原因：<code>dependsOn</code> 漏写了某个前置节点。</li><li>对策：对每个节点问清“它真正需要哪些输入”，把所有来源都声明进 <code>dependsOn</code>。</li></ul>
+<p><strong>坑三：无脑追求动态 DAG，调试无从下手。</strong></p>
+<ul><li>现象：图跑起来才成形，出问题定位不到是哪个环节、为什么。</li><li>原因：本可静态的流程，却用了动态生成。</li><li>对策：能静态就静态；只在流程确实无法预排时（如开放式探索）才用动态。</li></ul>
+<p><strong>坑四：一个节点失败，整张图连锁崩溃。</strong></p>
+<ul><li>现象：某个 Agent 报错，导致所有下游全部失败，前面并行跑完的成果也白费。</li><li>原因：没给节点设失败处理和重试。</li><li>对策：给节点加重试/降级；把已完成节点的结果持久化，失败时能从断点续跑而非从头再来。</li></ul>
+<h2>对比：其他框架</h2>
+<p>就“用依赖图（DAG）描述任务、让能并行的并行、该等待的等待”这件事：</p>
+<table><thead><tr><th>框架</th><th>DAG 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>本身就是“图”框架，节点 + 边天然是 DAG，能并行无依赖分支、汇聚等待多前置</td><td>对 DAG 支持最直接，还支持条件边/循环</td></tr><tr><td><strong>CrewAI</strong></td><td>用 Process 编排，任务的 <code>context</code> 隐含依赖</td><td>非显式 DAG + 自动并行，复杂依赖表达不如图框架</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>无内建 DAG/工作流引擎</strong>，依赖与并行靠 <code>asyncio.gather</code> 等普通 Python 自己编排</td><td>胜在每步强类型，但 DAG 得手写</td></tr><tr><td><strong>Agno</strong></td><td>有 <strong>Workflow</strong> 抽象，可组合串行/并行步骤</td><td>偏“常见流程结构”，任意依赖 DAG 非重点</td></tr><tr><td><strong>pi</strong></td><td>orchestrator 用 <code>dependsOn</code> 声明边、构建 DAG 调度（实验性）</td><td>重型生产级则引入 Airflow/Temporal/Prefect（第 23 章）</td></tr></tbody></table>
+<p>底层都是“声明依赖、由调度器决定并行与等待”，差别在于框架是把 DAG 当<strong>核心抽象</strong>（LangGraph），还是让你用步骤（Agno / CrewAI）或普通代码（PydanticAI，需自己拼）去逼近它。</p>
+<h2>小结</h2>
+<ol><li><strong>DAG = 节点（任务）+ 有向边（依赖）+ 无环</strong>，精确描述“谁依赖谁”；无环这条约束从根上排除死锁。</li><li>调度逻辑：<strong>依赖满足的节点并行执行，完成后解锁下游</strong>——同时拿到并行的效率和保序的正确。</li><li>第 15 章的 <strong>Pipeline 和 Parallel 都是 DAG 的特例</strong>，DAG 是它们的一般化。</li><li><strong>静态 DAG vs 动态 DAG</strong>：能用静态就别用动态，生产环境看重可预测性。</li><li>pi 用 orchestrator 的 <strong><code>dependsOn</code></strong> 声明式构建 DAG（实验性），重型场景则接专门的工作流引擎。</li></ol>
+<p>DAG 是高度结构化的编排——一切都得提前排好图。下一章看一种截然相反的思路：不预排、去中心、让 Agent 临场决定把活儿交给谁的 <strong>Swarm 模式</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch15-orchestration-basics.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 15 章 · 编排基础</span></a><a class="pager-next" href="ch17-swarm.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 17 章 · Swarm 模式</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

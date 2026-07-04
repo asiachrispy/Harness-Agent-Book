@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 14 章 · Chain-of-Thought | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="结构化推理与思维链提示" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 14 章 · Chain-of-Thought | Harness Agent" />
+  <meta property="og:description" content="结构化推理与思维链提示" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch14-cot.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch14-cot.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html" class="is-current"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 4 · 单 Agent 模式</span></div>
+        <div class="article-body book-body">
+          <h1>第 14 章 · Chain-of-Thought</h1>
+<h2>一笔算错的到岸成本</h2>
+<p>还是那个卖家。他让 Agent 帮忙估一批货的到岸成本：采购价每件 12 美元，进 800 件，海运费 1900 美元，关税按货值的 6.5% 收，另外还有 3% 的支付手续费。他想知道单件到岸成本是多少，好定零售价。</p>
+<p>Agent 张口就来：“大约每件 16.8 美元。”他将信将疑，自己拿计算器一按——不对。追问之下，Agent 才承认：它把关税算在了“采购价 + 运费”的合计上，可关税其实只按货值（采购价部分）收；手续费也漏算了一项。它不是不会算，而是<strong>想一步到位，中间几步在脑子里囫囵过了，就错在那几步</strong>。</p>
+<p>后来他换了个说法：“别急着给结果，一步一步把账列出来。”Agent 于是老老实实地算：货值 = 12 × 800 = 9600，关税 = 9600 × 6.5% = 624，运费 1900，小计 = 12124，手续费 = 12124 × 3% ≈ 364，总成本 ≈ 12488，单件 ≈ 15.6 美元。这回对了。</p>
+<p>同一个模型、同一道题，区别只在于<strong>有没有把推理过程摊开来算</strong>。这个“摊开来”的技巧，就是 <strong>Chain-of-Thought（思维链，CoT）</strong>。</p>
+<h2>CoT 是什么：先展开推理，再给答案</h2>
+<p>CoT 的核心就一句话：<strong>让模型在给出最终答案之前，先把中间推理步骤一步步生成出来。</strong></p>
+<p>为什么摊开来就更准？关键在于大模型是<strong>逐 token 生成</strong>的——它写下的每一个 token，都以前面已经生成的内容为依据。如果它先把“货值 9600、关税 624、运费 1900……”这些中间结果写出来，这些数字就成了后续 token 实实在在的“依据”，相当于给自己搭了一层层脚手架，最后那个总数是踩着脚手架得出来的。反过来，如果它直接跳到“每件 16.8 美元”，等于抽掉了全部脚手架，凭一次性的直觉硬报数字——复杂题目自然容易崩。</p>
+<p>所以 CoT 提升的不是模型的“智力”，而是它的“工作方式”：<strong>把一次性的猜，变成一步步的推。</strong></p>
+<h2>CoT 的几种形态</h2>
+<p>同样是让模型展开推理，触发方式有好几种，术语值得记清楚：</p>
+<ul><li><strong>Zero-shot CoT（零样本思维链）</strong>：不给任何示例，只在提示里加一句引导语——最经典的就是“让我们一步步思考（let's think step by step）”，模型就会自动展开推理。成本几乎为零，是最常用的一招。</li><li><strong>Few-shot CoT（少样本思维链）</strong>：在提示里给几个“带完整推理过程”的例题，模型会模仿这种解题格式，把自己的推理也照着展开。适合有固定解题套路的任务（比如到岸成本、税费这类计算，给一个算好的范例，后面就照葫芦画瓢）。</li><li><strong>内化推理 / 推理模型（reasoning model）</strong>：现代的一类模型把 CoT “内化”了——你不用提示它，它在输出答案前会自动进行大量内部推理。这部分推理体现为 <strong>reasoning token（推理 token）</strong>：它们真实产生、真实计费，但通常不直接展示给用户，只把结论呈现出来。</li></ul>
+<h2>CoT 与 ReAct 是什么关系</h2>
+<p>学到这里你可能会觉得眼熟——第 2 章 ReAct 里的 <strong>Thought（推理）</strong>，不就是 CoT 吗？</p>
+<p>它俩确实是近亲，但有一条清晰的分界：</p>
+<ul><li><strong>CoT 是纯推理的展开</strong>，全程在“脑子里”进行，不接触外部世界。它适合那些<strong>靠想就能想明白</strong>的问题——数学计算、逻辑推导、把复杂需求拆解清楚。到岸成本那道题，模型不需要查任何东西，把账列清楚就能算对，这是 CoT 的主场。</li><li><strong>ReAct 是“推理 + 行动”交错</strong>：想一步、去查一步、看到真实结果再想下一步。它适合那些<strong>光想不够、必须够到外部数据</strong>的问题——查实时价格、读日志、调接口。</li></ul>
+<p>一句话：<strong>CoT 是 ReAct 里那个 Thought 的独立强化版</strong>。ReAct 用推理来决定“下一步做什么行动”，CoT 用推理直接把答案推导出来。很多复杂 Agent 任务里，两者是叠加的——每一次 Action 之前的 Thought，本身就可以是一小段 CoT。</p>
+<h2>用 pi 实现：提示引导 vs 推理模型</h2>
+<p>在 pi 里，CoT 体现在两个层面，正好对应“让普通模型显式思考”和“让推理模型内部思考”两条路。</p>
+<p><strong>1. 提示层面</strong>——通过系统提示引导模型分步推理。pi 的 system prompt 本身就鼓励模型先规划、再分步执行（第 12 章提过），这就是 CoT 在提示层的应用。你也可以在具体任务里加一句“先把计算步骤列出来，再给结论”，强制它展开。</p>
+<p><strong>2. 模型层面</strong>——pi 的 <code>pi-ai</code> 包统一了多个 provider，其中不少支持推理模型。这类模型的推理是内建的，还能调节强度：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：选用支持推理的模型，推理由模型内部完成</span>
+<span class="tok-k">const</span> response = <span class="tok-k">await</span> ai.<span class="tok-f">complete</span>({
+  model: <span class="tok-s">"provider/reasoning-model"</span>,
+  messages: session.messages,
+  <span class="tok-c">// 部分 provider 可配置推理强度：越高，模型内部想得越多、reasoning token 越多、也越贵</span>
+  reasoningEffort: <span class="tok-s">"high"</span>,
+});
+<span class="tok-c">// response 里有最终答案，可能还附带一段推理摘要</span></code></pre>
+<p>对使用者来说，这就成了一个明确的取舍：<strong>是用提示让便宜的普通模型“显式思考”，还是直接花钱用推理模型让它“内部思考”</strong>。前者透明、可控、便宜，推理过程你看得见也改得动；后者省心、通常更强，但 reasoning token 要真金白银地花。到岸成本那种题，普通模型加一句“一步步列账”就够了；真正烧脑的多步推理，才值得上推理模型。第 33 章会讲如何按任务分层选模。</p>
+<h2>动手看看</h2>
+<p>拿到岸成本那道题（或任何一道多步计算题），在 pi 里做个对照实验：第一次直接问结果，第二次在问题后面加一句“请先逐步列出计算过程，再给最终答案”。对比两次的正确率和输出长度，你会直观感受到脚手架的作用。</p>
+<p>再试第三种：换一个支持 <code>reasoningEffort</code> 的推理模型，不加任何引导语直接问。观察它的答案质量，顺便留意一下这次调用的 token 消耗——那些看不见的 reasoning token，是要计费的。</p>
+<h2>一个实践提醒：CoT 不是万能药</h2>
+<p><strong>坑一：简单问题硬上 CoT，纯浪费。</strong></p>
+<ul><li>现象：一句话就能答的问题，也让它长篇大论地“一步步思考”。</li><li>原因：无差别地给所有任务套 CoT 模板。</li><li>对策：只对多步、易错的任务开 CoT；简单问答直接答。</li></ul>
+<p><strong>坑二：推理看着漂亮，结论照样错。</strong></p>
+<ul><li>现象：模型写出一段逻辑通顺的推理，最后的答案却是错的。</li><li>原因：CoT 提升准确率，但<strong>推理 ≠ 正确</strong>——它可能一本正经地推出错误结论。</li><li>对策：该验证还得验证（第 13 章的反思），别因为“它讲得头头是道”就信。</li></ul>
+<p><strong>坑三：把冗长推理直接甩给用户。</strong></p>
+<ul><li>现象：用户只想要个数字，却收到大段推理过程。</li><li>原因：没区分“给模型搭脚手架”和“给用户看结论”。</li><li>对策：推理过程通常折叠或隐藏，只把结论呈现给用户；推理模型的 reasoning token 更是默认不展示。</li></ul>
+<p><strong>坑四：以为开了推理模型就不用管提示。</strong></p>
+<ul><li>现象：换了推理模型，效果没预期好还更贵。</li><li>原因：任务本身简单，推理模型的内部推理是浪费；或提示本身没说清楚要什么。</li><li>对策：先把任务和提示写清楚，再决定要不要上推理模型；简单任务用普通模型 + 提示引导更划算。</li></ul>
+<h2>对比：其他框架</h2>
+<p>CoT 是<strong>模型层面的通用技巧，与框架基本无关</strong>——任何框架都能靠提示触发，或直接选用推理模型。差异只在“开启/配置推理有多顺手”：</p>
+<table><thead><tr><th>框架</th><th>CoT / 推理怎么用</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>自身不管推理，靠底层 LangChain 配置 reasoning；也可显式建“先推理再答”的节点</td><td>能把 CoT 变成图上一步</td></tr><tr><td><strong>CrewAI</strong></td><td>给 Agent 配 <code>reasoning</code> 选项，让它执行前先想一轮；backstory 里也可引导分步</td><td>角色层面开启推理</td></tr><tr><td><strong>PydanticAI</strong></td><td>可透传各 provider 推理设置；强项是推理随意展开、结论必须落到 schema</td><td>结构化约束结论</td></tr><tr><td><strong>Agno</strong></td><td>把“推理”做成显式能力，支持推理模型，提供 reasoning 开关/工具</td><td>应用层一键开启</td></tr><tr><td><strong>pi</strong></td><td><code>pi-ai</code> 把各 provider 推理能力（含 <code>reasoningEffort</code>）统一在一个接口下</td><td>切模型不改业务代码</td></tr></tbody></table>
+<p>说到底，各家给的都是同一件事的两条路——<strong>提示引导普通模型显式思考</strong> vs <strong>直接用推理模型内部思考</strong>，区别只在封装是否顺手。</p>
+<h2>小结</h2>
+<ol><li><strong>CoT = 让模型先展开推理、再给答案</strong>，逐 token 的特性让中间步骤成为后续生成的“脚手架”，显著提升复杂任务准确率。</li><li>三种形态：<strong>zero-shot CoT</strong>（加一句“一步步思考”）、<strong>few-shot CoT</strong>（给带推理的示例）、<strong>reasoning model</strong>（推理内化为 reasoning token）。</li><li>CoT 是 ReAct 里 <strong>Thought 的独立强化版</strong>：CoT 靠想就能出答案，ReAct 靠想来决定行动——复杂任务里两者叠加。</li><li>两条落地路径：<strong>提示引导普通模型显式思考</strong>（透明、可控、便宜）vs <strong>直接用推理模型内部思考</strong>（省心、更强、reasoning token 要花钱）。</li><li>CoT 提升准确率但<strong>不保证正确</strong>，简单任务别硬上，推理过程通常对用户折叠。</li></ol>
+<p>Part 4 到此结束：规划给方向、反思纠错、思维链把单步变多步——都是让<strong>单个</strong> Agent 尽可能聪明的功夫。可有些问题，单个 Agent 再聪明也扛不动，得靠<strong>多个 Agent 协作</strong>。这正是 Part 5 的主题。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch13-reflection.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 13 章 · Reflection 反思</span></a><a class="pager-next" href="ch15-orchestration-basics.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 15 章 · 编排基础</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+{
+  "title": "AI Agent：如何构建企业级 Harness 智能体",
+  "subtitle": "以开源 agent harness「pi」为参考实现，讲透从单体 Agent 到生产级多智能体的设计模式",
+  "author": "黄昭中",
+  "year": 2026,
+  "repo": "earendil-works/pi",
+  "intro": {
+    "slug": "preface",
+    "title": "前言",
+    "summary": "这本书讲什么、为什么用 pi、目标读者与阅读方式"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "title": "Agent 基础",
+      "theme": "Agent 的本质与最小闭环",
+      "chapters": [
+        {
+          "num": 1,
+          "slug": "ch01-agent-nature",
+          "title": "Agent 的本质",
+          "summary": "什么是 Agent，为什么它不只是一次 LLM 调用",
+          "pi": "packages/agent"
+        },
+        {
+          "num": 2,
+          "slug": "ch02-react-loop",
+          "title": "ReAct 循环",
+          "summary": "读懂 pi 的 agent-loop：推理—行动—观察的最小闭环",
+          "pi": "packages/agent/src/agent-loop.ts"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "工具与扩展",
+      "theme": "让 Agent 拥有能力：工具、协议、结构化输出、技能、事件",
+      "chapters": [
+        {
+          "num": 3,
+          "slug": "ch03-function-calling",
+          "title": "工具调用基础",
+          "summary": "Function Calling 与 pi 的 registerTool",
+          "pi": "extensions.md · registerTool"
+        },
+        {
+          "num": 4,
+          "slug": "ch04-mcp",
+          "title": "MCP 协议详解",
+          "summary": "Model Context Protocol 与外部工具接入",
+          "pi": "MCP client"
+        },
+        {
+          "num": 5,
+          "slug": "ch05-structured-output",
+          "title": "结构化输出",
+          "summary": "用 Schema 约束让 Agent 返回固定结构的数据",
+          "pi": "json.md · 工具参数 Schema"
+        },
+        {
+          "num": 6,
+          "slug": "ch06-skills",
+          "title": "Skills 技能系统",
+          "summary": "Agent Skills 标准与 pi 的按需加载技能",
+          "pi": "skills.md"
+        },
+        {
+          "num": 7,
+          "slug": "ch07-hooks-events",
+          "title": "Hooks 与事件系统",
+          "summary": "用 pi Extensions 拦截生命周期事件：权限门、检查点、路径保护",
+          "pi": "extensions.md · lifecycle events"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "上下文与记忆",
+      "theme": "有限窗口下的上下文、记忆与知识库",
+      "chapters": [
+        {
+          "num": 8,
+          "slug": "ch08-context-engineering",
+          "title": "上下文工程",
+          "summary": "Compaction：pi 如何压缩会话、保留关键信息",
+          "pi": "compaction.md"
+        },
+        {
+          "num": 9,
+          "slug": "ch09-memory",
+          "title": "记忆架构",
+          "summary": "pi 的 memory 扩展与「类人遗忘」",
+          "pi": "examples/extensions/memory.ts"
+        },
+        {
+          "num": 10,
+          "slug": "ch10-rag-knowledge",
+          "title": "RAG 与知识库",
+          "summary": "检索增强生成：让 Agent 基于你的私有资料回答",
+          "pi": "工具/MCP/技能接入检索"
+        },
+        {
+          "num": 11,
+          "slug": "ch11-multi-turn",
+          "title": "多轮对话设计",
+          "summary": "会话格式、会话树与状态持久化",
+          "pi": "session-format.md"
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "单 Agent 模式",
+      "theme": "让单个 Agent 更聪明：规划、反思、思维链",
+      "chapters": [
+        {
+          "num": 12,
+          "slug": "ch12-planning",
+          "title": "Planning 规划",
+          "summary": "任务分解与计划注入",
+          "pi": "extension: planning"
+        },
+        {
+          "num": 13,
+          "slug": "ch13-reflection",
+          "title": "Reflection 反思",
+          "summary": "自我检查与错误修正循环",
+          "pi": "extension: reflection"
+        },
+        {
+          "num": 14,
+          "slug": "ch14-cot",
+          "title": "Chain-of-Thought",
+          "summary": "结构化推理与思维链提示",
+          "pi": "reasoning"
+        }
+      ]
+    },
+    {
+      "part": 5,
+      "title": "多 Agent 编排",
+      "theme": "从单体到协作：编排、DAG、Swarm、Handoff",
+      "chapters": [
+        {
+          "num": 15,
+          "slug": "ch15-orchestration-basics",
+          "title": "编排基础",
+          "summary": "pi orchestrator 包与多 Agent 协作模型",
+          "pi": "packages/orchestrator"
+        },
+        {
+          "num": 16,
+          "slug": "ch16-dag-workflow",
+          "title": "DAG 工作流",
+          "summary": "有向无环图编排与依赖调度",
+          "pi": "orchestrator"
+        },
+        {
+          "num": 17,
+          "slug": "ch17-swarm",
+          "title": "Swarm 模式",
+          "summary": "去中心化的多 Agent 群体协作",
+          "pi": "orchestrator"
+        },
+        {
+          "num": 18,
+          "slug": "ch18-handoff",
+          "title": "Handoff 机制",
+          "summary": "Agent 之间的任务交接与上下文传递",
+          "pi": "orchestrator · session handoff"
+        }
+      ]
+    },
+    {
+      "part": 6,
+      "title": "高级推理",
+      "theme": "更强的推理范式：树搜索、辩论、研究—综合",
+      "chapters": [
+        {
+          "num": 19,
+          "slug": "ch19-tree-of-thoughts",
+          "title": "Tree-of-Thoughts",
+          "summary": "树状思维搜索与回溯",
+          "pi": "pattern"
+        },
+        {
+          "num": 20,
+          "slug": "ch20-debate",
+          "title": "Debate 模式",
+          "summary": "多 Agent 辩论提升答案质量",
+          "pi": "pattern"
+        },
+        {
+          "num": 21,
+          "slug": "ch21-research-synthesis",
+          "title": "Research-Synthesis",
+          "summary": "检索、并行研究与综合",
+          "pi": "pattern"
+        }
+      ]
+    },
+    {
+      "part": 7,
+      "title": "生产架构",
+      "theme": "把 Agent 送上生产：远程驱动、可观测性",
+      "chapters": [
+        {
+          "num": 22,
+          "slug": "ch22-architecture",
+          "title": "运行时架构设计",
+          "summary": "pi 的分层：ai / agent / orchestrator / tui",
+          "pi": "packages/*"
+        },
+        {
+          "num": 23,
+          "slug": "ch23-rpc-remote",
+          "title": "RPC 与远程驱动",
+          "summary": "用 RPC + 会话树远程驱动 agent（替代重型工作流引擎）",
+          "pi": "rpc.md · pi-web-remote.md"
+        },
+        {
+          "num": 24,
+          "slug": "ch24-observability",
+          "title": "可观测性",
+          "summary": "基于会话格式的追踪、成本与调试",
+          "pi": "session-format.md · sdk.md"
+        }
+      ]
+    },
+    {
+      "part": 8,
+      "title": "企业级特性",
+      "theme": "预算、治理、安全、多租户",
+      "chapters": [
+        {
+          "num": 25,
+          "slug": "ch25-token-budget",
+          "title": "Token 预算控制",
+          "summary": "pi-ai 的定价、service-tier 与成本约束",
+          "pi": "packages/ai · pricing"
+        },
+        {
+          "num": 26,
+          "slug": "ch26-policy-governance",
+          "title": "策略治理",
+          "summary": "用扩展做策略门与审计（pi 无内建权限系统的诚实边界）",
+          "pi": "extensions · security.md"
+        },
+        {
+          "num": 27,
+          "slug": "ch27-secure-execution",
+          "title": "安全执行",
+          "summary": "容器化三方案：Gondolin 微 VM / Docker / OpenShell",
+          "pi": "containerization.md"
+        },
+        {
+          "num": 28,
+          "slug": "ch28-multi-tenancy",
+          "title": "多租户设计",
+          "summary": "会话隔离与多用户场景（pi 之外需要的基础设施）",
+          "pi": "sessions.md"
+        }
+      ]
+    },
+    {
+      "part": 9,
+      "title": "前沿实践",
+      "theme": "Deep Research、Computer Use、Agentic Coding、后台 Agent",
+      "chapters": [
+        {
+          "num": 29,
+          "slug": "ch29-deep-research",
+          "title": "Deep Research",
+          "summary": "深度研究 Agent 的构建",
+          "pi": "pattern + extensions"
+        },
+        {
+          "num": 30,
+          "slug": "ch30-computer-use",
+          "title": "Computer Use",
+          "summary": "浏览器与桌面操作（dev-browser 技能）",
+          "pi": ".pi/skills/dev-browser"
+        },
+        {
+          "num": 31,
+          "slug": "ch31-agentic-coding",
+          "title": "Agentic Coding",
+          "summary": "pi 本体：自扩展的编码 Agent",
+          "pi": "packages/coding-agent"
+        },
+        {
+          "num": 32,
+          "slug": "ch32-background-agents",
+          "title": "Background Agents",
+          "summary": "用 RPC 远程驱动做后台/长时 Agent",
+          "pi": "rpc.md"
+        },
+        {
+          "num": 33,
+          "slug": "ch33-model-tiering",
+          "title": "分层模型策略",
+          "summary": "pi-ai 多 provider 与按任务分层选模",
+          "pi": "packages/ai · models.md"
+        },
+        {
+          "num": 34,
+          "slug": "ch34-building-on-pi",
+          "title": "Building on the Harness — pi",
+          "summary": "综合实战：给 pi 写一套扩展，做成垂直领域 Agent",
+          "pi": "extensions + skills + rpc"
+        }
+      ]
+    },
+    {
+      "part": 10,
+      "title": "Agno 实战附册",
+      "theme": "用 Agno 把主书模式落到可运行的 Agent 应用",
+      "chapters": [
+        {
+          "num": 35,
+          "slug": "ch35-agno-practice-track",
+          "title": "进入 Agno 实战轨",
+          "summary": "为什么 Part 10 用 Agno，以及它如何映射主书模式",
+          "pi": "Agno Agent"
+        },
+        {
+          "num": 36,
+          "slug": "ch36-agno-tools-mcp",
+          "title": "Agno Tools 与 MCP",
+          "summary": "用 Agno 接工具、MCP 与结构化输出",
+          "pi": "Agno tools · response_model"
+        },
+        {
+          "num": 37,
+          "slug": "ch37-agno-knowledge-rag",
+          "title": "Agno Knowledge 与 RAG",
+          "summary": "用 Knowledge、Vector DB 与引用追踪实现资料问答",
+          "pi": "Agno Knowledge"
+        },
+        {
+          "num": 38,
+          "slug": "ch38-agno-memory-storage",
+          "title": "Agno Storage、Memory 与 State",
+          "summary": "会话恢复、长期偏好、任务状态与临时上下文",
+          "pi": "Agno Storage · Memory"
+        },
+        {
+          "num": 39,
+          "slug": "ch39-agno-team-workflow",
+          "title": "Agno Team 与 Workflow",
+          "summary": "角色分工与固定流程的边界和组合方式",
+          "pi": "Agno Team · Workflow"
+        },
+        {
+          "num": 40,
+          "slug": "ch40-agno-agentos-runtime",
+          "title": "Agno AgentOS 与运行时",
+          "summary": "从 Python 文件到可观测、可恢复的 Agent 服务",
+          "pi": "Agno AgentOS · Runtime"
+        },
+        {
+          "num": 41,
+          "slug": "ch41-agno-governance-deploy",
+          "title": "Agno 治理、安全与部署",
+          "summary": "权限、人审、预算、回滚与上线门槛",
+          "pi": "Agno production"
+        },
+        {
+          "num": 42,
+          "slug": "ch42-agno-full-build",
+          "title": "Agno 综合实战：Research Agent",
+          "summary": "把 Tools、Knowledge、Memory、Team、Workflow 与 AgentOS 组装成完整项目",
+          "pi": "Agno full project"
+        }
+      ]
+    }
+  ],
+  "appendices": [
+    {
+      "slug": "appendix-a-glossary",
+      "title": "附录 A：术语表",
+      "summary": "Agent / Harness / Tool / Skill / MCP 等术语"
+    },
+    {
+      "slug": "appendix-b-pattern-guide",
+      "title": "附录 B：模式选择指南",
+      "summary": "什么场景选什么模式"
+    },
+    {
+      "slug": "appendix-c-faq",
+      "title": "附录 C：常见问题 FAQ",
+      "summary": "pi 与其他框架的取舍"
+    },
+    {
+      "slug": "appendix-d-evaluation-testing",
+      "title": "附录 D：Agent 评测与回归测试",
+      "summary": "任务集、黄金样本、会话回放与 RAG 评测"
+    },
+    {
+      "slug": "appendix-e-launch-ops",
+      "title": "附录 E：上线与运维清单",
+      "summary": "生产发布、Day-2 运维、回滚降级与实验清单"
+    }
+  ],
+  "license": "CC BY-NC-SA 4.0",
+  "github": "asiachrispy/Harness-Agent-Book"
+}

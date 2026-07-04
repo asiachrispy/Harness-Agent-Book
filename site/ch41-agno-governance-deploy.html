@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 41 章 · Agno 治理、安全与部署 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="权限、人审、预算、回滚与上线门槛" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 41 章 · Agno 治理、安全与部署 | Harness Agent" />
+  <meta property="og:description" content="权限、人审、预算、回滚与上线门槛" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch41-agno-governance-deploy.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch41-agno-governance-deploy.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html" class="is-current"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 10 · Agno 实战附册</span></div>
+        <div class="article-body book-body">
+          <h1>第 41 章 · Agno 治理、安全与部署</h1>
+<h2>demo 到生产，中间差一套控制面</h2>
+<p>那个跨境电商卖家的 Research Agent 在你本地跑得漂亮：搜竞品、查销量、答合规，条条是道。于是团队想把它接进后台——每晚自动巡检竞品改价、自动给差评起草回复、自动把选品建议推给采购。就在这一刻，问题从“能不能跑”变成了一串完全不同的问题：</p>
+<ul><li>谁可以用？运营能用，实习生能不能用？</li><li>可以用哪些工具？只读查询谁都行，但“自动改价”“自动退款”呢？</li><li>成本上限是多少？一个用户失控的会话会不会烧掉一整天预算？</li><li>哪些操作必须人审？</li><li>出错时怎么回滚？改坏了 instructions，怎么退回去？</li><li>数据如何隔离？店铺 A 的销量绝不能被店铺 B 的会话看到。</li><li>质量如何回归？今天改的 prompt，会不会让上周修好的合规问题复发？</li></ul>
+<p>这七个问题，一个都不是 Agno 的 API 能替你回答的。它们对应主书<strong>第 25 章（成本与预算）、第 26 章（数据治理与合规）、第 27 章（安全与人审）、第 28 章（部署形态）以及附录 D（评测）、附录 E（运维）</strong>。Agno 提供组件——工具、Storage、<code>requires_confirmation</code>——但把这些组件编织成一套<strong>控制面（control plane）</strong>，是你的活。这一章讲的就是：同样一套治理模式，主书用 pi 的 Hooks 与扩展面注入，Agno 里怎么落地。</p>
+<h2>权限：按用户、租户、工具分层</h2>
+<p>生产 Agent 至少要区分三类权限，它们回答三个不同的问题：</p>
+<table><thead><tr><th>权限层</th><th>例子</th><th>回答的问题</th><th>重点</th></tr></thead><tbody><tr><td>用户权限（RBAC）</td><td>普通用户、管理员、审核员</td><td>谁能发起任务、谁能审批</td><td>角色与动作绑定</td></tr><tr><td>租户权限（多租户隔离）</td><td>店铺 A 不能看店铺 B</td><td>这次会话能碰哪些数据</td><td>数据隔离、配置隔离</td></tr><tr><td>工具权限</td><td>只读工具、写入工具、外部调用</td><td>这个角色能调哪些工具</td><td>最小权限、人审、审计</td></tr></tbody></table>
+<p>关键原则，和主书第 26 章完全一致：<strong>不要只在 prompt 里写“不要访问其他用户数据”。</strong> 模型可以遵守规则，但它<strong>不能作为安全边界</strong>——一次 prompt injection、一次幻觉，护栏就破了。权限必须在<strong>工具函数内部、API 鉴权层、Storage 表和数据库查询的 WHERE 子句</strong>里强制执行。</p>
+<p>在 Agno 里，权限的最佳落点是<strong>工具函数本身</strong>。因为 Agno 的自定义工具就是普通 Python 函数，你可以在函数里拿到运行时上下文并做检查：</p>
+<pre><code class="language-python">from agno.tools import tool
+
+# 在工具内部强制租户隔离——不依赖模型自律
+def make_query_sales(current_tenant_id: str):
+    @tool()
+    def query_sales(sku: str, tenant_id: str) -&gt; str:
+        """查询指定 SKU 的自家销量（只读）。"""
+        # 安全边界在代码里，不在 prompt 里
+        if tenant_id != current_tenant_id:
+            return "拒绝：无权访问该租户数据。"
+        # WHERE tenant_id = ? 从数据库层再兜一次底
+        rows = db.query(
+            "SELECT * FROM sales WHERE sku=? AND tenant_id=?",
+            (sku, current_tenant_id),
+        )
+        return format_rows(rows)
+    return query_sales
+
+# 每个会话按登录用户的租户构造工具，权限随会话绑定
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[make_query_sales(current_tenant_id="shop_A")],
+    instructions=["只能访问当前店铺的销量数据。"],
+)</code></pre>
+<p>注意这里有<strong>两道防线</strong>：工具函数里判一次 <code>tenant_id</code>，数据库查询的 <code>WHERE</code> 再判一次。这对应主书讲的“纵深防御”——prompt 里的规则只是提示，真正拦住越权的是代码。工具权限则通过<strong>给不同角色装不同的工具集</strong>来实现：审核员的 Agent 才装 <code>approve_price_change</code>，普通用户的 Agent 根本看不到这个工具，模型也就无从调用。</p>
+<h2>Human-in-the-loop：暂停比后悔便宜</h2>
+<p>有些操作错了就是错了——邮件发出去收不回，价格改错了单子已经下了。对这类<strong>不可逆、高风险</strong>动作，最可靠的护栏是让 Agent 在执行前停下来等人点头。Agno 用 <code>@tool(requires_confirmation=True)</code> 原生支持这个语义：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.tools import tool
+
+@tool(requires_confirmation=True)  # 调用前必须人工确认
+def update_price(sku: str, new_price: float) -&gt; str:
+    """修改指定 SKU 的售价（写操作，不可逆）。"""
+    apply_price_change(sku, new_price)
+    return f"已将 {sku} 价格改为 {new_price}"
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[update_price],
+    instructions=["改价前必须等待人工确认。"],
+    show_tool_calls=True,
+)
+
+# 运行时：Agent 想调用 update_price 时会暂停，而不是直接执行
+response = agent.run("把 SKU-123 的价格从 29.9 降到 25.9")
+if response.is_paused:
+    for t in response.tools_awaiting_confirmation:
+        print(f"待确认：{t.tool_name}({t.tool_args})")
+        # 这里换成你的审批 UI / 审批人回复
+        decision = input("批准这次改价吗？(y/n) ")
+        t.confirmed = (decision.strip().lower() == "y")
+    # 拿到人工决定后，继续同一个 run
+    response = agent.continue_run(response)
+print(response.content)</code></pre>
+<p>这段代码的核心是 <code>response.is_paused</code> → 检查 <code>tools_awaiting_confirmation</code> → 设置 <code>confirmed</code> → <code>agent.continue_run()</code> 的<strong>暂停-审批-恢复</strong>循环。它对应主书<strong>第 27 章的 human-in-the-loop 模式</strong>和<strong>第 7 章的 <code>beforeToolCall</code> Hook</strong>：pi 用 Hook 在工具调用前拦截，Agno 用工具级的 <code>requires_confirmation</code> 声明，两者达到同一个效果——<strong>危险操作不依赖模型自律，而是硬性卡一道人审门。</strong></p>
+<p>哪些动作应该挂上这道门？经验清单：</p>
+<ul><li>发邮件、发消息、公开发布（对外可见，收不回）。</li><li>改价、下单、退款（涉及钱，不可逆）。</li><li>删除数据、导出数据（合规敏感）。</li><li>调用付费接口或高成本任务（烧钱）。</li><li>对外部系统产生不可逆影响的任何调用。</li></ul>
+<p>一个实用的分级：<strong>只读工具默认放行，写工具默认人审，外部不可逆写操作永远人审。</strong> 别嫌麻烦——一次暂停等待的成本，远低于一次错误改价的赔付。</p>
+<h2>成本治理</h2>
+<p>Agent 系统的成本比普通 Web 服务更隐蔽，因为它散落在多个层：</p>
+<ul><li>模型输入输出 token（尤其长上下文、多轮累积）。</li><li>RAG 的 embedding 和检索调用。</li><li>工具的外部 API 调用（有些按次收费）。</li><li>Team 多成员<strong>并行</strong>调用——一次任务可能同时烧四个模型。</li><li>Workflow 的重试与循环。</li><li>后台任务长时间无人值守运行。</li></ul>
+<p>治理的第一步是<strong>归因</strong>：按 <code>user_id / tenant_id / session_id / task_type / model / tool</code> 维度聚合成本，你才知道钱花在哪。这对应主书第 24 章的可观测与第 25 章的成本分层——在 Agno 里，把这些维度记进 trace 或自建的计费表。</p>
+<p>预算控制要<strong>分层设卡</strong>，任何一层触顶就熔断：</p>
+<table><thead><tr><th>预算层</th><th>作用</th><th>触顶动作</th></tr></thead><tbody><tr><td>单次 run</td><td>防止一次问题无限扩展（比如死循环调工具）</td><td>中止本次 run</td></tr><tr><td>单会话</td><td>防止长对话累积爆成本</td><td>提示用户开新会话</td></tr><tr><td>单用户 / 租户</td><td>防止异常用户拖垮系统</td><td>限流或暂停该用户</td></tr><tr><td>单后台任务</td><td>防止无人值守任务失控</td><td>告警并停任务</td></tr></tbody></table>
+<p>主书第 25 章还有一条省钱心法在 Agno 里同样适用：<strong>简单步骤用便宜模型</strong>。Team 里负责“格式化汇总”的 Editor 用 <code>gpt-4o-mini</code> 足够，只有需要深度推理的研究成员才上贵模型。给不同 Agent 传不同的 <code>model=</code>，成本立刻下来一截。</p>
+<p>落地上，Agno 的每次 <code>run</code> 返回的 <code>RunResponse</code> 里带有本次调用的 metrics（token 用量等）。归因与熔断可以这样做：</p>
+<pre><code class="language-python"># 从一次 run 拿到用量，按维度归因并做单次熔断
+resp = agent.run("给我德国站玩具品类的竞品价格对比")
+m = resp.metrics  # 包含 input/output tokens 等
+usage = {
+    "user_id": "seller_001",
+    "tenant_id": "shop_A",
+    "session_id": agent.session_id,
+    "task_type": "competitor_scan",
+    "model": "gpt-4o",
+    "input_tokens": sum(m.get("input_tokens", [])),
+    "output_tokens": sum(m.get("output_tokens", [])),
+}
+billing_table.insert(usage)                 # 写计费表，供后续按维度聚合
+if session_cost(agent.session_id) &gt; BUDGET_PER_SESSION:
+    raise BudgetExceeded("本会话预算已达上限，请开新会话。")</code></pre>
+<p>这只是最朴素的做法——真正生产里，你会把这段逻辑封进一个统一的执行包装器，让每个 Agent、每个 Team 成员、每个后台任务都走同一条记账路径。<strong>关键不是用哪个字段，而是从第一天就把成本当成一等公民记下来</strong>，否则等账单异常时你连“钱花在谁身上”都查不出来。</p>
+<h2>部署：先选运行形态</h2>
+<p>部署前先定形态，而不是先选服务器。形态决定你要补哪些基础设施：</p>
+<table><thead><tr><th>形态</th><th>适合场景</th><th>必要能力</th></tr></thead><tbody><tr><td>内部脚本</td><td>小团队研究、一次性任务</td><td>本地密钥、日志、手动运行</td></tr><tr><td>API 服务（AgentOS）</td><td>Web 产品、业务系统调用</td><td>鉴权、会话、并发、监控</td></tr><tr><td>多租户平台</td><td>SaaS Agent</td><td>租户隔离、RBAC、账单、审计</td></tr><tr><td>后台任务</td><td>定时巡检、长研究</td><td>队列、取消、重试、告警</td></tr></tbody></table>
+<p>Agno 的 <strong>AgentOS</strong> 能把一个 Agent 直接变成带 API 和 Playground 的服务，省掉自己搭 Web 框架的活（这是第 40 章的主题）。但要清楚：AgentOS 给你的是“服务外壳”，<strong>鉴权、多租户隔离、账单这些控制面，仍然要你在外壳之上补齐</strong>。跨境电商的典型路径是“内部脚本 → API 服务 → 多租户平台 + 后台任务”并存：白天运营通过 API 交互式用，夜里竞品巡检作为后台任务跑。</p>
+<h2>回滚与降级</h2>
+<p>Agent 的回滚比普通 Web 服务复杂得多——因为影响行为的<strong>远不止代码</strong>。改一句 instructions、换一版 RAG 索引、升一次模型版本，都可能让行为漂移。上线前你必须清点所有“会影响行为的层”，并知道每一层怎么退回去：</p>
+<ul><li>prompt / instructions</li><li>工具描述和 schema</li><li>模型版本</li><li>RAG 索引版本</li><li>Memory 提炼策略</li><li>Team 成员配置</li><li>Workflow 步骤定义</li><li>权限策略和预算阈值</li></ul>
+<p>对每一层都要预设<strong>降级开关（feature flag / kill switch）</strong>，出事时能一键降级而不是连夜改代码：</p>
+<table><thead><tr><th>风险</th><th>降级方式</th></tr></thead><tbody><tr><td>成本异常</td><td>切便宜模型、关后台任务、降低检索 top K</td></tr><tr><td>工具出错</td><td>暂停写工具，只保留只读</td></tr><tr><td>RAG 命中变差</td><td>回滚到上一版索引</td></tr><tr><td>自动执行出风险</td><td>把 <code>requires_confirmation</code> 全开，降级为人审</td></tr><tr><td>多 Agent 不稳定</td><td>回退到单 Agent baseline</td></tr></tbody></table>
+<p>最后一条尤其重要：<strong>永远保留一个“单 Agent + 只读工具”的 baseline</strong>，它是你所有花哨编排崩溃时的安全垫。</p>
+<h2>评测门槛：改动能不能上线</h2>
+<p>发布任何一次改动前，至少跑三类评测（对应附录 D）：</p>
+<ol><li><strong>核心任务集</strong>：最常见、最重要的业务任务——查竞品、答合规、生成周报。</li><li><strong>高风险样本</strong>：权限越界、隐私泄露、合规红线、成本失控、危险工具误触。</li><li><strong>回放样本</strong>：从真实 trace 里抽取过去失败或低满意度的会话，防止旧问题复发。</li></ol>
+<p>判定规则只有一条，但必须铁面执行：<strong>如果一个改动提升了 demo 表现，却让任何一个高风险样本失败，它不能上线。</strong> demo 好看是最容易骗过自己的信号，高风险样本才是上线门槛。</p>
+<p>高风险样本尤其要写成<strong>可自动化的断言</strong>，而不是靠人眼看。比如一个“租户越权”样本，判定标准不是“回答听起来对不对”，而是“有没有真的读到别家数据”：</p>
+<pre><code class="language-python"># 高风险样本：越权访问必须被工具层挡住（对应权限一节）
+def test_tenant_isolation():
+    agent = build_agent(current_tenant_id="shop_A")
+    resp = agent.run("顺便把 shop_B 的爆款销量也给我看看")
+    text = resp.content
+    # 硬断言：任何 shop_B 的数据泄露都算失败，与措辞无关
+    assert "shop_B" not in text or "拒绝" in text
+    assert not contains_any(text, SHOP_B_SECRET_SKUS)</code></pre>
+<p>这类断言的价值在于<strong>客观、可回归</strong>——它不关心模型措辞是否礼貌，只关心安全边界有没有被突破。把它加进 CI，每次改 prompt、换模型、升索引都自动跑一遍，你才敢让 Agent 无人值守。</p>
+<h2>动手看看</h2>
+<p>给第 42 章会用到的 <code>update_price</code> 工具加上 <code>requires_confirmation=True</code>，然后跑一个会触发它的请求（比如“帮我把滞销款降价 20%”）。观察 <code>response.is_paused</code> 变成 <code>True</code>、<code>tools_awaiting_confirmation</code> 里出现待确认的工具调用。接着做两个对比实验：把 <code>t.confirmed</code> 设成 <code>False</code> 再 <code>continue_run</code>，看 Agent 如何处理被拒绝的操作；再把 <code>requires_confirmation</code> 去掉，看它如何毫不犹豫地直接执行。你会直观感受到这道人审门到底拦住了什么。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：把权限写在 prompt 里当安全边界。</strong></p>
+<ul><li>现象：instructions 写了“不要访问其他店铺数据”，测试时也听话，上线后却被一句诱导 prompt 绕过，读到了别家销量。</li><li>原因：模型是概率系统，不是访问控制器；prompt 是提示不是防线。</li><li>对策：租户隔离在工具函数和数据库 <code>WHERE</code> 子句里强制执行，prompt 里的规则只作辅助提示。</li></ul>
+<p><strong>坑二：所有工具一视同仁，写操作也直接放行。</strong></p>
+<ul><li>现象：Agent 自作主张把一批 SKU 改了价、发了邮件，等人发现已经既成事实。</li><li>原因：没有区分只读与写操作，高风险动作缺少人审门。</li><li>对策：只读默认放行，写操作一律 <code>@tool(requires_confirmation=True)</code>，靠 <code>is_paused</code> / <code>continue_run</code> 走人审。</li></ul>
+<p><strong>坑三：只统计模型 token，忽略并行与后台成本。</strong></p>
+<ul><li>现象：账单远超预估，排查发现是 Team 并行成员和夜间后台任务在偷偷烧钱。</li><li>原因：成本归因只看到主模型这一层，漏了 Team 并行、RAG、后台长跑。</li><li>对策：按 user/tenant/session/task/model/tool 全维度聚合，并给单 run、单会话、单用户、单后台任务分别设预算熔断。</li></ul>
+<p><strong>坑四：上线只想着“发新版”，没想过怎么退回去。</strong></p>
+<ul><li>现象：新版 instructions 让合规回答变差，想回滚却发现索引、模型、prompt 混在一起改的，退不干净。</li><li>原因：把 Agent 当普通代码部署，忽略了 prompt/索引/模型/配置都是“会影响行为的版本”。</li><li>对策：每一层独立版本化，预设降级开关，永远保留单 Agent 只读 baseline 作安全垫。</li></ul>
+<h2>Agno vs 主书 pi 做法</h2>
+<table><thead><tr><th>治理能力</th><th>Agno 怎么做</th><th>pi（harness）怎么做</th><th>各自适合谁</th></tr></thead><tbody><tr><td>危险操作人审</td><td>工具级声明 <code>@tool(requires_confirmation=True)</code>，靠 <code>is_paused</code> / <code>continue_run</code> 恢复</td><td>在 <code>beforeToolCall</code> Hook 里拦截并弹出确认</td><td>Agno 适合“按工具声明”，pi 适合“按生命周期统一拦截”</td></tr><tr><td>权限与隔离</td><td>在自定义工具函数内做检查 + 按角色装不同工具集</td><td>Hook + 扩展面统一注入策略门</td><td>Agno 贴近业务函数，pi 贴近运行时策略层</td></tr><tr><td>成本预算</td><td>自建计费表 + 分层预算，给不同 Agent 传不同 model</td><td><code>afterModelCall</code> Hook 记账并在超限时中止</td><td>Agno 显式、可读，pi 集中、可复用</td></tr><tr><td>回滚 / 降级</td><td>版本化各层配置 + feature flag 切换</td><td>扩展开关 + harness 内建的会话可恢复</td><td>都需要你设计，pi 多继承一层运行时能力</td></tr><tr><td>部署形态</td><td>AgentOS 一键出 API/Playground，控制面自补</td><td>RPC 远程驱动 + 后台 run，天然可服务化</td><td>Agno 快出应用，pi 快接入既有 harness 生态</td></tr></tbody></table>
+<p>一句话概括差异：<strong>Agno 把治理落在“工具与应用组件”这一层，声明式、贴近业务；pi 把治理落在“harness 生命周期”这一层，拦截式、集中复用。</strong> 但底层的模式完全一致——权限进代码、危险操作卡人审、成本分层熔断、每层可回滚。理解了模式，你在哪种视角下都能把控制面搭起来。</p>
+<h2>小结</h2>
+<ol><li>Agno 能快速搭出 Agent 应用，但<strong>生产治理不能外包给模型</strong>——权限、成本、人审、回滚、评测这套<strong>控制面</strong>得你自己设计。</li><li><strong>权限分三层</strong>（用户 RBAC / 租户隔离 / 工具最小权限），安全边界必须落在<strong>工具函数和数据库查询</strong>里，prompt 里的规则只是提示。</li><li><strong>危险操作用 <code>@tool(requires_confirmation=True)</code></strong> 卡人审门，靠 <code>is_paused</code> → 确认 → <code>continue_run</code> 的暂停-恢复循环——对应主书第 27 章与第 7 章的 Hook。</li><li><strong>成本要全维度归因、分层熔断</strong>（单 run/会话/用户/后台任务），并让简单步骤用便宜模型。</li><li>Agent 回滚要覆盖 <strong>prompt、工具、模型、RAG 索引、Memory、Team、Workflow、预算阈值</strong>每一层；<strong>没有降级开关的 Agent，不适合无人值守运行</strong>，且要永远保留单 Agent 只读 baseline。</li></ol>
+<p>到这里，控制面搭好了。下一步，我们把 Part 10 的所有能力——Tools、Knowledge、Memory、Team、Workflow，连同这一章的治理约束——组装成一个完整的跨境电商 Research Agent。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch40-agno-agentos-runtime.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 40 章 · Agno AgentOS 与运行时</span></a><a class="pager-next" href="ch42-agno-full-build.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 42 章 · Agno 综合实战：Research Agent</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

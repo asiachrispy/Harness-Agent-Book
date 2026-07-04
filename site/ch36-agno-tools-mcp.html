@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 36 章 · Agno Tools 与 MCP | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="用 Agno 接工具、MCP 与结构化输出" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 36 章 · Agno Tools 与 MCP | Harness Agent" />
+  <meta property="og:description" content="用 Agno 接工具、MCP 与结构化输出" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch36-agno-tools-mcp.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch36-agno-tools-mcp.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html" class="is-current"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 10 · Agno 实战附册</span></div>
+        <div class="article-body book-body">
+          <h1>第 36 章 · Agno Tools 与 MCP</h1>
+<h2>从“会聊天”到“能干活”</h2>
+<p>那个跨境卖家最初对 Agent 的期待很简单：帮我盯着欧盟的玩具合规动态。可他很快发现，光靠模型“记忆里的知识”根本不够——模型不知道昨天欧盟刚发的新指令，不知道他自家后台今天的销量，更没法替他去 GitHub 上拉一份竞品的开源 SDK 看看更新了什么。</p>
+<p>问题不在模型聪不聪明，而在于它<strong>没有手</strong>。一个只会说话的 Agent，充其量是个博学的顾问；一个能搜索、能查库、能读文件、能调外部服务的 Agent，才开始“像系统”。第 3、4、5 章已经把原理讲透了：<strong>工具调用</strong>让 Agent 能动手，<strong>MCP</strong> 让工具可复用，<strong>结构化输出</strong>让结果能被程序消费。这一章要做的，是把这三件事落到可运行的 Agno 代码上——同一套模式，看 Agno 怎么落地。</p>
+<h2>概念与主书映射：三种能力，三章对应</h2>
+<p>在 Agno 里，“给 Agent 装上手”主要靠三组能力，每一组都精确对应主书的一章：</p>
+<ul><li><strong>Tools（工具，对应第 3 章）</strong>：用 <code>tools=[...]</code> 给 Agent 接入动作能力。内置工具（如 <code>DuckDuckGoTools</code>、<code>YFinanceTools</code>）拿来即用；业务独有的能力则封装成普通 Python 函数。模型自己决定何时调用，Agno 负责执行并把结果（Observation）回填——这就是主书讲的 ReAct 循环，只是你不用亲手写循环。</li><li><strong>MCP（对应第 4 章）</strong>：MCP 是“AI 工具的 USB 标准”。Agno 支持接入 MCP Server，让 GitHub、文件系统、浏览器、数据库这类通用能力免于重复封装。</li><li><strong>response_model（结构化输出，对应第 5 章）</strong>：用 Pydantic 模型约束 Agent 的输出结构，让结果不再是“一段话”，而是能被下游 Workflow、评测和前端直接消费的对象。</li></ul>
+<p>还有一组进阶能力也在本章：<strong>human-in-the-loop（人在回路）</strong>——用 <code>@tool(requires_confirmation=True)</code> 让高风险工具在执行前暂停、等人确认。这对应第 3 章“工具是能力也是风险”的原则，也为第 41 章的治理埋下伏笔。</p>
+<h2>内置工具：先用现成能力</h2>
+<p>给 Research Agent 加联网搜索，是最快看到效果的一步：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.tools.duckduckgo import DuckDuckGoTools
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[DuckDuckGoTools()],          # 内置搜索工具，开箱即用
+    instructions=[
+        "你是跨境电商研究助手。",
+        "涉及最新政策、竞品动态或市场新闻时，先搜索再回答。",
+        "回答必须列出来源链接，不确定就说明未查到。",
+    ],
+    show_tool_calls=True,               # 打印工具调用过程，便于调试和观测
+    markdown=True,
+)
+
+agent.print_response("最近欧盟玩具合规有什么变化？", stream=True)</code></pre>
+<p>这对应第 3 章的工具调用：模型判断需要搜索，Agno 执行 <code>DuckDuckGoTools</code>，再把搜索结果回填给模型二次生成。你不需要自己写 ReAct 循环，但<strong>仍要在 <code>instructions</code> 里写清“什么时候该用工具”</strong>——否则模型可能该搜的不搜，凭记忆硬答。</p>
+<p>内置工具通常是一个<strong>工具包（toolkit）</strong>，一个类里打包了多个相关函数。比如 <code>YFinanceTools</code> 一次性提供股价、财报、分析师评级等多个工具：</p>
+<pre><code class="language-python">from agno.tools.yfinance import YFinanceTools
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    # 只开需要的子能力，其余不暴露给模型——这就是"最小权限"
+    tools=[YFinanceTools(stock_price=True, analyst_recommendations=True)],
+    instructions=["分析上市竞品时，用财务数据佐证观点。"],
+    show_tool_calls=True,
+)</code></pre>
+<h2>自定义工具：业务独有的能力</h2>
+<p>通用能力交给内置工具或 MCP，业务独有的能力必须自己封装。在 Agno 里，<strong>自定义工具就是一个带清晰 docstring 的普通 Python 函数</strong>——不需要任何装饰器，直接放进 <code>tools=[...]</code> 即可：</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+
+def query_sales(start: str, end: str, limit: int = 10) -&gt; dict:
+    """查询指定时间段内销量最高的 SKU。只读，不修改任何数据。
+
+    Args:
+        start: 起始日期，格式 YYYY-MM-DD
+        end: 结束日期，格式 YYYY-MM-DD
+        limit: 返回条数，默认 10
+
+    Returns:
+        含 rows（SKU 列表）和 source（数据来源）的字典
+    """
+    rows = sales_db.readonly_top_skus(start=start, end=end, limit=limit)
+    return {"rows": rows, "source": "sales_read_replica"}
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[query_sales],                # 普通函数直接当工具
+    instructions=[
+        "回答销量、库存、选品问题时，优先调用只读业务工具。",
+        "涉及金额、销量、日期时必须说明口径。",
+    ],
+    show_tool_calls=True,
+    markdown=True,
+)</code></pre>
+<p>这里的关键不是 Python 语法，而是第 3 章的工具设计原则，一条都不能少：</p>
+<ul><li>工具<strong>只做一件事</strong>——查销量就不要顺带改库存。</li><li>函数名和 docstring <strong>要清楚</strong>：Agno 直接把 docstring 当作模型看到的工具说明，写得含糊模型就会用错。</li><li>参数<strong>要具体、可校验</strong>：日期用字符串格式约定，<code>limit</code> 给默认值。</li><li><strong>读写权限在工具内部锁死</strong>：这里连的是只读副本 <code>readonly_top_skus</code>，模型无论如何都改不了生产数据。</li><li>错误要<strong>结构化返回</strong>，不要让异常裸奔吞掉上下文。</li></ul>
+<p>最后一条尤其容易被忽略。工具内部一旦抛出未捕获的异常，模型拿到的往往是一段面目全非的堆栈，既没法据此纠错，也污染了上下文。更稳的写法是把可预期的失败也包成结构化结果：</p>
+<pre><code class="language-python">def query_sales(start: str, end: str, limit: int = 10) -&gt; dict:
+    """查询指定时间段内销量最高的 SKU。只读，不修改任何数据。"""
+    try:
+        rows = sales_db.readonly_top_skus(start=start, end=end, limit=limit)
+    except ValueError as e:                 # 日期格式等可预期错误
+        return {"ok": False, "error": f"参数错误：{e}", "source": "sales_read_replica"}
+    return {"ok": True, "rows": rows, "source": "sales_read_replica"}</code></pre>
+<p>模型看到 <code>ok: False</code> 和明确的 <code>error</code> 文案，就能选择改参数重试或如实告诉用户“查不到”，而不是把一段异常当成数据继续往下编。这正是第 3 章强调的“工具的失败也是一种可被推理的 Observation”。</p>
+<h2>MCP：把外部能力接进来</h2>
+<p>第 4 章讲过，MCP 是“AI 工具的 USB 标准”。Agno 支持接入 MCP Server 的意义在于：你不必为 GitHub、文件系统、浏览器、数据库这类通用能力重复造轮子，而是把现成的 MCP Server 接进来，它暴露的工具就自动注册进 Agent。</p>
+<p>到底哪些能力自己写、哪些走 MCP，可以按这张表判断：</p>
+<table><thead><tr><th>能力</th><th>推荐做法</th></tr></thead><tbody><tr><td>自家订单、销量、库存</td><td>自定义工具（业务逻辑和权限只有你清楚）</td></tr><tr><td>GitHub、浏览器、文件系统、通用 SaaS</td><td>MCP Server（现成生态，无需重复封装）</td></tr><tr><td>一个完整的远端 Agent</td><td>不要伪装成普通工具，按第 4、23 章判断“工具 vs Agent 服务”</td></tr></tbody></table>
+<p>接了 MCP 之后必须记住一句话：<strong>MCP 只管接入，不管安全</strong>。它把外部能力标准化地送进来，但“这个 Server 能做什么、用什么凭据、会不会写生产数据”，仍然要你自己审查。一个能删仓库的 GitHub MCP Server，和一个只读的，风险天差地别。接入前先问清楚它暴露的工具边界，再决定给不给、给哪些凭据。</p>
+<h2>结构化输出：别让结果只是一段话</h2>
+<p>Agno 用 Pydantic 模型约束输出，正好对应第 5 章的结构化输出。把 <code>response_model</code> 指向一个 Pydantic 类，Agent 就会返回一个<strong>填好字段的对象</strong>，而不是自由文本：</p>
+<pre><code class="language-python">from typing import List
+
+from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from pydantic import BaseModel, Field
+
+class MarketBrief(BaseModel):
+    title: str = Field(..., description="简报标题")
+    key_findings: List[str] = Field(..., description="3 到 5 条关键发现")
+    risks: List[str] = Field(default_factory=list, description="识别到的风险")
+    recommended_actions: List[str] = Field(default_factory=list, description="建议动作")
+
+agent = Agent(
+    model=OpenAIChat(id="gpt-4o"),
+    response_model=MarketBrief,         # 输出直接是 MarketBrief 实例
+    instructions="输出跨境市场简报，必须结构化。",
+)
+
+response = agent.run("分析德国玩具市场最近的合规风险")
+brief = response.content                # 这是一个 MarketBrief 对象
+print(brief.title)
+for finding in brief.key_findings:
+    print("-", finding)</code></pre>
+<p>这比在提示里写“请输出 JSON”可靠得多，因为 <strong>schema 是代码的一部分</strong>：字段缺了、类型不对，Pydantic 直接报错，而不是等下游解析时崩掉。它也让后续的 Workflow（第 39 章）、评测（附录 D）和前端展示都有了稳定的契约。</p>
+<h2>深入一层：这些选择背后的取舍</h2>
+<p><strong>为什么自定义工具是“普通函数 + docstring”，而不是繁复的 schema 声明？</strong> 这正是 Agno 与主书 pi 最直观的分野。pi 作为 harness，要求你显式声明 <code>parameters</code> 的 JSON Schema（回顾第 3 章的 <code>registerTool</code>），因为它要在框架层做严格校验；Agno 作为应用框架，选择从函数签名和 docstring <strong>自动推断</strong> schema——写起来轻，代价是“docstring 写得好不好”直接决定模型用得对不对。所以在 Agno 里，docstring 不是注释，而是<strong>产品文档</strong>。</p>
+<p><strong>内置工具包为什么要按需开子能力？</strong> <code>YFinanceTools(stock_price=True, ...)</code> 里每个布尔开关都是一次最小权限决策。全开固然省事，但每多暴露一个工具，模型的选择空间就大一分，误用和 token 开销也随之上升。只开这次任务真正需要的，是把第 3 章“工具即攻击面”的原则落到参数上。</p>
+<p><strong><code>response_model</code> 和“工具返回结构化数据”是两回事。</strong> 前者约束的是 Agent <strong>对用户的最终输出</strong>，后者约束的是<strong>工具喂给模型的中间数据</strong>。两者可以叠加：工具返回带 <code>source/score</code> 的字典（供模型推理），Agent 最终吐出一个 <code>MarketBrief</code>（供程序消费）。想清楚“谁消费这个结构”，就知道该用哪一个。</p>
+<p><strong>高风险动作要不要人来确认？</strong> 对写操作（改价、下单、发邮件），Agno 提供 <code>@tool(requires_confirmation=True)</code>。工具被调用时不会立即执行，而是让 <code>response.is_paused</code> 变为真、把待确认的调用挂起；你在应用层展示给人看，人确认后调用 <code>agent.continue_run()</code> 才真正执行。骨架大致如下：</p>
+<pre><code class="language-python">from agno.tools import tool
+
+@tool(requires_confirmation=True)           # 执行前暂停，等人确认
+def adjust_price(sku: str, new_price: float) -&gt; dict:
+    """调整某 SKU 的售价。写操作，会影响生产数据。"""
+    pricing_db.update_price(sku=sku, price=new_price)
+    return {"ok": True, "sku": sku, "price": new_price}
+
+response = agent.run("把 SKU-8842 降价到 19.9")
+if response.is_paused:                       # 命中待确认的工具
+    # 在应用层把 response 里挂起的调用展示给人，人点了"确认"后：
+    response = agent.continue_run(run_id=response.run_id, updated_tools=response.tools)</code></pre>
+<p>这对应第 3 章“能力越大越要设闸”的思路。要注意的是：确认这一步的 UI、权限、审计谁来做，是<strong>应用层</strong>的责任，Agno 只提供暂停与续跑的机制。完整的治理设计——谁有权确认、超时怎么办、如何留痕——留到第 41 章展开。</p>
+<h2>动手看看</h2>
+<p>拿本章第一段的搜索 Agent 做起点，做三个小改动，直观感受每个参数的作用：</p>
+<ol><li>把 <code>show_tool_calls</code> 关掉再跑一次——你会发现“模型到底搜了没、搜了什么”完全看不见了。这就是为什么调试和观测阶段它几乎必开。</li><li>给它<strong>加一个自定义工具</strong> <code>query_sales</code>，然后问一个既需要联网、又需要查自家销量的问题（比如“我这款玩具在德国还能不能卖，最近卖得怎么样”），观察模型如何自己决定先调哪个、后调哪个。</li><li>把某个写操作工具（比如“调整某 SKU 售价”）加上 <code>@tool(requires_confirmation=True)</code>，跑一次，看 <code>response.is_paused</code> 变为真、Agent 停在确认点等你——你就亲手触发了一次 human-in-the-loop。</li></ol>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：docstring 写得含糊，模型用错工具。</strong></p>
+<ul><li>现象：明明有 <code>query_sales</code>，模型却去联网搜自家销量，或者传错了日期格式。</li><li>原因：Agno 直接把函数名和 docstring 当作模型看到的说明，含糊的描述等于没说清。</li><li>对策：docstring 写清“做什么、每个参数格式、返回什么、只读还是可写”，把它当产品文档写。</li></ul>
+<p><strong>坑二：内置工具包全开，token 和误用都上去了。</strong></p>
+<ul><li>现象：接了个大工具包后响应变慢、偶尔调用了根本不该用的子工具。</li><li>原因：一次性把工具包所有子能力都暴露给了模型。</li><li>对策：用参数（如 <code>YFinanceTools(stock_price=True)</code>）只开当前任务需要的子能力，最小权限。</li></ul>
+<p><strong>坑三：MCP Server 权限没审，直接给了生产凭据。</strong></p>
+<ul><li>现象：接入某 MCP Server 后，Agent 具备了删除、写入生产数据的能力而你并不知情。</li><li>原因：MCP 只标准化接入，不替你管安全；给的凭据权限过大。</li><li>对策：接入前审查它暴露哪些工具，优先给只读凭据；写操作单独评估并配合 human-in-the-loop。</li></ul>
+<p><strong>坑四：以为设了 <code>response_model</code> 就万无一失。</strong></p>
+<ul><li>现象：字段是齐了，但 <code>key_findings</code> 里塞的是模型编的、没经检索的内容。</li><li>原因：<code>response_model</code> 只约束<strong>结构</strong>，不约束<strong>内容真伪</strong>。</li><li>对策：结构化输出要和“仅基于工具/检索结果回答”的指令配合，结构是壳，内容靠工具喂。</li></ul>
+<h2>Agno vs 主书 pi 做法</h2>
+<table><thead><tr><th>能力</th><th>Agno 怎么做</th><th>pi（harness）怎么做</th><th>各自适合谁</th></tr></thead><tbody><tr><td>自定义工具</td><td>普通 Python 函数 + docstring，自动推断 schema</td><td><code>pi.registerTool</code> 显式声明 <code>parameters</code> JSON Schema</td><td>Agno 适合快速落地；pi 适合要框架层严格校验的场景</td></tr><tr><td>内置工具</td><td><code>DuckDuckGoTools</code>/<code>YFinanceTools</code> 等即插即用</td><td>无内置，通用能力靠 MCP 或自己封装</td><td>Agno 开箱即用；pi 保持精简、按需接入</td></tr><tr><td>MCP 接入</td><td>支持接 MCP Server，工具自动注册</td><td>配置里连上 MCP，工具即注册进 Agent</td><td>两者理念一致，都把 MCP 当“接入的能力”</td></tr><tr><td>结构化输出</td><td><code>response_model=</code> 指向 Pydantic 模型</td><td>在提示/schema 层约定输出结构并校验</td><td>Agno 用 Pydantic 更省心；pi 更贴近 harness 原语</td></tr><tr><td>人在回路</td><td><code>@tool(requires_confirmation=True)</code> + <code>continue_run()</code></td><td>在工具执行前插入审批钩子</td><td>都能做，Agno 提供了现成开关</td></tr></tbody></table>
+<p>分野很清楚：Agno 是<strong>应用框架</strong>，把工具、内置能力、结构化输出都做成了开箱即用的组件，让你几行代码就能接上手；pi 是 <strong>harness</strong>，把这些都当作“你在其上接入的能力”，更灵活、也更贴合“每个 schema、每次校验都由我掌控”的工程需求。底层的模式是同一套——<strong>工具调用、MCP、结构化输出</strong>——只是抽象层次不同。</p>
+<h2>小结</h2>
+<ol><li><strong>Tools（工具）</strong> 对应主书第 3 章：内置工具即插即用，自定义工具就是“普通函数 + 清晰 docstring”，docstring 即模型看到的产品文档。</li><li><strong>MCP</strong> 对应第 4 章：通用能力的接入标准，让 GitHub、文件系统等免于重复封装；但它只管接入、不管安全，凭据和边界仍要你审。</li><li><strong><code>response_model</code></strong> 对应第 5 章：用 Pydantic 固定输出结构，让结果能被下游程序消费；但它只约束结构、不保证内容真伪，须与“仅依据工具结果回答”配合。</li><li><strong>human-in-the-loop</strong> 用 <code>@tool(requires_confirmation=True)</code> 配合 <code>response.is_paused</code> 与 <code>agent.continue_run()</code>，给高风险工具设闸。</li><li>企业级工具设计的重点从来不是“能调通”，而是<strong>最小权限、结构化错误、可观测、可评测</strong>——这些决定了 Agent 能不能真的托付业务。</li></ol>
+<p>工具让 Agent 能动手，但它动手的依据仍来自模型记忆或临时搜索。下一章，我们给 Research Agent 接入知识库，让它基于<strong>你自己的资料</strong>回答，而不是凭记忆猜。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch35-agno-practice-track.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 35 章 · 进入 Agno 实战轨</span></a><a class="pager-next" href="ch37-agno-knowledge-rag.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 37 章 · Agno Knowledge 与 RAG</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

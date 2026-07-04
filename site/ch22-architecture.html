@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 22 章 · 运行时架构设计 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="pi 的分层：ai / agent / orchestrator / tui" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 22 章 · 运行时架构设计 | Harness Agent" />
+  <meta property="og:description" content="pi 的分层：ai / agent / orchestrator / tui" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch22-architecture.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch22-architecture.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html" class="is-current"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 7 · 生产架构</span></div>
+        <div class="article-body book-body">
+          <h1>第 22 章 · 运行时架构设计</h1>
+<h2>从“我电脑上能跑”到“给一万个卖家用”</h2>
+<p>那个跨境卖家的选品 Agent 越做越顺手，他动了个念头：干脆做成一个 SaaS，卖给同行的卖家们用。可真要动手，他立刻撞上一堵墙——原来那个在自己笔记本上跑得欢的脚本，一旦要<strong>同时服务成千上万个卖家</strong>，处处都是窟窿：换个更便宜的模型得改一堆业务代码；想加个网页版发现 Agent 逻辑和命令行搅在一起拆不开；某个卖家报“结果不对”却完全没法复现……</p>
+<p>“在我电脑上能跑”和“能作为产品稳定服务成千上万用户”之间，隔着一条鸿沟。生产环境要求的是 Demo 不关心的东西：清晰的<strong>分层</strong>(哪块归哪块管)、<strong>可替换</strong>(换个模型不用重写业务)、<strong>可观测</strong>(出问题能查)、<strong>可控</strong>(成本、安全、权限)。</p>
+<p>这一章我们先看最根本的一环——<strong>架构分层(layered architecture)</strong>：一个能上生产的 Agent 运行时，应该怎么切分职责。</p>
+<h2>分层：让每层只管一件事</h2>
+<p>好的架构核心就一个字：<strong>分层</strong>。把复杂系统切成若干层，每层职责单一、通过清晰接口交互，层与层之间只靠约定好的接口通信，不互相伸手掏内部。对 Agent 运行时，一个通用的分层是四层：</p>
+<ul><li><strong>模型层(Model Layer)</strong>：与各家 LLM 打交道——统一接口、处理重试、计费、抹平多 provider 差异。它对上层只暴露一个“给我 prompt、还我 completion”的接口，至于底下接的是 OpenAI 还是 Anthropic，上层不关心。</li><li><strong>运行时层(Runtime Layer)</strong>:Agent 的核心循环(ReAct)、工具调用、状态管理、上下文/记忆。这是“Agent 之所以是 Agent”的地方。</li><li><strong>编排层(Orchestration Layer)</strong>：多 Agent 的协调、工作流、交接(handoff)。单 Agent 用不到，多 Agent 系统才需要。</li><li><strong>接口层(Interface Layer)</strong>：怎么和外界交互——CLI、Web、RPC、API。同一个 Agent，可以长出多张脸。</li></ul>
+<h2>分层带来什么：换一层不动其他层</h2>
+<p>分层最实在的好处，是<strong>关注点分离(separation of concerns)</strong> 带来的可替换性：<strong>换一层不影响其他层</strong>。</p>
+<ul><li>换个模型 provider？只动模型层——业务逻辑纹丝不动(这正是第 33 章“模型分层”的前提)。</li><li>加个 Web 界面？只动接口层——运行时层完全复用。</li><li>想给多 Agent 换种编排策略？只动编排层——工具和模型都不用碰。</li></ul>
+<p>这背后是一条老到发亮的软件工程原则：<strong>依赖倒置(dependency inversion)</strong>——上层依赖的是下层的<strong>接口</strong>，而非下层的<strong>实现</strong>。模型层承诺“我提供一个统一的 LLM 调用接口”，运行时层就只管照这个接口用，底下换成谁家的模型都无所谓。没有这层解耦，换模型就意味着改遍全身；有了它，换模型只是改个配置。</p>
+<h2>用 pi 实现：pi 的包结构就是分层</h2>
+<p>pi 的架构是这套分层的一个真实样本——它的 packages 目录几乎就是照着层切的：</p>
+<table><thead><tr><th>pi 包</th><th>层</th><th>职责</th></tr></thead><tbody><tr><td><code>@earendil-works/pi-ai</code></td><td>模型层</td><td>统一多 provider LLM API、重试分类、定价</td></tr><tr><td><code>@earendil-works/pi-agent-core</code></td><td>运行时层</td><td>agent loop、工具调用、状态管理</td></tr><tr><td><code>@earendil-works/pi-orchestrator</code></td><td>编排层</td><td>多 agent 编排(实验性)</td></tr><tr><td><code>@earendil-works/pi-coding-agent</code></td><td>接口层</td><td>交互式编码 Agent CLI</td></tr><tr><td><code>@earendil-works/pi-tui</code></td><td>接口层</td><td>终端 UI 渲染</td></tr></tbody></table>
+<p>这种切分带来的实际收益，你在前面的章节已经反复见到：</p>
+<ul><li><strong>模型可替换</strong>(第 33 章)：因为有独立的 <code>pi-ai</code> 层，换模型只是换个配置。</li><li><strong>能力可扩展</strong>(第 7 章)：因为运行时层暴露了生命周期事件，扩展(extension)能挂载而不用改核心。</li><li><strong>多种接口</strong>：同一个运行时，既能做 CLI，也能通过 RPC 远程驱动(第 23 章)。</li></ul>
+<blockquote><p>对比原书：原书的 Shannon 用 <strong>Go(编排/预算/策略)+ Rust(执行/沙箱)+ Python(推理/工具)</strong> 做三层，是“多语言、多进程”的重型分层，适合大规模企业平台。pi 是<strong>单语言(TS)、单进程</strong>的轻量分层——同样是分层思想，量级不同。理解了分层原则，你能看懂任何一种。</p></blockquote>
+<h2>分层之外：生产还需要什么</h2>
+<p>分层是骨架，但一个生产系统还要在这骨架上加几样东西，后面几章会逐一展开：</p>
+<ul><li><strong>可观测性(observability)</strong>：日志、追踪、成本统计(第 24 章)。</li><li><strong>预算控制(budget control)</strong>：别让一个失控的 Agent 烧光预算(第 25 章)。</li><li><strong>安全边界(security boundary)</strong>：不信任的代码要隔离(第 27 章)。</li><li><strong>状态持久化(persistence)</strong>：崩溃可恢复(第 11 章已讲)。</li></ul>
+<p>本章你只需记住一个顺序：<strong>先有清晰的分层，这些才好加</strong>。如果模型调用、业务逻辑、界面渲染搅成一团，你想加预算控制都不知道该往哪儿插——因为没有一个清晰的“模型层”来统一拦截调用。</p>
+<h2>真实案例：pi 生态的分层</h2>
+<p>pi 生态本身就是“分层 + 各司其职”的一个漂亮示例。它分成三块：</p>
+<table><thead><tr><th>组件</th><th>角色</th></tr></thead><tbody><tr><td><strong>pi</strong>(引擎/CLI)</td><td>Agent 运行时、多 LLM、工具调用、会话管理</td></tr><tr><td><strong>pi-app</strong>(Web + macOS)</td><td>Web 界面、桌面壳、可选远程访问</td></tr><tr><td><strong>你的工作流</strong></td><td>用 CLI、浏览器或桌面 App——都连到同一个 Agent</td></tr></tbody></table>
+<p>关键在于三者<strong>共享同一份数据契约</strong>:<code>~/.pi/agent/</code> 目录(<code>auth.json</code> 凭据、<code>settings.json</code> 设置、<code>sessions/</code> 会话)。pi-app 明确规定“不自建存储、不复制凭据”——你在 CLI 里 <code>/login</code>，浏览器端立刻能用同一个 provider；你在 App 里建的会话，终端 <code>pi</code> 在同一目录下也列得出来。</p>
+<p>这带来一句极精炼的分层原则，值得记住：</p>
+<blockquote><p><strong>能力来自 pi，表达来自 pi-web。</strong></p></blockquote>
+<p>也就是说：Agent 的<strong>能力</strong>(循环、工具、会话)只在引擎层实现一次；界面层(Web/桌面)只负责<strong>表达</strong>，绝不重新实现一套 Agent 逻辑。这正是本章“换一层不影响其他层”的现实印证——同一个引擎，既能长出 CLI，也能长出 Web 和 macOS App。假如哪天要接入手机，新加的也只是一层“表达”，引擎层一行都不用改。</p>
+<h2>动手看看</h2>
+<p>打开 pi 的 <code>packages/</code> 目录，对照上面那张表，看看每个包的 <code>package.json</code> 里 <code>dependencies</code> 都依赖了谁——你会发现依赖是<strong>单向朝下</strong>的：接口层依赖运行时层，运行时层依赖模型层，反过来没有。这就是分层最直观的证据：上层认识下层，下层不认识上层。</p>
+<p>再做个思考实验：如果你要给这个 Agent 加一个“企业微信机器人”入口，你觉得该改哪个包、新建哪个包？(提示：它是一张新的“脸”，属于接口层——运行时层和模型层应该一行都不用动。)</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：业务逻辑写进了模型层。</strong></p>
+<ul><li>现象：想换个模型，却发现 provider 调用那块混着一堆选品业务判断，牵一发动全身。</li><li>原因：没守住层的边界，把上层的事塞进了下层。</li><li>对策：模型层只做“统一调用 + 重试 + 计费”，业务判断一律上移到运行时层。</li></ul>
+<p><strong>坑二：过度分层，简单需求也套四层。</strong></p>
+<ul><li>现象：一个单 Agent 小工具，也硬塞进“编排层”，绕来绕去、样板代码一大堆。</li><li>原因：把“分层”当成越多越好，忽略了量级。</li><li>对策：分层数量随复杂度走——单 Agent 用不上编排层就别加；原则相同，量级要匹配。</li></ul>
+<p><strong>坑三：接口层里偷偷实现了 Agent 逻辑。</strong></p>
+<ul><li>现象：Web 端为了“快”，自己写了一段调模型的逻辑，和引擎层重复且很快不一致。</li><li>原因：违背了“能力来自引擎、表达来自界面”。</li><li>对策：接口层只负责表达，任何 Agent 能力都回到运行时层实现一次、各接口共用。</li></ul>
+<p><strong>坑四：层间用具体实现而非接口耦合。</strong></p>
+<ul><li>现象：运行时层直接 <code>import</code> 了某家 provider 的 SDK，换模型要改运行时代码。</li><li>原因：上层依赖了下层的<strong>实现</strong>而非<strong>接口</strong>，违反依赖倒置。</li><li>对策：让下层暴露稳定接口，上层只依赖接口——换实现时上层无感。</li></ul>
+<h2>对比：其他框架</h2>
+<p>四家框架各有自己的分层方式，本质都是“让每层只管一件事”，差别在层次划分与耦合度。</p>
+<table><thead><tr><th>框架</th><th>架构分层怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>模型层、链/图(编排)层、部署层清晰分离，Platform 管部署、LangSmith 管可观测</td><td>分层最显式，代价是层次多、样板多</td></tr><tr><td><strong>CrewAI</strong></td><td>主要暴露 Crew/Agent/Task 三层，底层运行时藏起来</td><td>抽象层次高、上手快，但分层是框架定死的、插自定义逻辑空间小</td></tr><tr><td><strong>PydanticAI</strong></td><td>不强加架构分层，鼓励用依赖注入和类型“像写普通 Python 一样”组织</td><td>分层由你的工程习惯决定，适合融入既有应用</td></tr><tr><td><strong>Agno</strong></td><td>AgentOS 作运行时+监控层，上层 Agent/Team/Workflow，下层 Memory/Knowledge/Tools</td><td>分层清晰且“电池全含”，适合快速搭完整应用</td></tr><tr><td><strong>pi</strong></td><td><code>packages/*</code> 一目了然：pi-ai/pi-agent-core/pi-orchestrator/coding-agent 各司一层</td><td>单语言轻量分层，你在其上构建而非被框架框住</td></tr></tbody></table>
+<p>一句话点破：分层的本质都是“关注点分离 + 换一层不动其他层”，各家差别只在<strong>层是框架替你定死的、还是你自己划的</strong>——理解了原则，原书 Shannon 那种多语言重型三层你也一样看得懂。</p>
+<h2>小结</h2>
+<ol><li><strong>Demo 到生产的鸿沟，靠清晰的架构分层来跨</strong>：模型层、运行时层、编排层、接口层，每层职责单一、只靠接口通信。</li><li><strong>分层的核心收益是“换一层不影响其他层”</strong>——背后是<strong>依赖倒置</strong>：上层依赖下层的接口而非实现，于是模型可替换、能力可扩展、接口可多样。</li><li><strong>pi 的 <code>packages/*</code> 就是这套分层的真实样本</strong>;pi 生态“能力来自 pi、表达来自 pi-web”是“不重复实现能力”的现实印证；原书 Shannon 是更重的多语言三层——<strong>原则相同，量级不同</strong>。</li><li><strong>分层是骨架</strong>，生产还需在其上加可观测、预算、安全、持久化——而“先有分层”是这些能干净落地的前提。</li><li><strong>别过度分层</strong>：层数随复杂度走，单 Agent 用不上编排层就别硬加。</li></ol>
+<p>有了分层骨架，下一章解决生产的关键难题之一：怎么让 Agent <strong>可靠地远程运行</strong>——pi 的 RPC 与远程驱动。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch21-research-synthesis.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 21 章 · Research-Synthesis</span></a><a class="pager-next" href="ch23-rpc-remote.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 23 章 · RPC 与远程驱动</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

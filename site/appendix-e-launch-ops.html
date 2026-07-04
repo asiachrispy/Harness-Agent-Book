@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>附录 E：上线与运维清单 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="生产发布、Day-2 运维、回滚降级与实验清单" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="附录 E：上线与运维清单 | Harness Agent" />
+  <meta property="og:description" content="生产发布、Day-2 运维、回滚降级与实验清单" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/appendix-e-launch-ops.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/appendix-e-launch-ops.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html" class="is-current">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>附录</span></div>
+        <div class="article-body book-body">
+          <h1>附录 E：上线与运维清单</h1>
+<p>Agent 从 demo 走到生产，真正考验的不是“能不能回答一次”，而是“能不能长期、可控、可回滚地服务用户”。这份清单把全书的生产化内容压成一个上线前后都能用的 playbook。</p>
+<h2>上线前：先定运行形态</h2>
+<p>先回答它以什么方式运行：</p>
+<table><thead><tr><th>形态</th><th>适合场景</th><th>重点风险</th></tr></thead><tbody><tr><td>本地 CLI</td><td>个人/小团队、编码 Agent、内部工具</td><td>凭据散落、危险命令、不可复现</td></tr><tr><td>Web/RPC 服务</td><td>SaaS、后台任务、远程驱动</td><td>鉴权、会话隔离、断线恢复</td></tr><tr><td>后台 Agent</td><td>长时间调研、定时巡检、异步处理</td><td>成本失控、任务挂死、状态不可见</td></tr><tr><td>多租户平台</td><td>多客户、多团队共享</td><td>数据隔离、资源公平、审计合规</td></tr></tbody></table>
+<p>pi 的优势是同一套运行时可以长出 CLI、Web/RPC 和后台形态；但越靠近公网和多租户，越要把安全、预算、可观测性前置。</p>
+<h2>配置与密钥</h2>
+<p>上线前逐项确认：</p>
+<ul><li>LLM provider key 不写进仓库，不出现在 prompt、会话或错误日志里。</li><li>生产、测试、本地使用不同凭据和不同预算上限。</li><li>工具访问数据库时默认只读；确需写入，单独配置权限与审批门。</li><li>MCP server 的来源、权限、网络访问范围可审计。</li><li>远程 RPC 默认关闭；开启时必须鉴权，优先绑定内网或 tailnet。</li></ul>
+<p>一句话：<strong>模型可以提议，运行时必须把权限锁住。</strong></p>
+<h2>发布前检查</h2>
+<table><thead><tr><th>类别</th><th>检查项</th><th>对应章节</th></tr></thead><tbody><tr><td>Context</td><td>长会话会压缩吗？压缩摘要保留关键事实吗？</td><td>第 8 章</td></tr><tr><td>Memory</td><td>长期记忆有提炼、遗忘和用户可控入口吗？</td><td>第 9 章</td></tr><tr><td>RAG</td><td>检索有来源、版本、score，回答会引用依据吗？</td><td>第 10 章</td></tr><tr><td>State</td><td>会话/任务状态可恢复、可寻址、可回放吗？</td><td>第 11、23 章</td></tr><tr><td>Tools</td><td>工具最小权限、参数 schema 清楚、错误结构化吗？</td><td>第 3 章</td></tr><tr><td>HITL</td><td>高风险动作会暂停并请求人工确认吗？</td><td>第 7、26 章</td></tr><tr><td>Observability</td><td>会话、token、成本、工具调用都可追踪吗？</td><td>第 24 章</td></tr><tr><td>Budget</td><td>单会话、单用户、单租户有预算上限吗？</td><td>第 25 章</td></tr><tr><td>Security</td><td>不可信执行有容器/微 VM/受限环境吗？</td><td>第 27 章</td></tr><tr><td>Multi-tenant</td><td>数据、执行、资源、配置四层隔离了吗？</td><td>第 28 章</td></tr><tr><td>Evaluation</td><td>核心任务集与高风险样本跑过回归吗？</td><td>附录 D</td></tr></tbody></table>
+<p>这张表应成为第 34 章综合实战的发布门槛。</p>
+<h2>Day-2 运维</h2>
+<p>上线后真正要盯的是这些信号：</p>
+<ul><li><strong>成本</strong>：按用户、租户、任务、模型、工具聚合。</li><li><strong>延迟</strong>：模型调用、工具调用、RAG 检索、多 Agent 子任务分别看。</li><li><strong>失败率</strong>：工具错误、模型限流、策略拒绝、人工审批超时分开统计。</li><li><strong>质量</strong>：核心任务评测分数、RAG 引用正确率、用户重试率。</li><li><strong>安全</strong>：被阻止的危险工具调用、越权访问尝试、异常租户流量。</li><li><strong>队列</strong>：后台 Agent 的等待时间、运行时长、取消/重试次数。</li></ul>
+<p>如果只能先做一件事，就先把 <code>sessionId/userId/tenantId/taskType/model/tool/cost/duration/status</code> 这些字段打通。没有这些维度，出了事只能猜。</p>
+<h2>回滚与降级</h2>
+<p>Agent 系统的回滚不只是回代码，还包括：</p>
+<ul><li>回滚 prompt / instructions 版本。</li><li>回滚工具描述、schema 或权限配置。</li><li>回滚模型 provider 或模型版本。</li><li>回滚 RAG 索引版本。</li><li>暂停高风险工具，只保留只读能力。</li><li>把自动执行降级为 human-in-the-loop。</li><li>关闭后台任务入口，只保留交互式模式。</li></ul>
+<p>每一次上线都应该知道：“如果 10 分钟后成本暴涨或错误率上升，我先关哪个开关？”</p>
+<h2>实验清单</h2>
+<p>读完全书后，可以用这 10 个小实验检验自己是否真的掌握了 Harness 思路：</p>
+<ol><li>给 pi 注册一个只读业务工具，并写清工具描述与参数 schema。</li><li>接一个 MCP server，让 Agent 使用外部通用工具。</li><li>写一个 Skill，把你的领域流程封装成 <code>SKILL.md</code>。</li><li>用 Hook 拦截危险命令，要求人工确认。</li><li>做一个 <code>search_knowledge</code> RAG 工具，返回 <code>text/source/score</code>。</li><li>跑一次长会话，观察 compaction 前后上下文变化。</li><li>用会话文件回放一次失败任务，定位是哪一步出错。</li><li>给同一个任务跑便宜模型和贵模型，比较成本与质量。</li><li>把一个会话通过 RPC 远程驱动，并验证断线恢复。</li><li>挑 20 个真实任务样本，做成附录 D 风格的回归集。</li></ol>
+<p>完成这些实验，比背 API 更重要。API 会变，生产 Agent 的控制点不会变。</p>
+<h2>一条总原则</h2>
+<blockquote><p>上线不是把 Agent 放到服务器上，而是把它放进一套能观测、能限制、能回滚、能持续评测的运行体系里。</p></blockquote>
+<p>没有这套体系，demo 越聪明，生产风险越大。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="appendix-d-evaluation-testing.html"><span class="pager-dir">← 上一章</span><span class="pager-title">附录 D：Agent 评测与回归测试</span></a><span></span>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

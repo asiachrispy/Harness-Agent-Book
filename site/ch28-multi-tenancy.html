@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 28 章 · 多租户设计 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="会话隔离与多用户场景（pi 之外需要的基础设施）" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 28 章 · 多租户设计 | Harness Agent" />
+  <meta property="og:description" content="会话隔离与多用户场景（pi 之外需要的基础设施）" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch28-multi-tenancy.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch28-multi-tenancy.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html" class="is-current"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 8 · 企业级特性</span></div>
+        <div class="article-body book-body">
+          <h1>第 28 章 · 多租户设计</h1>
+<h2>一套系统，同时服务几十家卖家</h2>
+<p>做外贸 SaaS 的老周，把前面几章的 Agent 拼成了一个“选品助手”：接入卖家的后台数据，帮他们看竞品、算利润、写 listing。第一个月只有三家试用客户，跑得很顺。到了第三个月，客户涨到四十多家，问题一下子全冒出来了。</p>
+<p>先是一家做家居的卖家在群里炸锅：他在助手里问“我上周的爆款是哪个”，助手回了一段销量分析——数字对，但 SKU 全是别人家的。老周一身冷汗：两家客户的会话，串了。紧接着是账单，一个重度使用的大客户一天跑了两千多次分析，把当天的模型额度吃掉大半，其他客户的助手集体变慢。月底对账时又发现，四十家客户到底各花了多少钱、该收谁多少，他一笔都算不清。</p>
+<p>老周踩的这三个坑——<strong>数据串了、资源被抢了、账算不清</strong>——本质是同一件事：他把一套本来服务“一个人”的系统，直接拿去服务“很多个组织”，却没有在中间划出边界。多个组织共用一套系统、彼此互不可见、各自计费，这套设计范式有个正式名字：<strong>多租户（multi-tenancy）</strong>。这里的“租户（tenant）”就是一个独立的组织或客户——老周的每一家卖家，就是一个租户。</p>
+<h2>多租户到底要隔离什么：四重隔离</h2>
+<p>多租户的核心，可以浓缩成一个词：<strong>隔离（isolation）</strong>。但“隔离”不是一道墙，而是要贯穿系统的每一层。老周踩的三个坑，恰好对应其中三层。完整地说，一个 Agent 系统的多租户隔离有四重：</p>
+<ul><li><strong>数据隔离（data isolation）</strong>：A 租户的会话、记忆、知识库、文件，绝不能被 B 租户看到。老周第一个坑就出在这里。</li><li><strong>执行隔离（execution isolation）</strong>：每个租户的 Agent 执行环境彼此隔开——一个租户让 Agent 跑了段炸掉进程的代码，不能连累其他租户。这直接接上第 27 章的沙箱。</li><li><strong>资源隔离（resource isolation）</strong>：给每个租户设<strong>配额（quota）</strong>——token 用量、并发数、请求速率——防止一个大客户挤占所有人。老周第二个坑，就是没有配额。这接上第 25 章的预算分层。</li><li><strong>配置隔离（configuration isolation）</strong>：不同租户可以用不同的模型、不同的工具集、不同的策略规则。付费高的客户用更强的模型，某个行业客户屏蔽掉某些工具，都在这一层实现。</li></ul>
+<p>四重隔离各管一摊，缺一层就漏一处。数据隔离防的是“看见不该看的”，执行隔离防的是“互相拖垮进程”，资源隔离防的是“互相抢额度”，配置隔离保证的是“各按各的规矩跑”。把这四个词记牢，后面所有的落地讨论都围着它们转。</p>
+<h2>数据隔离：物理分库还是逻辑分区</h2>
+<p>四重里最要命的是数据隔离——串数据是安全事故，会直接赔掉客户信任。实现上有两条主流路线，值得讲透：</p>
+<p><strong>物理分库（database-per-tenant）</strong>：每个租户一套独立的数据库（或独立 schema）。A 租户的数据和 B 租户的数据在物理上就不在一起，天然不可能串。好处是隔离最彻底、合规最省心、单租户出问题不影响别人；代价是租户一多，运维成本陡增——几百个库的迁移、备份、监控，是一笔真实的负担。</p>
+<p><strong>逻辑分区（shared database with tenant column）</strong>：所有租户共用一套库，每一条数据都带一个 <code>tenantId</code> 字段，靠<strong>查询时强制过滤</strong>来隔离。好处是省资源、易扩容；代价是隔离全靠代码纪律——只要有一条查询忘了带 <code>WHERE tenant_id = ?</code>，就会串数据。</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：逻辑分区下，所有查询强制注入 tenantId</span>
+<span class="tok-k">function</span> <span class="tok-f">scopedQuery</span>(tenantId: string, sql: string, params: unknown[]) {
+  <span class="tok-c">// 绝不允许裸查询绕过租户过滤——用一层封装把 tenantId 强制注入</span>
+  <span class="tok-k">return</span> db.<span class="tok-f">query</span>(<span class="tok-s">`${sql} AND tenant_id = $tenant`</span>, {
+    ...params,
+    tenant: tenantId,
+  });
+}</code></pre>
+<p>工程上的通行做法是：<strong>不允许业务代码直接写裸 SQL</strong>，一律走这层带 <code>tenantId</code> 的封装，从机制上杜绝“忘了过滤”。这也引出了整章最重要的一条原则。</p>
+<h2>核心原则：隔离默认开启，显式打破</h2>
+<p>多租户设计里，只有一条原则值得反复强调：<strong>隔离要“默认开启、显式打破”</strong>。</p>
+<p>意思是，系统的默认假设永远是“这条数据属于某个租户、不可跨租户访问”，只有在明确授权、明确写出来的少数场景（比如平台管理员的跨租户报表）才例外。这叫<strong>默认隔离（isolation by default）</strong>。</p>
+<p>反过来的做法——默认共享、需要时再加隔离——极其危险。因为“忘了加隔离”是沉默的：代码照跑、测试照过，直到某天一个租户看到了另一个租户的数据，你才发现漏了一处。而“默认隔离、显式打破”是响亮的：想跨租户访问，你必须显式地写代码绕过防线，这个动作本身就会在 code review 里被看见、被质疑。</p>
+<p>这条原则不只管数据。执行隔离默认“每租户独立沙箱”，配置隔离默认“取当前租户的配置、取不到就报错而不是取全局默认”。<strong>把安全的那条路设成默认路，把危险的那条路设成需要显式声明的岔路</strong>——这是多租户设计最省心也最救命的一招。</p>
+<h2>用 pi 实现：会话隔离与诚实的边界</h2>
+<p>讲完概念，落到 pi 上。这里必须先把定位说清楚，否则会给人错误预期。</p>
+<p><strong>pi 能支撑的部分——会话隔离。</strong> 回顾第 11 章：pi 的会话是<strong>持久化、可寻址</strong>的，会话目录按来源路径组织在 <code>~/.pi/agent/sessions/</code> 下。这为“按租户/用户隔离会话”提供了天然基础——你可以为每个租户维护独立的会话空间：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：按租户隔离会话空间</span>
+<span class="tok-k">function</span> <span class="tok-f">sessionScopeFor</span>(tenantId: string, userId: string) {
+  <span class="tok-k">return</span> <span class="tok-s">`~/.pi/agent/sessions/tenant-${tenantId}/user-${userId}/`</span>;
+}
+<span class="tok-c">// 每个租户的会话在文件系统上物理隔离，一个租户的会话查询</span>
+<span class="tok-c">// 天然不会串到另一个租户的目录里去</span></code></pre>
+<p>再叠加第 27 章的容器化（Gondolin 微 VM / Plain Docker / OpenShell），可以做到“每租户一个独立沙箱执行”——这就同时覆盖了会话层面的数据隔离和执行隔离。</p>
+<p><strong>但必须诚实的部分——pi 不是多租户平台。</strong> 这里要坦白：pi 是一个<strong>单进程的 agent harness</strong>（Agent 执行单元），它不是为“云端多租户 SaaS 平台”设计的。真正的企业级多租户，还需要一大堆 pi 本身<strong>不提供</strong>的基础设施：</p>
+<ul><li><strong>租户身份与认证</strong>：谁是谁，某个请求属于哪个租户——这套身份体系 pi 没有。</li><li><strong>集中式数据分区与访问控制</strong>：跨所有租户统一的数据边界与权限校验，pi 不管。</li><li><strong>跨节点的资源调度与配额执行</strong>：在多台机器上给每个租户分配、限制资源，pi 只是被调度的那个执行单元。</li><li><strong>租户级计费与账单</strong>：算清每个租户花了多少、该收多少（老周的第三个坑），pi 不做。</li></ul>
+<p>pi 本身也不含权限系统——默认以启动它的用户权限运行。所以实事求是地说：用 pi 可以做到“按租户/用户隔离会话和执行”，适合中小规模，或者作为大平台里的<strong>执行单元</strong>。但要做面向公网、大规模、强合规的多租户 SaaS，身份、调度、计费这些必须在 pi <strong>之外自建</strong>。作为对照，原书里的 Shannon 是<strong>为多租户企业场景而生的重型平台</strong>——Go 编排层管调度和配额、Rust 层管执行隔离、独立策略层管访问控制，这是 pi 这类轻量 harness 达不到、也不打算达到的量级。<strong>pi 是多租户架构里的一块砖，不是整座房子。</strong></p>
+<h2>一个务实的架构：pi 当执行单元，外包一层控制平面</h2>
+<p>既然定位清楚了，落地方式也就顺理成章。一种被反复验证的做法是：<strong>把 pi 当作“每租户/每会话的执行单元”，外面包一层你自己的多租户控制平面（control plane）</strong>。</p>
+<pre><code>你的多租户控制平面（自建）
+  ├── 身份认证 / 租户管理    ← 谁是谁、属于哪个租户
+  ├── 资源配额 / 计费        ← 限额度、算账单（第 25 章）
+  └── 调度器
+        └── 为每个租户/会话拉起隔离的 pi 实例（容器 / 微 VM）
+              └── pi 负责单个会话的 agent 能力（ReAct 循环、工具、记忆）</code></pre>
+<p>这里有个术语值得点明：<strong>控制平面（control plane）与数据平面（data plane）</strong> 的分离，是分布式系统里的经典设计。控制平面管“决策”——谁能进、给多少资源、怎么调度、怎么算钱；数据平面管“干活”——真正跑 Agent、调模型、执行工具。在这套架构里，<strong>你自建的那层是控制平面，每个 pi 实例是数据平面</strong>。</p>
+<p>这样分工的好处是各司其职：控制平面用你最顺手的技术栈写（一套认证网关 + 配额中间件 + 调度器 + 计费服务），它不需要懂 Agent 的内部；pi 只管把单个会话的 Agent 跑好，它不需要懂租户、配额、账单。两边通过“拉起一个隔离实例”这个清晰的接口对接。<strong>用对每个工具的定位</strong>——重活由控制平面扛，Agent 能力交给 pi。</p>
+<h2>动手看看</h2>
+<p>打开你机器上的 <code>~/.pi/agent/sessions/</code> 目录看一眼——这就是 pi 会话持久化的落脚点。留意它按来源路径组织会话的方式：不同来源的会话落在不同的子结构里。想象一下，如果把这个“来源路径”换成 <code>tenant-&lt;id&gt;/user-&lt;id&gt;/</code>，会话的物理隔离是不是就自然成立了？</p>
+<p>再做个小实验：在两个不同的目录里各起一个 pi 会话，跑几轮对话，然后回到 <code>~/.pi/agent/sessions/</code> 看它们是不是落在了各自独立的位置、互不干扰。这就是“逻辑上的会话隔离”最朴素的形态。想清楚这一层能做什么、不能做什么，你就能准确判断：哪些隔离 pi 帮你兜住了，哪些还得靠外面那层控制平面。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：逻辑分区漏了一处 <code>tenantId</code> 过滤。</strong></p>
+<ul><li>现象：某个查询偶尔返回别的租户的数据，且难以复现。</li><li>原因：共用库、靠代码纪律过滤，某条查询忘了带租户条件。</li><li>对策：禁止裸查询，一律走强制注入 <code>tenantId</code> 的封装层；关键路径加自动化测试专门查越权。</li></ul>
+<p><strong>坑二：没有配额，一个大客户拖垮所有人。</strong></p>
+<ul><li>现象：某租户高频调用，其他租户集体变慢甚至排队超时。</li><li>原因：资源隔离缺位，没给每租户设 token/并发/速率上限。</li><li>对策：在控制平面按租户设配额（第 25 章），超限限流或降级，而不是让它无限占用。</li></ul>
+<p><strong>坑三：配置隔离取到了错误的默认值。</strong></p>
+<ul><li>现象：某租户本该用高级模型，却悄悄跑在了便宜模型上。</li><li>原因：租户配置没取到时回退到了“全局默认”，出错却不报错。</li><li>对策：配置遵循“默认隔离”——取不到当前租户配置就明确报错，而不是静默回退。</li></ul>
+<p><strong>坑四：把 pi 当成了多租户平台本身。</strong></p>
+<ul><li>现象：直接拿单进程 pi 对公网多租户开放，身份、配额、计费全没有。</li><li>原因：混淆了执行单元和平台的定位。</li><li>对策：pi 只当被调度的执行单元，身份/调度/计费在 pi 之外自建控制平面。</li></ul>
+<h2>对比：其他框架</h2>
+<p>多租户是<strong>平台/架构</strong>层面的问题，几乎没有哪家开源 Agent 框架把它当一等特性——四重隔离通常要靠外层的控制平面自建：</p>
+<table><thead><tr><th>框架</th><th>多租户怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>框架本身不管租户隔离，但 <strong>LangGraph Platform</strong>（托管产品）把多租户、持久化、部署作为平台能力提供</td><td>自托管时租户边界要自己划，托管产品才有一等支持</td></tr><tr><td><strong>CrewAI</strong></td><td>聚焦团队协作编排，不内建多租户</td><td>身份、数据隔离、配额都需框架之外自建</td></tr><tr><td><strong>PydanticAI</strong></td><td>定位“像写普通 Python 一样写 Agent”，不涉及多租户</td><td>隔离与调度完全交给你的应用层</td></tr><tr><td><strong>Agno</strong></td><td>提供 AgentOS 运行时与监控面板，让单应用更完整</td><td>不等于多租户平台，跨租户隔离与计费仍需外层承担</td></tr><tr><td><strong>pi</strong></td><td>提供会话隔离 + 容器化执行的基础，适合作执行单元</td><td>身份、调度、计费需在 pi 之外自建控制平面</td></tr></tbody></table>
+<p>差异的本质：<strong>多租户是控制平面的职责</strong>。只有托管平台（如 LangGraph Platform）替你把这层扛下来；开源框架大多只当“被隔离的执行单元”，pi 也是如此——它把执行单元这块做扎实，其余交给你的架构。</p>
+<h2>小结</h2>
+<ol><li><strong>多租户（multi-tenancy）</strong> 要解决“一套系统安全、公平地服务多个租户”，靠的是<strong>数据、执行、资源、配置</strong>四重隔离，缺一层漏一处。</li><li>数据隔离有<strong>物理分库</strong>和<strong>逻辑分区（带 tenantId 强制过滤）</strong> 两条路；核心原则是<strong>隔离默认开启、显式打破</strong>——把安全的路设成默认路。</li><li>pi 提供<strong>会话隔离 + 容器化执行</strong>的基础，适合作执行单元，但<strong>不是多租户平台</strong>——租户身份、集中访问控制、跨节点调度配额、租户级计费都需 pi 之外自建。</li><li>务实架构是<strong>控制平面 + 数据平面</strong>分离：<strong>你自建的控制平面</strong>管身份/配额/计费/调度，<strong>每个 pi 实例</strong>当数据平面跑单个会话的 Agent。</li></ol>
+<p>到这里，Part 8 讲完了——预算、治理、安全、多租户，这是企业级 Agent 绕不开的四道关。接下来的 Part 9 是前沿实践，我们把全书所学落到真实、复杂的 Agent 形态上，第一个就是最近格外热门的 Deep Research（深度研究）。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch27-secure-execution.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 27 章 · 安全执行</span></a><a class="pager-next" href="ch29-deep-research.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 29 章 · Deep Research</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

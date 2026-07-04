@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 2 章 · ReAct 循环 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="读懂 pi 的 agent-loop：推理—行动—观察的最小闭环" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 2 章 · ReAct 循环 | Harness Agent" />
+  <meta property="og:description" content="读懂 pi 的 agent-loop：推理—行动—观察的最小闭环" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch02-react-loop.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch02-react-loop.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html" class="is-current"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 1 · Agent 基础</span></div>
+        <div class="article-body book-body">
+          <h1>第 2 章 · ReAct 循环</h1>
+<h2>一个查价格的小任务</h2>
+<p>接着上一章那个卖家。他想知道：某个竞品这周是不是降价了。</p>
+<p>这个问题，普通聊天机器人答不了——它够不到实时价格，只能跟你说“价格会波动，建议关注官方渠道”。</p>
+<p>但一个 Agent 能答，而且它的思路特别像一个认真的人在做这件事：先想“我得去竞品页看看现在标价”，去查，看到“现在 299、一周前是 359”，再想“降了但会不会是限时活动”，再去查活动说明，看到“会员日特价仅限今日”，最后收尾“是限时活动，不是长期降价”。</p>
+<p>它没有比谁更聪明，它只是<strong>一步步地想、一步步地查、拿看到的事实说话</strong>。这个“想—查—再想”的节奏有个正式名字，也是当今几乎所有 Agent 的底层范式：<strong>ReAct</strong>。</p>
+<h2>ReAct 是什么：推理 + 行动</h2>
+<p>ReAct 这个词，是 <strong>Reasoning（推理）+ Acting（行动）</strong> 的合写，出自 2022 年的同名论文。它的主张很简单：<strong>让模型在每次行动之前，先把推理“说出来”；在每次行动之后，必须看真实结果。</strong></p>
+<p>为什么要这么设计？因为大模型单独用时有两个天生的毛病：</p>
+<ul><li><strong>信息会过时</strong>：训练截止之后的事它不知道，却常常不承认，而是编一个像样的答案。</li><li><strong>不会自我核实</strong>：给结论时它不会停下来想“这个我确定吗？要不要查一下”，而是顺着往下说。</li></ul>
+<p>ReAct 用“先推理、后行动、再观察”把这两个毛病都堵住了：推理让它有据可依，观察让它没法凭记忆瞎编。</p>
+<p>论文里有个经典对比，很能说明问题：</p>
+<table><thead><tr><th>做法</th><th>特点</th><th>短板</th></tr></thead><tbody><tr><td>只推理（Chain-of-Thought）</td><td>光在脑子里想</td><td>想得再好也够不到真实数据</td></tr><tr><td>只行动</td><td>光调工具不思考</td><td>乱调一气，不知为何</td></tr><tr><td><strong>推理 + 行动（ReAct）</strong></td><td>想一步、做一步、看一步</td><td>既有依据，又能核实 ✅</td></tr></tbody></table>
+<p>一句话记住：<strong>把推理显式地“说出来”，等于给模型一块草稿纸</strong>——它能在上面掂量、改主意，而不是凭第一反应硬冲。</p>
+<h2>三个阶段：Thought、Action、Observation</h2>
+<p>ReAct 循环的每一轮，都由三个标准阶段组成，它们有固定的英文名，值得记牢：</p>
+<ul><li><strong>Thought（推理）</strong>：分析当前状况，决定下一步做什么、为什么。</li><li><strong>Action（行动）</strong>：选一个工具并给出参数去执行。行动的花样很多——向用户追问、搜索、抓网页、读写文件、调 API、跑代码……</li><li><strong>Observation（观察）</strong>：系统执行工具，把真实结果返回给模型。</li></ul>
+<p>带着这一轮 Observation 到手的信息，进入下一轮的 Thought。把开头那个查价格的过程按这三个阶段写出来，就是标准的 ReAct 轨迹：</p>
+<pre><code>Thought      → 我得先看竞品页现在标价多少
+Action       → fetch: https://competitor.com/product/123
+Observation  → 现价 ¥299（一周前记录是 ¥359）
+
+Thought      → 降了，但要确认不是限时活动
+Action       → fetch: 该页面的活动说明区块
+Observation  → "会员日特价，仅限今日"
+
+Thought      → 是限时活动，非长期降价，结论要讲清楚
+Answer       → 竞品今日会员日临时降到 ¥299（平时 ¥359），明天大概率恢复</code></pre>
+<p>循环什么时候结束？当模型判断“目标达成、不需要再行动了”，它就不再请求任何工具，直接给出最终答案（Answer）——循环自然收尾。</p>
+<pre><code>   ┌─────────────────────────────────────────┐
+   ↓                                         │
+ Thought  ──→  Action  ──→  Observation ─────┘
+   │
+   └──→ 判断任务完成 → 输出 Answer，跳出循环</code></pre>
+<h2>用 pi 来看这个循环长什么样</h2>
+<p>道理讲完，看真代码。在 pi 里，这个循环住在 <code>packages/agent</code> 的运行时代码里。剥掉工程细节，它的骨架就是一个 <code>while</code> 循环，反复执行 Thought/Action/Observation：</p>
+<pre><code class="language-ts"><span class="tok-k">async</span> <span class="tok-k">function</span> <span class="tok-f">agentLoop</span>(session, tools) {
+  <span class="tok-k">while</span> (<span class="tok-k">true</span>) {
+    <span class="tok-c">// Thought + Action：把当前对话发给模型，它要么回一段话，要么请求调用某个工具</span>
+    <span class="tok-k">const</span> response = <span class="tok-k">await</span> llm.<span class="tok-f">complete</span>({
+      messages: session.messages,
+      tools: tools.<span class="tok-f">map</span>((t) =&gt; t.schema),
+    });
+    session.messages.<span class="tok-f">push</span>(response.message);
+
+    <span class="tok-c">// 没有工具调用 = 模型认为做完了，返回最终答案、结束</span>
+    <span class="tok-k">if</span> (!response.toolCalls?.length) {
+      <span class="tok-k">return</span> response.message.content;
+    }
+
+    <span class="tok-c">// Observation：把每个工具真正执行一遍，结果作为新消息塞回对话</span>
+    <span class="tok-k">for</span> (<span class="tok-k">const</span> call <span class="tok-k">of</span> response.toolCalls) {
+      <span class="tok-k">const</span> tool = tools.<span class="tok-f">find</span>((t) =&gt; t.name === call.name);
+      <span class="tok-k">const</span> result = <span class="tok-k">await</span> tool.<span class="tok-f">execute</span>(call.arguments);
+      session.messages.<span class="tok-f">push</span>({
+        role: <span class="tok-s">"tool"</span>,
+        toolCallId: call.id,
+        content: JSON.<span class="tok-f">stringify</span>(result),
+      });
+    }
+    <span class="tok-c">// 回到循环开头，模型带着刚拿到的 Observation 继续 Thought</span>
+  }
+}</code></pre>
+<p>三点值得留意：</p>
+<ul><li><strong>是否结束由模型自己决定</strong>——它不再请求工具，就等于说“我做完了”。</li><li><strong>工具结果以 <code>role: "tool"</code> 的消息回填</strong>——这一步就是 ReAct 里的 <strong>Observation</strong>。</li><li><strong>Thought 藏在哪？</strong> 现在的模型把推理内化了：它在决定调哪个工具之前的思考、或专门的推理过程里就完成了 Thought。pi 也会在系统提示里引导模型先规划再动手（第 12 章）。</li></ul>
+<p>真实的循环代码要处理流式输出、并行调用、失败重试、上下文过长时的压缩，但<strong>骨子里就是这个反复 Thought → Action → Observation 的循环</strong>。读懂它，pi 的其余部分就都好懂了。</p>
+<h2>循环最怕停不下来</h2>
+<p>这个循环有个致命风险：<strong>转个不停</strong>。模型可能反复调同一个工具却始终“觉得没做完”，一晚上就能烧掉一大笔钱。所以任何能上生产的运行时，都必须给循环装几道刹车：</p>
+<table><thead><tr><th>什么时候停</th><th>说明</th></tr></thead><tbody><tr><td>模型给出最终答案</td><td>正常结束</td></tr><tr><td>转够了设定的最大轮数</td><td>到上限强制停——<strong>必备硬刹车</strong></td></tr><tr><td>花的钱 / token 超预算</td><td>超支就中断——<strong>必备硬刹车</strong></td></tr><tr><td>连着几次调用一模一样</td><td>判定它卡住了</td></tr><tr><td>工具接连报错</td><td>环境有问题，别硬撑</td></tr><tr><td>用户喊停</td><td>正常结束</td></tr></tbody></table>
+<p>其中“最大轮数”和“预算上限”是两道<strong>绝不能省</strong>的硬刹车。判断逻辑大致是这样：</p>
+<pre><code class="language-ts"><span class="tok-k">function</span> <span class="tok-f">shouldStop</span>(state) {
+  <span class="tok-k">if</span> (state.iterations &gt;= state.maxIterations) <span class="tok-k">return</span> <span class="tok-s">"到达最大轮数"</span>;
+  <span class="tok-k">if</span> (state.costUSD &gt;= state.budgetUSD) <span class="tok-k">return</span> <span class="tok-s">"超出预算"</span>;
+  <span class="tok-k">if</span> (state.sameCallInARow &gt;= <span class="tok-n">3</span>) <span class="tok-k">return</span> <span class="tok-s">"疑似原地打转"</span>;
+  <span class="tok-k">return</span> <span class="tok-k">null</span>; <span class="tok-c">// 没触发，继续转</span>
+}</code></pre>
+<h2>再看一个例子：排查线上报错</h2>
+<p>换个更硬核的场景，感受 ReAct 在真实工作里的样子。任务：<strong>“下单接口报 500 了，帮我查查为什么。”</strong></p>
+<pre><code>Thought      → 先定位报错在哪个接口、什么时间
+Action       → shell: grep "500" /var/log/app.log | tail -5
+Observation  → 都指向 POST /api/orders，时间集中在 14:03
+
+Thought      → 看看那个时间点的详细堆栈
+Action       → shell: grep -A20 "14:03" /var/log/app.log
+Observation  → NullPointerException at OrderService.java:88
+
+Thought      → 去看那行代码到底怎么回事
+Action       → read_file: OrderService.java (80-95 行)
+Observation  → user.getAddress().getCity()：address 可能为 null，没判空
+
+Thought      → 根因清楚了
+Answer       → 500 根因：OrderService.java:88 未对 address 判空。
+               建议：加 null 检查，或下单前强制校验地址必填</code></pre>
+<p>从“接口报 500”这个模糊现象，一路 Thought/Action/Observation 逼到“第 88 行少了个判空”这个精确根因——每一步都踩在上一步的 Observation 上。<strong>这种顺藤摸瓜的能力，正是 ReAct 最实用的地方。</strong></p>
+<h2>动手看看</h2>
+<p>打开 pi 的运行时源码（<code>packages/agent</code> 里的循环文件），对照上面那段骨架，看看真实代码在骨架之外多做了哪些事——流式、重试、压缩触发分别在哪里。</p>
+<p>再给自己出个思考题：如果要加一条“同一个工具连着调 3 次就停”的刹车，该加在循环的哪个位置？（提示：在 Observation 回填之后、下一轮 Thought 之前，是最自然的落点。）</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：原地打转停不下来。</strong></p>
+<ul><li>现象：反复调同一个工具、token 猛涨。</li><li>原因：没设轮数/重复刹车，或工具老返回让模型觉得“还没完”的结果。</li><li>对策：轮数上限 + 重复检测。</li></ul>
+<p><strong>坑二：还没做完就撂挑子。</strong></p>
+<ul><li>现象：任务没完成，它就说“我做不了”。</li><li>原因：对它太宽容、没鼓励它多试几步。</li><li>对策：设最小轮数，在提示里明确“先动手试，别急着下结论”。</li></ul>
+<p><strong>坑三：上下文越滚越大。</strong></p>
+<ul><li>现象：长任务里每轮都把巨大的 Observation 原样塞回去，越跑越慢越贵。</li><li>原因：工具输出没做裁剪就回填。</li><li>对策：把工具输出截断或摘要，配合上下文压缩（第 8 章）。</li></ul>
+<p><strong>坑四：Thought 和 Action 对不上。</strong></p>
+<ul><li>现象：它推理里说要做 A，行动却调了 B。</li><li>原因：工具描述不清或模型能力不够。</li><li>对策：把工具描述写清楚（第 3 章），必要时换更强的模型（第 33 章）。</li></ul>
+<h2>对比：其他框架</h2>
+<p>同样是 ReAct 循环，各家把它“露给你看”的程度不一样：</p>
+<table><thead><tr><th>框架</th><th>循环怎么呈现</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>明确画成图：思考节点、调工具节点来回跳，何时停由条件边决定</td><td>最清楚，也最繁琐</td></tr><tr><td><strong>CrewAI</strong></td><td>藏在一次 <code>kickoff()</code> 背后，基本看不到</td><td>上手快，插手每一步难</td></tr><tr><td><strong>PydanticAI</strong></td><td>用 <code>run()</code> 包起来，工具和输出都带类型</td><td>适合“每步进出都要规整”的场景</td></tr><tr><td><strong>Agno</strong></td><td><code>agent.run()</code> 隐藏循环，多 Agent 交给上层 Team 编排</td><td>偏应用视角</td></tr><tr><td><strong>pi</strong></td><td>循环是能读能改的代码，可在生命周期点插入逻辑（第 7 章）</td><td>介于全隐藏与全手写之间</td></tr></tbody></table>
+<h2>小结</h2>
+<ol><li><strong>ReAct = Reasoning + Acting</strong>，核心是让模型“先推理、后行动、再观察”，以克服模型信息过时、不会自我核实的毛病。</li><li>每一轮循环三个标准阶段：<strong>Thought（想）→ Action（做）→ Observation（看）</strong>，带着 Observation 进入下一轮，直到输出 Answer。</li><li>pi 的运行时内核就是这个循环：调模型 → 有工具调用就执行并回填 Observation → 没有就结束。</li><li>循环<strong>必须装硬刹车</strong>：最大轮数 + 预算上限，再加重复、报错防呆，否则会空转烧钱。</li><li>它的实战价值在于<strong>每一步都踩在真实 Observation 上</strong>——查竞品价、排线上故障，都是同一套顺藤摸瓜。</li></ol>
+<p>下一章进入第 2 部分。既然 Agent 的能力上限取决于它手上有什么工具，我们就先讲清楚：工具到底是怎么定义、怎么被调用的——也就是 <strong>Function Calling</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch01-agent-nature.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 1 章 · Agent 的本质</span></a><a class="pager-next" href="ch03-function-calling.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 3 章 · 工具调用基础</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

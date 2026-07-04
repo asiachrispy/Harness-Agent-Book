@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 32 章 · Background Agents | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="用 RPC 远程驱动做后台/长时 Agent" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 32 章 · Background Agents | Harness Agent" />
+  <meta property="og:description" content="用 RPC 远程驱动做后台/长时 Agent" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch32-background-agents.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch32-background-agents.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html" class="is-current"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 9 · 前沿实践</span></div>
+        <div class="article-body book-body">
+          <h1>第 32 章 · Background Agents</h1>
+<h2>一个不该占着人的活</h2>
+<p>还是那个卖家。他手下有个跨境运营，每天上班第一件事，是打开五个竞品的亚马逊页面，抄下价格、Buy Box、库存状态，填进一张表，看看昨晚有没有异动。半小时，日复一日，纯体力活。</p>
+<p>他找过来问：“这事能不能让 Agent 干？但我不想每天早上还得亲自去点一下让它跑。”</p>
+<p>这就点到了要害。前面二十九章，我们的 Agent 大多是<strong>交互式（interactive）</strong>的——你发一句，它答一句，你盯着看。可这位运营的需求不一样：<strong>没人盯着、按时自己跑、跑完把结果送到我面前</strong>。半夜扫一遍竞品价、监控数据源有变就分析、CI 里每个 PR 自动审一遍——这些活都该这么干。</p>
+<p>这类不依附于交互式会话、在后台自主运行的 Agent，就是 <strong>Background Agents（后台智能体）</strong>。</p>
+<h2>后台 Agent 要多解决的五件事</h2>
+<p>后台 Agent 和交互式 Agent 底层是同一套 ReAct 循环，区别全在“没人盯着”逼出来的几个新问题：</p>
+<ol><li><strong>自主运行（autonomous）</strong>：没有人实时下指令，它得靠预设目标和触发条件自己往下跑（连到第 12 章规划）。</li><li><strong>状态持久（state persistence）</strong>：跑很久、甚至跨进程重启，状态必须存在外部、随时可恢复（回顾第 11 章会话持久化）。这是后台化最硬的门槛——存不住状态，一崩就前功尽弃。</li><li><strong>触发机制（trigger）</strong>：怎么启动？定时（cron）、事件（webhook、文件变化）、或队列消息。</li><li><strong>异步通知（async notification）</strong>：跑完了、或需要人介入时，怎么找到你？Slack、邮件、webhook。</li><li><strong>护栏尤其重要</strong>：没人盯着，一旦失控（死循环、烧钱）后果被放大——预算和轮次上限（第 25 章）从“建议”变成“必需”。</li></ol>
+<p>把这五件事想清楚，后台 Agent 就不神秘了：它不是一种新的 Agent 逻辑，而是<strong>给已有的循环套上“自己会启动、状态存得住、跑完会喊你”的外壳</strong>。</p>
+<h2>触发机制：谁按下开始键</h2>
+<p>交互式 Agent 的“开始键”是人敲回车。后台 Agent 没有人，就得换个东西来按。常见三类：</p>
+<ul><li><strong>定时触发（cron）</strong>：最简单可靠。“每天凌晨 2 点扫一遍竞品价”就是它——固定节奏，适合巡检、日报、周期性对账。</li><li><strong>事件触发（event / webhook）</strong>：外部系统一有动静就拉起 Agent。“竞品页面内容变了”“GitHub 来了个新 PR”“库存低于阈值”——适合需要实时响应的场景。</li><li><strong>队列消息（queue）</strong>：任务扔进队列，后台 Agent 逐个消费。适合耗时任务削峰、失败重试。</li></ul>
+<p>选哪种，取决于你的活是“按点做”还是“有事才做”。那位运营的抄价需求，显然是 cron。</p>
+<h2>用 pi 实现：RPC 远程驱动 + 事件触发</h2>
+<p>回顾第 23 章：pi 的 <strong>RPC + 可寻址会话（addressable session）</strong> 让 Agent 能在别处运行、被远程驱动。这正是后台 Agent 的地基——<strong>一个后台 Agent，本质就是“一个跑在服务端、由事件而非人来驱动的会话”</strong>。</p>
+<p>把触发器、RPC、通知组合起来，那位运营的抄价机器人大致是这样：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：定时触发 → RPC 远程驱动一个后台会话 → 跑完异步通知</span>
+<span class="tok-c">// 1. 触发器：每天凌晨 2 点（cron）</span>
+scheduler.<span class="tok-f">cron</span>(<span class="tok-s">"0 2 * * *"</span>, <span class="tok-k">async</span> () =&gt; {
+  <span class="tok-c">// 2. 通过 RPC 在服务端拉起/驱动一个会话（第 23 章）</span>
+  <span class="tok-k">const</span> session = <span class="tok-k">await</span> pi.rpc.<span class="tok-f">createSession</span>({ cwd: repoPath });
+
+  <span class="tok-c">// 状态持久在服务端：即便中途崩了，会话可按 id 恢复续跑（第 11 章）</span>
+  <span class="tok-k">await</span> session.<span class="tok-f">send</span>(
+    <span class="tok-s">"打开这 5 个竞品页，抄下价格/Buy Box/库存，和昨天对比，只报有异动的"</span>
+  );
+
+  <span class="tok-c">// 3. 跑完异步通知（人不在场，凌晨 2 点没人看屏幕）</span>
+  <span class="tok-k">const</span> report = <span class="tok-k">await</span> session.<span class="tok-f">waitForCompletion</span>();
+  <span class="tok-k">if</span> (report.hasChanges) {
+    <span class="tok-k">await</span> notify.<span class="tok-f">slack</span>(<span class="tok-s">"#pricing"</span>, report.summary);   <span class="tok-c">// 有异动才打扰人</span>
+  }
+});</code></pre>
+<p>几处呼应前面章节：会话在服务端<strong>状态持久</strong>，崩了能按 id 恢复（第 11 章）；驱动方式是 <strong>RPC</strong>（第 23 章），运行时本身没变；“有异动才通知”是对<strong>异步通知</strong>的克制——别让后台 Agent 变成刷屏噪音。</p>
+<p>pi 的扩展机制（第 7 章）也能承接后台触发：官方列举的扩展用途里就包括“文件监听、webhook、CI 触发”。而“CI 里自动审查 PR”这类场景，pi 生态还有专门的 <code>pi-chat</code>（Slack / chat 自动化与工作流）可以参考。</p>
+<h2>交互式 vs 后台：一体两面</h2>
+<p>值得特别强调的一点：<strong>同一个 Agent 运行时，既能交互式用，也能后台跑</strong>——区别只在“谁来驱动”。</p>
+<table><thead><tr><th></th><th>交互式 Agent</th><th>后台 Agent</th></tr></thead><tbody><tr><td>驱动者</td><td>人，实时对话</td><td>事件/定时，自主</td></tr><tr><td>状态</td><td>会话在前台</td><td>状态持久在服务端</td></tr><tr><td>反馈</td><td>同步，你盯着</td><td>异步，跑完通知</td></tr><tr><td>护栏</td><td>重要</td><td><strong>更重要</strong>（没人盯）</td></tr></tbody></table>
+<p>pi 的分层架构（第 22 章）+ RPC（第 23 章）让这“一体两面”成为可能：白天你在终端里和它对话调竞品分析的口径，调好了，晚上就把同一套逻辑挂到 cron 上让它自己跑。<strong>运行时不变，换个驱动方式而已。</strong></p>
+<h2>动手看看</h2>
+<p>翻 pi 的 RPC 相关代码（<code>packages/coding-agent/src/modes/rpc/</code>），看它是怎么“在别处拉起一个会话、按 id 驱动、拿回结果”的——这就是后台 Agent 的核心动作。</p>
+<p>再想一个设计题：如果让你把上面那个抄价机器人做成生产可用的，你会在哪几处加护栏？（提示：给会话设最大轮次和预算上限防它凌晨空转烧钱、给“打开外部页面”这步做隔离、把每次运行的会话都留档以便事后查——分别对应第 25、27、24 章。）</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：状态没存外部，一崩就从头来。</strong></p>
+<ul><li>现象：后台任务跑到一半进程重启，之前的进度全丢，下次从零开始。</li><li>原因：把状态留在内存/前台会话里，没做持久化。</li><li>对策：会话状态持久到服务端（第 11 章），支持按 id 恢复续跑。</li></ul>
+<p><strong>坑二：没人盯着，失控烧一整晚。</strong></p>
+<ul><li>现象：后台 Agent 陷入死循环反复调工具，早上一看账单吓一跳。</li><li>原因：没设硬预算和轮次上限——交互式时人能随手喊停，后台没这道保险。</li><li>对策：预算 + 轮次上限设成<strong>硬刹车</strong>（第 25 章），触发即中断并通知。</li></ul>
+<p><strong>坑三：通知要么没有，要么刷屏。</strong></p>
+<ul><li>现象：跑完没人知道，或者每次都发一大堆，重要信号被淹没。</li><li>原因：没设计通知策略，无脑发或干脆不发。</li><li>对策：只在“有结果 / 需人介入 / 出错”时通知，日常静默；异动才打扰人。</li></ul>
+<p><strong>坑四：高风险决策擅自做主。</strong></p>
+<ul><li>现象：后台 Agent 自作主张改了线上配置、发了对外邮件。</li><li>原因：没有“暂停等待人确认”的机制，把不可逆操作也交给它自主完成。</li><li>对策：高风险步骤设为暂停点，通知人来拍板后再继续；写操作、部署操作务必隔离（第 27 章）。</li></ul>
+<h2>对比：其他框架</h2>
+<p>后台 Agent 需要五件事：自主运行、状态持久、触发机制、异步通知、更强护栏。各家框架里，<strong>状态持久</strong>最能拉开差距——能不能把一次运行的状态存下来、之后由事件继续驱动。</p>
+<table><thead><tr><th>框架</th><th>Background Agents 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td><strong>checkpointer</strong> 让状态图持久化、中断后恢复甚至分支，Platform 提供部署与定时/异步</td><td>后台形态最成熟的一档</td></tr><tr><td><strong>CrewAI</strong></td><td>围绕一次团队任务执行，不聚焦长期驻留；后台跑需框架外套调度器+状态存储</td><td>非后台导向</td></tr><tr><td><strong>PydanticAI</strong></td><td>定位写单次 Agent 逻辑，不内建持久化与触发；后台化靠自己的队列/DB/调度</td><td>需完全自建后台管道</td></tr><tr><td><strong>Agno</strong></td><td><strong>AgentOS</strong> 运行时 + Memory 承载更长生命周期会话，事件触发/异步通知仍需自搭</td><td>有运行时，管道半成品</td></tr><tr><td><strong>pi</strong></td><td><strong>RPC + 可寻址会话</strong>远程驱动，扩展承接文件监听/webhook/CI 触发；交互/后台一体两面</td><td>同一运行时两种驱动</td></tr></tbody></table>
+<p>共性：<strong>后台化的关键是状态持久 + 触发，而非新的 Agent 逻辑</strong>；差别在于框架把持久化和运行时替你做到了几分。</p>
+<h2>小结</h2>
+<ol><li><strong>Background Agents 是“由事件而非人驱动的会话”</strong>：不依附交互式对话，在后台自主运行。</li><li>它比交互式 Agent 多解决五件事：<strong>自主运行、状态持久、触发机制（cron/webhook/队列）、异步通知、更强护栏</strong>——其中状态持久是最硬的门槛。</li><li>pi 用 <strong>RPC + 可寻址会话</strong>远程驱动，扩展机制承接文件监听/webhook/CI 触发；同一运行时<strong>交互/后台一体两面</strong>，区别只在谁来驱动。</li><li>因无人监督，<strong>信任门槛更高</strong>：硬预算、隔离执行、完整追踪、高风险决策要能暂停等人。</li><li>通知要<strong>克制</strong>：只在有结果、需介入、出错时打扰人，别让后台 Agent 变成噪音源。</li></ol>
+<p>后台 Agent 让 Agent 无处不在。而无论前台后台，成本都绕不开——下一章讲一个贯穿全书的省钱利器：<strong>分层模型策略</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch31-agentic-coding.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 31 章 · Agentic Coding</span></a><a class="pager-next" href="ch33-model-tiering.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 33 章 · 分层模型策略</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 21 章 · Research-Synthesis | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="检索、并行研究与综合" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 21 章 · Research-Synthesis | Harness Agent" />
+  <meta property="og:description" content="检索、并行研究与综合" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch21-research-synthesis.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch21-research-synthesis.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html" class="is-current"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 6 · 高级推理</span></div>
+        <div class="article-body book-body">
+          <h1>第 21 章 · Research-Synthesis</h1>
+<h2>一次“又广又深”的市场调研</h2>
+<p>那个跨境卖家想开拓新品类，给 Agent 派了个大活：“帮我调研一下 2026 年欧美市场值得做的三个新兴消费电子品类，每个品类要有市场规模、主要竞品、合规门槛、利润空间——最后给我一份能直接拿去开会的报告。”</p>
+<p>这个任务同时要求<strong>广</strong>(三个品类、每个四五个维度)和<strong>深</strong>(每个维度都要查得够细、有数据有来源)。如果让单个 Agent 线性地做，它会很快陷进去：上下文塞满一堆搜索结果、抓不住重点、查到第二个品类时第一个的细节已经被后面的信息挤没了、也来不及深挖每一个维度。</p>
+<p>这类“检索大量信息 → 提炼 → 综合成结论”的任务极其常见——市场调研、竞品分析、尽职调查，也正是本书贯穿项目 Research Agent 的核心。它需要一个专门的范式：<strong>Research-Synthesis(研究—综合)</strong>。</p>
+<h2>模式：分头研究，再汇总综合</h2>
+<p>Research-Synthesis 把任务拆成两个阶段。</p>
+<p><strong>阶段一：并行研究(发散，diverge)</strong></p>
+<ul><li>把大问题拆成若干<strong>子问题(sub-questions)</strong>——每个品类、每个维度一个。</li><li>派多个 Agent <strong>并行(parallel)</strong>去研究各自的子问题，每个 Agent 有自己<strong>独立的上下文</strong>，互不干扰、互不污染。</li><li>每个 Agent 产出一份聚焦的<strong>子报告(sub-report)</strong>。</li></ul>
+<p><strong>阶段二：综合(收敛，converge)</strong></p>
+<ul><li>一个<strong>综合 Agent(synthesis agent)</strong>收集所有子报告。</li><li>去重、比对、提炼，整合成一份连贯的<strong>最终结论</strong>。</li></ul>
+<p>这个“发散—收敛”的结构，你在第 20 章(Debate)已经见过——它是多 Agent 系统里反复出现的黄金模式。区别在于分工的性质：Debate 是“多个 Agent 对<strong>同一个</strong>问题各抒己见再收敛”,Research-Synthesis 是“多个 Agent 对<strong>不同的</strong>子问题分头深挖再汇总”。一个是并列质疑，一个是分工协作。</p>
+<h2>为什么这样拆有效：上下文隔离</h2>
+<p>这个范式的核心价值，浓缩成一个词：<strong>上下文隔离(context isolation)</strong>。</p>
+<ul><li><strong>上下文隔离</strong>：每个研究 Agent 只装自己那份资料(只查“欧洲宠物电子的合规门槛”的 Agent，上下文里就只有这个话题的搜索结果)，不会被其他品类、其他维度的信息淹没——这是单 Agent 做不到的。单 Agent 的上下文是<strong>共享</strong>的，查得越多越乱；多 Agent 的上下文是<strong>隔离</strong>的，各自清爽。</li><li><strong>并行加速(parallelism)</strong>:10 个子问题并行研究，比串行快一个数量级——你不用等第一个品类查完才开始第二个。</li><li><strong>各有深度(depth)</strong>：每个 Agent 只管一小块，能在自己的小领域深挖到底，而不必因为“还有一堆别的要查”而浅尝辄止。</li></ul>
+<p>一句话：<strong>用“多个专注的小上下文”，替代“一个塞爆的大上下文”</strong>。这也是多 Agent 最本质的价值之一——不是“人多力量大”，而是“分而治之、各守其境”。</p>
+<h2>用 pi 实现：贯穿项目的雏形</h2>
+<p>这正是我们的 Research Agent 要长成的样子。用前面所有的积木组合：</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意:Research-Synthesis 的两阶段</span>
+<span class="tok-k">async</span> <span class="tok-k">function</span> <span class="tok-f">researchSynthesis</span>(topic) {
+  <span class="tok-c">// 阶段一:拆解 + 并行研究(每个 Agent 独立上下文)</span>
+  <span class="tok-k">const</span> subQuestions = <span class="tok-k">await</span> plannerAgent.<span class="tok-f">decompose</span>(topic);   <span class="tok-c">// 规划拆解(第 12 章)</span>
+  <span class="tok-k">const</span> subReports = <span class="tok-k">await</span> Promise.<span class="tok-f">all</span>(
+    subQuestions.<span class="tok-f">map</span>((q) =&gt;
+      researchAgent.<span class="tok-f">run</span>(q, { tools: [webSearch, fetch] })     <span class="tok-c">// 独立会话 + 工具(第 3 章)</span>
+    )
+  );
+
+  <span class="tok-c">// 阶段二:综合成最终报告</span>
+  <span class="tok-k">return</span> synthesisAgent.<span class="tok-f">combine</span>(topic, subReports);
+}</code></pre>
+<p>它几乎把全书前面的模式都用上了：<strong>规划(planning)</strong> 拆解子问题(第 12 章)、<strong>工具(tools)</strong> 做检索(第 3 章)、<strong>并行多 Agent</strong> 分头研究(Part 5)、<strong>综合 Agent</strong> 收敛(本章)。这就是为什么 Research Agent 适合作贯穿项目——它是所有模式的集大成者。</p>
+<p>在 pi 里，<code>researchAgent.run</code> 的每次调用天然跑在<strong>独立会话</strong>里(第 11 章)，上下文隔离几乎是免费的；而 <code>pi-orchestrator</code>(实验性)负责把这些并行子任务组织起来。要注意 orchestrator 的 API 仍在演进，所以这里的重点是<strong>模式</strong>——即便手写 <code>Promise.all</code> 也能实现同样的隔离与并行。</p>
+<h2>拆解质量决定一切</h2>
+<p>Research-Synthesis 的效果，<strong>高度依赖第一步“拆解(decomposition)”拆得好不好</strong>——这一步几乎决定了成败，值得单独讲。</p>
+<ul><li><strong>拆得太粗</strong>：一个子问题还是“调研整个消费电子市场”，子 Agent 又回到了“上下文塞爆”的老问题，隔离等于白做。</li><li><strong>拆得太细</strong>：切成几十个高度重叠的小问题，子报告之间大量重复，综合阶段全是去重的苦工。</li><li><strong>有遗漏</strong>：某个重要维度(比如“物流与关税”)没拆出来，再好的并行研究也补不上——最终报告直接有盲区。</li></ul>
+<p>所以实践中，常常给拆解阶段也加一道“检查”：拆完后回头问一句“这些子问题合起来，能不能完整回答原问题？有没有遗漏的重要维度？有没有可以合并的重复项？”——这其实就是一个小型的<strong>反思(Reflection，第 13 章)</strong>。让规划 Agent 自审一遍再放行，往往比事后在综合阶段补救省得多。</p>
+<h2>动手看看</h2>
+<p>拿你自己关心的一个调研问题，先<strong>只做拆解这一步</strong>：让 Agent 把它拆成 5–8 个子问题，然后你逐条看——有没有重叠的？有没有明显该有却漏掉的维度？这一步的质量，你一眼就能判断，而它几乎决定了最终报告的上限。</p>
+<p>再对照跑两版：一版让<strong>单个 Agent</strong> 线性调研全部内容，一版按子问题<strong>并行</strong>跑再综合。比较两份报告的深度和条理，你会直观地感到“上下文隔离”带来的差别——单 Agent 的报告往往前详后略、越查越飘，并行版则每块都扎实。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：拆解太粗，子 Agent 照样塞爆上下文。</strong></p>
+<ul><li>现象：子报告依然又长又杂、抓不住重点。</li><li>原因：子问题的粒度太大，和原问题差不多。</li><li>对策：把子问题拆到“一个 Agent 一轮就能查透”的粒度；拆完加一道反思检查粒度。</li></ul>
+<p><strong>坑二：子问题重叠，综合阶段全在去重。</strong></p>
+<ul><li>现象：多份子报告讲的是同一件事，综合 Agent 大量精力花在剔重复。</li><li>原因：拆解时没保证子问题<strong>互斥</strong>。</li><li>对策：拆解提示里要求“子问题之间尽量不重叠、合起来尽量不遗漏”(即 MECE 原则)。</li></ul>
+<p><strong>坑三：综合阶段变成“简单拼接”。</strong></p>
+<ul><li>现象：最终报告是几份子报告的堆砌，读起来割裂、没有全局结论。</li><li>原因：综合 Agent 只做了汇总、没做提炼和比对。</li><li>对策：给综合 Agent 明确指令——去重、交叉比对、提炼出跨子报告的洞察，而非罗列。</li></ul>
+<p><strong>坑四：并行数量失控，一次拆出几十个子任务。</strong></p>
+<ul><li>现象：成本和 API 速率瞬间爆表，或触发限流。</li><li>原因：没给并行度设上限。</li><li>对策：限制并行子任务数(分批跑)，给每个子研究设步数/预算上限(第 25 章)。</li></ul>
+<h2>对比：其他框架</h2>
+<p><strong>Deep Research 类产品</strong>(各大厂的“深度研究”功能)本质都是 Research-Synthesis 的工程化(第 29 章会专门讲)。四家框架都能实现“拆解 → 并行研究 → 综合”这条主线，差别在编排并行子研究与汇总的便利性。</p>
+<table><thead><tr><th>框架</th><th>Research-Synthesis 怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>把“拆解”“并行子研究”“综合”建成节点，天然支持 fan-out/fan-in 的并行分支与汇聚</td><td>控制流最显式，适合需精确掌控每个子任务边界</td></tr><tr><td><strong>CrewAI</strong></td><td>把“研究员”和“综合者”定义成不同角色，用 Crew 分派子任务再汇总</td><td>最贴合“一个主管带一队研究员”，分工直观</td></tr><tr><td><strong>PydanticAI</strong></td><td>用类型约束每个子研究的返回(带来源、置信度的结构化结果)</td><td>无内建并行编排，但让综合阶段拿到干净可靠的输入</td></tr><tr><td><strong>Agno</strong></td><td>Team 的 coordinate/route 模式分派子研究再由协调者综合，配内建 Knowledge(RAG)</td><td>快速搭出有检索能力的调研助手</td></tr><tr><td><strong>pi</strong></td><td>orchestrator + 工具 + 并行组合，靠<strong>上下文隔离</strong>让每个子研究跑在独立小上下文</td><td>本书贯穿项目 Research Agent 正是这么搭的</td></tr></tbody></table>
+<p>一句话点破：四家的差别只在“并行编排顺不顺手”，而这个范式真正的胜负手——<strong>拆解质量</strong>和<strong>上下文隔离</strong>——是模式层面的功夫，换任何框架都得你自己下。</p>
+<h2>小结</h2>
+<ol><li><strong>Research-Synthesis(研究—综合)分两阶段</strong>：并行研究(发散)+ 综合(收敛)，是多 Agent 的黄金模式，专治“又广又深、单线做不动”的调研任务。</li><li><strong>核心价值是上下文隔离</strong>——用多个专注的小上下文替代一个塞爆的大上下文，换来隔离、并行、有深度三重收益。</li><li><strong>它是全书模式的集大成者</strong>：规划拆解、工具检索、并行多 Agent、综合收敛一齐上阵，也是贯穿项目 Research Agent 的核心。</li><li><strong>效果高度依赖拆解质量</strong>：太粗则塞爆、太细则重复、遗漏则盲区，常给拆解加一道反思检查(遵循 MECE)。</li><li><strong>综合不是拼接</strong>：综合 Agent 要去重、比对、提炼出跨子报告的洞察，并行度也要设上限以防成本失控。</li></ol>
+<p>Part 6 到此结束。前六个部分，我们从单 Agent 一路讲到高级多 Agent 推理。但这些还都是“能跑”——接下来 Part 7、Part 8 要解决“能上生产”：架构、可观测性、预算、安全。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch20-debate.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 20 章 · Debate 模式</span></a><a class="pager-next" href="ch22-architecture.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 22 章 · 运行时架构设计</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

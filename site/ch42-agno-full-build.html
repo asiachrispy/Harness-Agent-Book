@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 42 章 · Agno 综合实战：Research Agent | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="把 Tools、Knowledge、Memory、Team、Workflow 与 AgentOS 组装成完整项目" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 42 章 · Agno 综合实战：Research Agent | Harness Agent" />
+  <meta property="og:description" content="把 Tools、Knowledge、Memory、Team、Workflow 与 AgentOS 组装成完整项目" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch42-agno-full-build.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch42-agno-full-build.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html" class="is-current"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 10 · Agno 实战附册</span></div>
+        <div class="article-body book-body">
+          <h1>第 42 章 · Agno 综合实战：Research Agent</h1>
+<h2>把 Part 10 合起来</h2>
+<p>全书从一个想查竞品价格的跨境电商卖家开始。前 34 章，我们用 pi 把 Agent 的模式一个个讲透；Part 10 前七章，我们用 Agno 把这些模式一个个落地——工具、Knowledge、Storage/Memory/State、Team、Workflow、AgentOS、治理。</p>
+<p>现在是把它们<strong>合起来</strong>的时候。这一章不引入任何新的 Agno 概念，只回答一个问题：</p>
+<blockquote><p><strong>当你要真正做一个属于自己的、生产可用的 Agno 应用时，该怎么把这些能力组装起来？</strong></p></blockquote>
+<p>这正是主书第 34 章“Building on the Harness”在 Agno 里的对应版本。主书那一章讲的是“在 pi 之上，从四个扩展面注入业务”；这一章讲的是“用 Agno 的电池组件，从单 Agent 一步步长成一个完整应用”。落地路径不同，但组装的<strong>思路</strong>完全一致——<strong>从最薄的能跑版本起步，按真实复杂度逐层加,而不是一上来就堆满所有组件。</strong></p>
+<p>我们要造的还是那个卖家的助手,目标能力：</p>
+<ul><li>用<strong>工具</strong>搜索公开信息、查询业务数据（第 36 章 / 主书第 3-4 章）。</li><li>用 <strong>Knowledge</strong> 回答公司资料和合规政策（第 37 章 / 主书第 10 章）。</li><li>用 <strong>Storage</strong> 恢复会话（第 38 章 / 主书第 11 章）。</li><li>用 <strong>Memory</strong> 记住用户长期偏好（第 38 章 / 主书第 9 章）。</li><li>用 <strong>Team</strong> 做多角色并行研究（第 39 章 / 主书第 15、17、18 章）。</li><li>用 <strong>Workflow</strong> 管固定的周报发布流程（第 39 章 / 主书第 16 章）。</li><li>用 <strong>AgentOS/API</strong> 变成可交互、可观测的服务（第 40 章 / 主书第 22-24 章）。</li><li>用<strong>治理、评测、上线清单</strong>约束风险（第 41 章 / 主书第 25-28 章、附录 D/E）。</li></ul>
+<h2>推荐目录结构</h2>
+<p>先给整个项目一个骨架。它和主书第 34 章的 pi 示例仓库一一对应，只是运行时换成 Agno：</p>
+<pre><code class="language-text">examples/agno-research-agent/
+  README.md              # 跑起来的最短路径
+  pyproject.toml
+  .env.example           # OPENAI_API_KEY 等密钥模板
+  src/
+    agents/
+      researcher.py       # Web 研究员
+      compliance.py       # 合规分析（查 Knowledge）
+      sales.py            # 销量分析（只读工具）
+      editor.py           # 汇总成结构化报告
+    knowledge/
+      build_index.py      # 构建向量索引
+      sources.yaml         # 知识来源清单
+    tools/
+      sales.py            # 只读销量工具（含租户隔离）
+      competitor.py       # 竞品抓取
+      publish.py          # 发布/改价（写操作，需人审）
+    workflows/
+      weekly_report.py    # 周报固定流程
+    platform/
+      app.py              # AgentOS 服务入口
+      auth.py             # user_id / tenant_id 绑定
+      tracing.py          # 成本与步骤 trace
+  evals/
+    cases/
+      rag_compliance.json    # RAG 命中与引用
+      tool_permissions.json  # 权限越界样本
+      weekly_report.json     # 周报端到端
+    replay.py
+  ops/
+    launch-checklist.md
+    rollback.md</code></pre>
+<p>每个目录对应 Part 10 一条主线：<code>tools/</code> 是第 36 章，<code>knowledge/</code> 是第 37 章，会话与记忆散在 agent 定义里（第 38 章），<code>agents/</code> + <code>workflows/</code> 是第 39 章，<code>platform/</code> 是第 40 章，<code>evals/</code> + <code>ops/</code> 是第 41 章与附录。下面我们沿着这个骨架，从最薄的版本一层层长出来。</p>
+<h2>第一阶段：单 Agent 起步</h2>
+<p>不要一上来就 Team + Workflow + AgentOS。先从一个能把“工具、会话、输出口径”跑通的单 Agent 开始——这是最容易验证、最容易调试的形态。</p>
+<pre><code class="language-python">from agno.agent import Agent
+from agno.models.openai import OpenAIChat
+from agno.storage.sqlite import SqliteStorage
+from agno.tools.duckduckgo import DuckDuckGoTools
+
+from tools.sales import query_sales  # 只读销量工具，见第 41 章
+
+research_agent = Agent(
+    name="CrossBorderResearchAgent",
+    model=OpenAIChat(id="gpt-4o"),
+    user_id="seller_001",
+    session_id="weekly_research",
+    # Storage：会话持久化，跨进程恢复"聊过什么"（第 38 章）
+    storage=SqliteStorage(
+        table_name="research_sessions",
+        db_file="tmp/research.db",
+    ),
+    tools=[DuckDuckGoTools(), query_sales],
+    instructions=[
+        "你是跨境电商研究助手。",
+        "涉及最新公开信息时先用搜索工具。",
+        "涉及自家销量时调用只读销量工具，绝不编造数字。",
+        "输出先给结论，再列依据，最后给建议动作。",
+    ],
+    add_history_to_messages=True,   # 把历史带进上下文
+    num_history_responses=5,        # 只带最近 5 轮，控上下文成本
+    show_tool_calls=True,
+    markdown=True,
+)
+
+research_agent.print_response(
+    "最近三个月我的德国站 SKU-123 卖得怎么样，竞品有没有降价？",
+    stream=True,
+)</code></pre>
+<p>第一阶段只追求一件事：<strong>能把工具、会话、输出口径跑通</strong>。这里已经隐含了两个主书原则——<code>num_history_responses=5</code> 是第 8 章的上下文预算控制（别把全部历史无脑塞进去），“绝不编造数字”配只读工具是第 3 章的工具优先于臆测。跑顺了再往上加。</p>
+<h2>第二阶段：加入 Knowledge</h2>
+<p>现在给它接上公司资料——合规政策、选品手册、物流规则、平台条款。这是第 37 章的 RAG 能力。关键不是“能答”，而是<strong>答案要带来源、能追溯</strong>：</p>
+<pre><code class="language-python">from agno.knowledge.pdf_url import PDFUrlKnowledgeBase
+from agno.vectordb.lancedb import LanceDb, SearchType
+from agno.embedder.openai import OpenAIEmbedder
+
+# 构建带 hybrid search 的知识库（第 37 章）
+policy_knowledge = PDFUrlKnowledgeBase(
+    urls=["https://example.com/eu-compliance.pdf",
+          "https://example.com/logistics-rules.pdf"],
+    vector_db=LanceDb(
+        table_name="policies",
+        uri="tmp/lancedb",
+        search_type=SearchType.hybrid,          # 关键词 + 向量混合检索
+        embedder=OpenAIEmbedder(id="text-embedding-3-small"),
+    ),
+)
+policy_knowledge.load(recreate=False)  # 首次构建索引；已存在则跳过
+
+research_agent = Agent(
+    name="CrossBorderResearchAgent",
+    model=OpenAIChat(id="gpt-4o"),
+    knowledge=policy_knowledge,
+    tools=[DuckDuckGoTools(), query_sales],
+    instructions=[
+        "回答合规、物流、平台规则问题时，必须优先检索知识库。",
+        "资料不足时明确说明没有找到依据，不要靠常识硬答。",
+        "涉及政策结论时必须列出来源文档。",
+    ],
+    add_references=True,   # 把检索到的片段作为引用带进回答
+    markdown=True,
+)</code></pre>
+<p><code>SearchType.hybrid</code> 混合了关键词与向量检索——对付“欧盟 CE 认证”这种既有专有名词又需语义匹配的合规查询效果最好。<code>add_references=True</code> 让回答带上依据片段，这是主书第 10 章反复强调的：<strong>RAG 的价值不只在检索到，更在能追溯到哪一份文档的哪一段。</strong> 这一步做完，你就能跑第一类评测——问一个合规问题，检查它是否命中正确文档、是否引用了正确来源。</p>
+<h2>第三阶段：加入 Memory</h2>
+<p>第三层，加入<strong>用户长期偏好</strong>。这个卖家总希望报告简短、只关心德国市场、主攻玩具品类——这些是跨会话稳定的事实，属于 Memory（第 38 章 / 主书第 9 章）：</p>
+<pre><code class="language-python">from agno.memory.v2.memory import Memory
+from agno.memory.v2.db.sqlite import SqliteMemoryDb
+
+user_memory = Memory(
+    db=SqliteMemoryDb(table_name="user_memories", db_file="tmp/memory.db"),
+)
+
+research_agent = Agent(
+    name="CrossBorderResearchAgent",
+    model=OpenAIChat(id="gpt-4o"),
+    knowledge=policy_knowledge,
+    tools=[DuckDuckGoTools(), query_sales],
+    memory=user_memory,
+    enable_user_memories=True,        # 自动从对话中提炼用户偏好
+    enable_session_summaries=True,    # 自动生成会话摘要
+    add_references=True,
+    markdown=True,
+)</code></pre>
+<p>这里有一条第 38 章反复强调、也最容易踩的边界：<strong>不要把“本次调研命中的网页片段”写进 Memory。</strong> 网页片段是本次任务的临时材料，属于 Knowledge/Context；Memory 只装“这个用户是谁、他长期偏好什么”这类跨会话稳定的事实。四个概念的分工务必记牢——<strong>Storage=聊过什么，Memory=用户是谁，State=进行到哪，Context=本次额外参考。</strong> 混淆它们，是 Agno 应用最常见的架构错误。</p>
+<h2>第四阶段：拆成 Team</h2>
+<p>当单 Agent 开始工具过多、角色过杂——既要搜网页、又要查销量、又要读合规、还要写报告——就该拆成 <strong>Team</strong>（第 39 章 / 主书第 15 章的编排、第 17/18 章的多角色协作）。每个成员只拿自己需要的工具，这既更安全（第 41 章的最小权限），也更好评测：</p>
+<pre><code class="language-python">from agno.team import Team
+from agno.models.openai import OpenAIChat
+
+web_researcher = Agent(
+    name="WebResearcher",
+    role="搜索公开市场与竞品信息",
+    model=OpenAIChat(id="gpt-4o"),
+    tools=[DuckDuckGoTools()],
+    instructions=["只负责检索公开信息，给出带链接的原始发现。"],
+)
+
+compliance_analyst = Agent(
+    name="ComplianceAnalyst",
+    role="查询公司知识库与政策依据",
+    model=OpenAIChat(id="gpt-4o"),
+    knowledge=policy_knowledge,
+    instructions=["只回答有知识库依据的合规问题，必须列来源。"],
+)
+
+sales_analyst = Agent(
+    name="SalesAnalyst",
+    role="调用只读销量工具分析自家表现",
+    model=OpenAIChat(id="gpt-4o-mini"),   # 简单任务用便宜模型（第 41 章成本）
+    tools=[query_sales],
+    instructions=["只做销量数据的取数与趋势描述，不编造。"],
+)
+
+editor = Agent(
+    name="Editor",
+    role="把各方发现汇总成结构化报告",
+    model=OpenAIChat(id="gpt-4o-mini"),
+    instructions=["结论先行，再列依据，最后给建议动作。"],
+)
+
+research_team = Team(
+    name="CrossBorderResearchTeam",
+    mode="coordinate",   # 由 Team 协调各成员分工与汇总（第 39 章）
+    model=OpenAIChat(id="gpt-4o"),
+    members=[web_researcher, compliance_analyst, sales_analyst, editor],
+    instructions=[
+        "根据问题把子任务分给合适的成员，最后由 Editor 汇总。",
+        "合规结论必须来自 ComplianceAnalyst 的带来源回答。",
+    ],
+    show_tool_calls=True,
+    markdown=True,
+)
+
+research_team.print_response(
+    "给我一份德国站玩具品类的本周竞品与合规简报", stream=True,
+)</code></pre>
+<p><code>mode="coordinate"</code> 是关键——Team 的协调者负责把问题拆成子任务、分派给合适成员、再收敛成一份报告。这正是主书第 17 章“发散调研、收敛综合”的模式：多个研究员并行探索，一个 Editor 汇总。注意 <code>sales_analyst</code> 和 <code>editor</code> 用了 <code>gpt-4o-mini</code>——取数和格式化不需要顶配模型，这是第 41 章成本分层的直接应用。</p>
+<h2>第五阶段：用 Workflow 管周报流程</h2>
+<p>Team 擅长开放式协作，但<strong>周报不是开放聊天，而是一条固定流程</strong>——每一步顺序确定、其中一步必须人审、失败要能从断点恢复。这种确定性流程用 <strong>Workflow</strong> 表达更合适（第 39 章 / 主书第 16 章）：</p>
+<pre><code class="language-python">from agno.workflow import Workflow, Step
+
+weekly_report = Workflow(
+    name="WeeklyReportWorkflow",
+    steps=[
+        Step(name="collect_market",   agent=web_researcher),      # 1 收集市场动态
+        Step(name="query_sales",      agent=sales_analyst),       # 2 查询自家销量
+        Step(name="check_compliance", agent=compliance_analyst),  # 3 检索合规资料
+        Step(name="draft_report",     agent=editor),              # 4 生成报告草稿
+        Step(name="human_review",     agent=review_agent),        # 5 人工审核（人审门）
+        Step(name="publish",          agent=publish_agent),       # 6 发布或归档
+    ],
+    storage=SqliteStorage(
+        table_name="weekly_report_runs",
+        db_file="tmp/workflow.db",     # 步骤级持久化，支持从断点恢复
+    ),
+)
+
+weekly_report.print_response(input="生成 2026 年第 27 周德国站玩具周报")</code></pre>
+<p><strong>Team 与 Workflow 的分工</strong>是第 39 章的核心决策：<strong>流程开放、需要智能分派用 Team；流程固定、要顺序/人审/可恢复用 Workflow。</strong> 实践中两者常嵌套——这里第 1-4 步的研究协作本身可以交给上面的 <code>research_team</code>，而 Workflow 负责整体的顺序、第 5 步的人审暂停（<code>publish_agent</code> 里的改价/发布工具带 <code>requires_confirmation=True</code>，接第 41 章）、以及失败后从 <code>weekly_report_runs</code> 表恢复。</p>
+<h2>第六阶段：接入服务层</h2>
+<p>当项目从“我本地跑”进入“团队一起用”，就补服务层——用 Agno 的 <strong>AgentOS</strong>（第 40 章 / 主书第 22-24 章）：</p>
+<pre><code class="language-python">from agno.os import AgentOS
+
+# 把 Team 和 Workflow 一起挂上 AgentOS，得到 API + Playground + trace
+agent_os = AgentOS(
+    teams=[research_team],
+    workflows=[weekly_report],
+)
+app = agent_os.get_app()   # 标准 FastAPI 应用，可用 uvicorn 起服务</code></pre>
+<p>AgentOS 免费给你四样东西：<strong>API</strong>（创建会话、发消息、查任务状态）、<strong>Playground/UI</strong>（调试和前端入口）、<strong>trace</strong>（记录模型/工具/Knowledge/Team/Workflow 每一步）、以及会话与状态的可恢复性。你要在它之上补的，是第 41 章讲的控制面：<code>auth.py</code> 把请求绑定到 <code>user_id</code>/<code>tenant_id</code> 并做租户隔离，<code>tracing.py</code> 把成本按维度归因，写操作接后台队列。</p>
+<p>有一个反直觉但重要的经验：<strong>服务层不是最后“包一层接口”就完事。</strong> 它会<strong>反向影响</strong>你前面的设计——一旦要多用户并发，你就得回头确认 Storage 的 <code>session_id</code> 是否按用户隔离、State 是否线程安全、工具返回值的错误语义是否结构化（前端要能区分“没找到”和“没权限”）。所以真实项目里，服务层的约束往往会让你重构前五个阶段的某些决定。这也是为什么我们强调<strong>逐层长出来</strong>——每加一层，都可能倒逼上一层做对。</p>
+<h2>上线门槛</h2>
+<p>组装完不等于能上线。用这张表做最终检查——它就是第 41 章控制面在这个项目上的逐项落地：</p>
+<table><thead><tr><th>类别</th><th>必须满足</th><th>对应章</th></tr></thead><tbody><tr><td>Tools</td><td>只读默认，写操作人审，错误结构化</td><td>36 / 41</td></tr><tr><td>Knowledge</td><td>引用来源、索引版本化、RAG 评测通过</td><td>37</td></tr><tr><td>Storage</td><td>会话可恢复、可删除、可审计</td><td>38</td></tr><tr><td>Memory</td><td>用户可控、敏感信息过滤、不混入网页片段</td><td>38</td></tr><tr><td>Team</td><td>成员角色清楚、工具最小化</td><td>39</td></tr><tr><td>Workflow</td><td>步骤可恢复、可暂停、可重试</td><td>39</td></tr><tr><td>Observability</td><td>trace 覆盖模型、工具、RAG、成本</td><td>40</td></tr><tr><td>Budget</td><td>单 run/用户/租户/后台任务都有上限</td><td>41</td></tr><tr><td>Evaluation</td><td>核心任务、高风险样本、真实回放都跑过</td><td>41 / 附录 D</td></tr><tr><td>Rollback</td><td>prompt、模型、工具、索引、workflow 都能回退</td><td>41 / 附录 E</td></tr></tbody></table>
+<h2>动手看看</h2>
+<p>按上面的六个阶段,自己搭一遍——但<strong>每次只加一层，加完立刻跑一次</strong>。特别做这个实验：在第四阶段（Team）搭好后，故意给 <code>sales_analyst</code> 也装上 <code>DuckDuckGoTools</code>，然后问一个纯销量问题，观察它会不会“越权”去搜网页而不是查数据库。你会亲眼看到“每个成员只拿自己需要的工具”这条最小权限原则为什么重要——工具给多了，模型就会在不该用的地方乱用。再把多余工具去掉，对比行为的变化。</p>
+<h2>反向映射回主书</h2>
+<p>Part 10 学完，最有价值的收获是这张<strong>反向映射表</strong>——它证明主书的每个架构控制点，在 Agno 里都有对应落点。哪天你换到第三个框架，也能立刻认出这些点：</p>
+<table><thead><tr><th>Agno 项目能力</th><th>主书章节</th></tr></thead><tbody><tr><td>Agent + instructions</td><td>第 1-3 章</td></tr><tr><td>Tools + MCP</td><td>第 3-4 章</td></tr><tr><td>response_model 结构化输出</td><td>第 5 章</td></tr><tr><td>Knowledge / RAG</td><td>第 10 章</td></tr><tr><td>Storage / Memory / State / Context</td><td>第 8-11 章、附录 B</td></tr><tr><td>Team（coordinate）</td><td>第 15、17、18 章</td></tr><tr><td>Workflow</td><td>第 16、39 章</td></tr><tr><td>AgentOS / API / trace</td><td>第 22-24、32 章</td></tr><tr><td>governance / security / HITL</td><td>第 25-28 章</td></tr><tr><td>eval / ops</td><td>附录 D、E</td></tr></tbody></table>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：一上来就把所有组件堆满。</strong></p>
+<ul><li>现象：第一版就写 Team + Workflow + Memory + AgentOS，跑不通时完全不知道错在哪一层。</li><li>原因：跳过了“单 Agent 能跑”的地基，把调试难度叠加到了最大。</li><li>对策：严格按六阶段逐层加，每加一层跑一次；上一层稳了再上下一层。</li></ul>
+<p><strong>坑二：把网页检索片段写进 Memory。</strong></p>
+<ul><li>现象：Memory 越攒越大，还把上周某次调研的过时竞品价当成用户“偏好”反复带进上下文。</li><li>原因：混淆了 Memory（用户是谁）和 Knowledge/Context（本次材料）。</li><li>对策：Memory 只存跨会话稳定的用户事实，临时材料走 Knowledge/Context，牢记四概念分工。</li></ul>
+<p><strong>坑三：该用 Workflow 的固定流程硬塞给 Team。</strong></p>
+<ul><li>现象：周报流程用 Team 开放协作，结果每次步骤顺序都不一样，人审步骤时有时无，失败没法从断点恢复。</li><li>原因：把确定性流程当成了开放式协作。</li><li>对策：固定顺序 + 人审 + 可恢复的流程用 Workflow；开放式智能分派才用 Team，两者可嵌套。</li></ul>
+<p><strong>坑四：把服务层当成最后“包接口”。</strong></p>
+<ul><li>现象：前五阶段都单用户跑通，上 AgentOS 后多用户并发一来，会话串号、State 被并发改乱。</li><li>原因：Storage 的 session 隔离、State 的并发安全没在前面设计好，服务层无法事后补救。</li><li>对策：接服务层前先想清并发与多租户，必要时回头重构 Storage/State——服务层的约束要反向驱动前面的设计。</li></ul>
+<h2>Agno vs 主书 pi 做法</h2>
+<table><thead><tr><th>组装维度</th><th>Agno 怎么做</th><th>pi（harness）怎么做</th><th>各自适合谁</th></tr></thead><tbody><tr><td>整体心智</td><td>用电池组件逐层拼装（Agent→Team→Workflow→AgentOS）</td><td>在 harness 之上从四个扩展面注入业务</td><td>Agno 快出完整应用，pi 深度定制运行时</td></tr><tr><td>业务工具</td><td>自定义 Python 函数 + 内置工具 + MCP</td><td><code>registerTool</code> 注册 + MCP</td><td>都接 MCP 复用；Agno 更贴近普通函数</td></tr><tr><td>领域方法论</td><td>写进 instructions / 成员 role</td><td>封装成 <code>SKILL.md</code> 技能</td><td>pi 的技能更可复用、可版本化</td></tr><tr><td>多 Agent</td><td>Team（coordinate） + Workflow</td><td>Orchestration（研究/辩论/流水线）</td><td>模式一致，抽象层次不同</td></tr><tr><td>服务化</td><td>AgentOS 一键出 API/Playground</td><td>RPC 远程驱动 + 后台 run</td><td>Agno 开箱即用，pi 融入既有 harness</td></tr><tr><td>运行时通用能力</td><td>框架内建（Storage/Memory/trace）</td><td>harness 内建（循环/压缩/持久化/多 provider）</td><td>都“免费继承”，只是继承的东西边界不同</td></tr></tbody></table>
+<p>差异归结成一句：<strong>Agno 是“电池全含、逐层拼装出应用”，pi 是“在 harness 之上、从扩展面注入业务”。</strong> 但你注意到没有——两栏的每一行，做的都是同一件事：接业务工具、沉淀方法论、组织多 Agent、服务化、继承通用运行时。<strong>这就是全书最想让你记住的：模式是一套，框架只是它的不同实现。</strong></p>
+<h2>小结</h2>
+<ol><li>Agno 适合把主书的架构模式<strong>快速组合成完整 Agent 应用</strong>，这一章对应主书第 34 章的“组装”高度。</li><li>综合项目要<strong>从单 Agent 起步，按真实复杂度逐层加入</strong> Knowledge、Memory、Team、Workflow、AgentOS——每加一层跑一次，别一次堆满。</li><li><strong>Team 管开放式智能协作，Workflow 管固定可恢复流程</strong>，两者常嵌套；四概念（Storage/Memory/State/Context）分工不能混。</li><li><strong>生产化不是最后一步，而是贯穿</strong>工具、数据、会话、权限、观测、评测、回滚——服务层的约束还会反向驱动前面的设计。</li><li>Part 10 的最终目的，是让你<strong>换一个框架也能认出同一套架构控制点</strong>——反向映射表证明：Agno 的每个组件都对得上主书的某个模式。</li></ol>
+<p>到这里，全书形成了一个闭环：前 34 章用 pi 看懂 Harness 的原理，Part 10 用 Agno 验证同一套模式在应用层的落地。从那个想查竞品价格的卖家，到一个组件齐备、治理到位、能上生产的跨境电商 Research Agent——<strong>框架会变，模式不会。你学到的，是任何 harness、任何框架都通用的那套东西。</strong></p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch41-agno-governance-deploy.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 41 章 · Agno 治理、安全与部署</span></a><a class="pager-next" href="appendix-a-glossary.html"><span class="pager-dir">下一章 →</span><span class="pager-title">附录 A：术语表</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

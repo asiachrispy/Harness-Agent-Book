@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 25 章 · Token 预算控制 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="pi-ai 的定价、service-tier 与成本约束" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 25 章 · Token 预算控制 | Harness Agent" />
+  <meta property="og:description" content="pi-ai 的定价、service-tier 与成本约束" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch25-token-budget.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch25-token-budget.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html" class="is-current"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 8 · 企业级特性</span></div>
+        <div class="article-body book-body">
+          <h1>第 25 章 · Token 预算控制</h1>
+<h2>一封凌晨发来的账单预警</h2>
+<p>那个做跨境电商的团队，上线了一个“自动回复买家询盘”的 Agent。白天跑得挺好：买家问运费、问尺码、问能不能改地址，Agent 查订单、算运费、拟回复，人工点一下确认就发出去。运营很满意。</p>
+<p>出事是在一个周五的夜里。一个买家发来一段很啰嗦的多语言询盘，里面还贴了半页商品参数表。Agent 读进去、查库存、查物流、又去查了汇率，觉得“信息还不够”，于是再查一轮——它陷进了第 2 章讲过的那种停不下来的循环。没有人盯着，它就这么转了一整晚。</p>
+<p>周六早上，负责人被 provider 的账单预警短信叫醒：一夜之间，光这一个会话就烧掉了平时一周的调用额度。更糟的是，账单是<strong>事后</strong>才看到的——等你收到预警，钱已经花完了。</p>
+<p>这一章要解决的就是这件事：怎么给 Agent 套上一根“花钱的缰绳”，让它在<strong>花之前</strong>就被拦住，而不是花完之后才心疼。这根缰绳，就是 <strong>token budget（Token 预算）</strong>。</p>
+<h2>为什么 Agent 的成本天生难控</h2>
+<p>传统程序的成本是可预估的：一次请求走固定的几步，算力基本恒定。Agent 不一样——它是<strong>自主循环</strong>的，每一步都是一次大模型 API 调用，而<strong>跑多少轮、调多少次工具、塞多少上下文，是模型自己临场决定的</strong>。这就带来三种典型的失控：</p>
+<ul><li><strong>单次任务失控</strong>：一个陷入死循环的 Agent，可能反复调同一个工具、始终“觉得没做完”，一夜烧掉一大笔（就是开头那个故事）。</li><li><strong>上下文膨胀</strong>：长任务里每轮都把巨大的工具输出原样塞回对话，越滚越大。而模型计费是按 token 算的，上下文越长，<strong>每一轮</strong>都更贵——成本是随轮数累加的。</li><li><strong>恶意或异常输入</strong>：一个用户（有意或无意）构造出让 Agent 疯狂调用的任务，把你的成本额度吃干。多 Agent 系统（第 5 部分）里这个风险还要翻几倍。</li></ul>
+<p>在生产环境，<strong>成本失控就是一起事故</strong>，和线上宕机同级。所以预算控制不是“锦上添花的优化”，而是能不能上生产的<strong>硬门槛</strong>。</p>
+<h2>把预算当成一等约束</h2>
+<p>先把核心思想说透：<strong>要像对待“正确性”那样对待“成本”，把它当成一个一等约束（first-class constraint）</strong>，在多个层面设下明确的上限。</p>
+<p>具体的控制手段有这么几类，逐个讲清术语：</p>
+<ul><li><strong>单任务预算（per-task budget）</strong>：一个任务最多花 N 个 token 或 N 元，超了就停。这是最直接的一道闸。</li><li><strong>单用户配额（per-user quota）</strong>：每个用户在一段时间（比如每天）内的额度上限，防止个别用户——不管是不是恶意——把整体成本拖垮。这在多租户（multi-tenancy）系统里尤其关键。</li><li><strong>循环护栏（loop guardrails）</strong>：给循环本身设<strong>最大轮次（max iterations）</strong>和<strong>最大工具调用次数（max tool calls）</strong>。这两道是第 2 章就强调过的硬刹车，防的就是死循环。</li><li><strong>模型分层（model tiering）</strong>：便宜的活用便宜的模型，只在关键推理处才动用贵模型（第 33 章会细讲）。同样一个任务，把简单步骤降级到小模型，成本能差一个数量级。</li><li><strong>上下文压缩（context compaction）</strong>：控制上下文长度，本质上就是控制成本（第 8 章）。及时把冗长的历史摘要掉，每一轮省下的是真金白银。</li></ul>
+<p>这几类手段里，有一个共同的、也是最容易被忽略的原则：<strong>预算检查必须嵌进循环里</strong>。</p>
+<h2>“事中拦截”而不是“事后算账”</h2>
+<p>开头那个故事的教训，正是这一点。很多人第一反应是：跑完任务后统计一下花了多少钱，超了就告警。这叫<strong>事后算账</strong>——钱已经花出去了，告警只是让你知道“完蛋了”。</p>
+<p>正确的做法是<strong>事中拦截</strong>：把成本检查放进循环的每一步，每转一轮都问一句“<strong>我还在预算内吗？</strong>”，一旦超了就优雅地中断，而不是等任务自然结束。用第 2 章那个循环刹车的思路来写，判断逻辑大致是这样：</p>
+<pre><code class="language-ts"><span class="tok-k">function</span> <span class="tok-f">shouldStop</span>(state) {
+  <span class="tok-k">if</span> (state.iterations &gt;= state.maxIterations) <span class="tok-k">return</span> <span class="tok-s">"到达最大轮数"</span>;
+  <span class="tok-k">if</span> (state.toolCalls   &gt;= state.maxToolCalls) <span class="tok-k">return</span> <span class="tok-s">"工具调用超限"</span>;
+  <span class="tok-k">if</span> (state.costUSD     &gt;= state.budgetUSD)    <span class="tok-k">return</span> <span class="tok-s">"超出预算"</span>;
+  <span class="tok-k">return</span> <span class="tok-k">null</span>; <span class="tok-c">// 都没触发，继续转</span>
+}</code></pre>
+<p>这段判断被放在<strong>每一轮循环的开头</strong>执行。区别就在这里：事后算账是任务结束后跑一次，事中拦截是<strong>每一步都跑一次</strong>。前者只能告诉你“已经超了”，后者能在超支的<strong>那一步之前</strong>就把循环停掉。多花的，最多是当前这一轮的钱，而不是接下来一整晚的钱。</p>
+<h2>用 pi 实现：先度量，再控制</h2>
+<p>要控制成本，前提是能<strong>准确度量</strong>成本——你没法管一个你测不准的东西。这正是 pi 的 <code>pi-ai</code> 层（第 22 章）做的事：它统一了多个 provider（OpenAI / Anthropic / Google / Agnes），把每次模型调用的 token 用量和费用都记录下来。它的增量能力里明确包含两项对预算很关键的东西：</p>
+<ul><li><strong>service-tier（服务档位）定价</strong>：很多 provider 提供不同的服务档位——比如标准（standard）、优先（priority）、批处理（batch）——价格和延迟各不相同。批处理慢但便宜，优先快但贵。<code>pi-ai</code> 支持按 tier 计价，意味着你能在“快而贵”和“慢而省”之间做成本权衡，而且账算得准。</li><li><strong>重试分类（retry classification）</strong>：网络抖动、限流、真错误——<code>pi-ai</code> 会区分对待。这关系到成本准头：一次因为限流而重试的调用，不该被重复计费两次。</li></ul>
+<p>有了准确的度量，预算控制就能用扩展（第 7 章）挂在循环的生命周期事件上。核心是两个钩子：<code>afterModelCall</code> 负责<strong>累加</strong>成本，<code>beforeTurn</code> 负责<strong>检查</strong>预算。</p>
+<pre><code class="language-ts"><span class="tok-c">// 概念示意：一个把预算检查嵌进循环的扩展</span>
+<span class="tok-k">export</span> <span class="tok-k">default</span> <span class="tok-k">function</span> <span class="tok-f">budgetExtension</span>(pi, { maxCostUSD = <span class="tok-n">1.0</span>, maxTurns = <span class="tok-n">20</span> }) {
+  <span class="tok-k">let</span> spent = <span class="tok-n">0</span>;
+  <span class="tok-k">let</span> turns = <span class="tok-n">0</span>;
+
+  <span class="tok-c">// 每次模型调用之后：累加真实花费</span>
+  pi.<span class="tok-f">on</span>(<span class="tok-s">"afterModelCall"</span>, (usage) =&gt; {
+    spent += usage.cost; <span class="tok-c">// pi-ai 按 service-tier 给出的准确定价</span>
+  });
+
+  <span class="tok-c">// 每一轮循环开始之前：先问"还在预算内吗"</span>
+  pi.<span class="tok-f">on</span>(<span class="tok-s">"beforeTurn"</span>, (ctx) =&gt; {
+    turns += <span class="tok-n">1</span>;
+    <span class="tok-k">if</span> (turns &gt; maxTurns) {
+      <span class="tok-k">return</span> { abort: <span class="tok-k">true</span>, reason: <span class="tok-s">`已达最大轮数 ${maxTurns}`</span> };
+    }
+    <span class="tok-k">if</span> (spent &gt;= maxCostUSD) {
+      <span class="tok-k">return</span> {
+        abort: <span class="tok-k">true</span>,
+        reason: <span class="tok-s">`已达预算上限 ${maxCostUSD}（已花 ${spent.toFixed(3)}）`</span>,
+      };
+    }
+  });
+}</code></pre>
+<p>这段代码就是“花钱的缰绳”的骨架：<code>afterModelCall</code> 在每次调完模型后把花费加到 <code>spent</code> 上，<code>beforeTurn</code> 在下一轮开始前拿 <code>spent</code> 和上限比对，超了就 <code>abort</code>。因为 <code>spent</code> 来自 <code>pi-ai</code> 的真实定价，而不是拍脑袋估算，这道闸门是<strong>可信</strong>的。</p>
+<p>还有一个省钱的旋钮值得一提：<code>reasoningEffort</code>。对支持推理档位的模型，你可以调低简单任务的推理强度——不需要深思的活，就别让模型“想太久”，这也是在直接省 token。</p>
+<h2>分层控制：平台、用户、任务、循环</h2>
+<p>真实生产系统的预算，从来不是一道闸，而是<strong>层层叠加</strong>的。每一层管一个粒度，任何一层被触发都能兜底：</p>
+<ol><li><strong>平台层（platform）</strong>：整个服务的月度总预算，这是财务红线。所有用户、所有任务的花费汇总起来不能越过它。</li><li><strong>用户层（per-user）</strong>：每个用户的配额，防止个别用户——包括开头故事里那种被异常输入拖垮的会话——独自吃掉大盘。</li><li><strong>任务层（per-task）</strong>：单个任务的上限，防止单点失控。上面那段 <code>maxCostUSD</code> 就是这一层。</li><li><strong>循环层（loop）</strong>：最大轮次、最大工具调用次数，防的是死循环这种“技术性失控”。</li></ol>
+<p>从粗到细，越往下检查越频繁、越便宜。理想的设计是<strong>尽量在低层（循环层、任务层）就拦住</strong>——因为循环层的一次比对几乎不花钱，而等到平台层的月度总预算被击穿，损失已经是天文数字了。开头那个故事之所以严重，正是因为它<strong>只有事后的账单，四层里一层护栏都没有</strong>。</p>
+<h2>动手看看</h2>
+<p>打开 pi 的 <code>pi-ai</code> 相关代码，找一找它记录 usage 和 cost 的地方，看看 service-tier 定价是怎么落到每次调用上的——这是你所有预算逻辑的数据源，值得先看明白。</p>
+<p>再读一读扩展文档里 <code>afterModelCall</code>、<code>beforeTurn</code> 这些生命周期事件的签名，对照上面那段 <code>budgetExtension</code>，想清楚：<code>usage</code> 对象里到底有哪些字段（token 数？分档的价格？），你的成本累加该读哪一个。</p>
+<p>最后给自己出个小实验：把 <code>maxCostUSD</code> 故意设成一个很小的值（比如 <code>0.01</code>），跑一个稍微复杂点的任务，看它是不是真的在中途被 <code>abort</code> 掉、<code>reason</code> 里报出来的花费对不对。能亲眼看到“缰绳”被拉住的那一刻，你就真的理解它了。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：只在任务结束后算账。</strong></p>
+<ul><li>现象：账单出来才发现某个任务超支了几十倍，钱早花完了。</li><li>原因：成本统计放在任务收尾处，没嵌进循环。</li><li>对策：把检查搬到 <code>beforeTurn</code>，每一轮开始前都比对一次，超了立即中断。</li></ul>
+<p><strong>坑二：只设预算、不设轮次护栏。</strong></p>
+<ul><li>现象：模型每轮花得很少，但一直转不停，累计还是烧光了预算。</li><li>原因：只挡了单次花费，没挡循环次数。</li><li>对策：预算上限和最大轮次/最大工具调用次数<strong>一起设</strong>，两道闸互补。</li></ul>
+<p><strong>坑三：成本估算不准，闸门形同虚设。</strong></p>
+<ul><li>现象：以为花了 0.3 元，实际花了 3 元，预算根本没拦住。</li><li>原因：用固定单价粗估，忽略了 service-tier 差异、缓存命中、重试导致的偏差。</li><li>对策：用 <code>pi-ai</code> 提供的真实定价累加，别自己拍脑袋估价。</li></ul>
+<p><strong>坑四：中断太粗暴，用户体验崩了。</strong></p>
+<ul><li>现象：一到预算上限就硬切，用户看到的是一句冷冰冰的报错、任务半途而废。</li><li>原因：<code>abort</code> 时没给出可读的交代，也没保留已完成的部分结果。</li><li>对策：中断时返回清晰的 <code>reason</code> 和已产出的中间结果，让用户知道“停在哪、花了多少、还能怎么办”。</li></ul>
+<h2>对比：其他框架</h2>
+<p>先说一句实话：<strong>主流框架大多不内建“硬预算”</strong>——也就是“累计花费一超标就自动中断循环”这种能力。它们普遍提供的是<strong>成本可视化</strong>（看得见花了多少），而<strong>硬性护栏往往得你自己加，或依赖外部基础设施</strong>。</p>
+<table><thead><tr><th>框架</th><th>Token 预算怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>用递归/步数上限限制循环长度；成本靠 LangSmith 可视化，“按累计金额中断”需在节点里自己判断并终止</td><td>有循环护栏，无一等硬预算</td></tr><tr><td><strong>CrewAI</strong></td><td>能拿到执行的 usage 统计，预算逻辑要自己在回调或任务边界里写</td><td>看得见花费，护栏靠自己</td></tr><tr><td><strong>PydanticAI</strong></td><td>不内建成本预算；可在依赖注入的上下文里累计 usage、超限抛错</td><td>自己实现，但写起来干净</td></tr><tr><td><strong>Agno</strong></td><td>AgentOS 监控能展示成本，硬性中断通常仍需自己实现</td><td>强在可观测，弱在硬约束</td></tr><tr><td><strong>pi</strong></td><td><code>pi-ai</code> 提供含 service-tier 的准确定价，配合扩展把检查嵌进 <code>beforeTurn</code>，实现真正的硬预算</td><td>度量准 + 可嵌入循环</td></tr></tbody></table>
+<p>（原书对照的 Shannon 把预算控制放在 Go 编排层，作为企业级一等能力——量级更重，也更复杂；pi 走的是轻量、可嵌入的路子。）</p>
+<p>表格里的共性一目了然：<strong>几乎所有框架都能“看见”成本，但很少有谁把“花超了就停”做成开箱即用的能力</strong>。硬预算的关键从来不是“能不能统计”，而是“能不能在每一步把检查嵌进循环、并在超标的那一步之前拦住”——这也是 pi 靠准确定价加生命周期钩子去补的那一环。</p>
+<h2>小结</h2>
+<ol><li>Agent 是<strong>自主循环</strong>的、每一步都花钱，跑多少轮由模型临场决定，所以<strong>成本失控就是生产事故</strong>，预算控制是上生产的硬门槛。</li><li>要把<strong>token budget（预算）</strong>当成一等约束，用<strong>单任务预算</strong>、<strong>单用户配额</strong>、<strong>循环护栏（最大轮次 / 最大工具调用次数）</strong>、<strong>模型分层</strong>、<strong>上下文压缩</strong>多层设限。</li><li>核心原则是<strong>事中拦截而非事后算账</strong>——把检查嵌进循环，<code>afterModelCall</code> 累加成本、<code>beforeTurn</code> 检查预算，在超支的那一步<strong>之前</strong>就停下来。</li><li>分层控制从粗到细：<strong>平台层 / 用户层 / 任务层 / 循环层</strong>，尽量在低层就拦住，任何一层触发都能兜底。</li><li>pi 的 <code>pi-ai</code> 提供<strong>含 service-tier 的准确定价</strong>加重试分类，配合扩展的生命周期钩子，能实现主流框架大多缺席的<strong>硬预算</strong>。</li></ol>
+<p>预算管的是“花多少钱”这条量的红线。但生产环境还有另一条同样重要的红线——<strong>Agent 能做什么、不能做什么</strong>。下一章我们就来谈这种约束：策略治理。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch24-observability.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 24 章 · 可观测性</span></a><a class="pager-next" href="ch26-policy-governance.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 26 章 · 策略治理</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

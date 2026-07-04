@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 9 章 · 记忆架构 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="pi 的 memory 扩展与「类人遗忘」" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 9 章 · 记忆架构 | Harness Agent" />
+  <meta property="og:description" content="pi 的 memory 扩展与「类人遗忘」" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch09-memory.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch09-memory.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html" class="is-current"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 3 · 上下文与记忆</span></div>
+        <div class="article-body book-body">
+          <h1>第 9 章 · 记忆架构</h1>
+<h2>每天都要重新自我介绍的助理</h2>
+<p>那个卖家给自己的客服 Agent 起了个名字，叫“小助”。他每天早上打开对话，都得先来一段：我是做家居品类的、主打北美站、发货走海外仓、回复客户要客气但别啰嗦、报价一律用美元。交代完，小助干活确实利索。</p>
+<p>问题是，第二天早上打开，小助又是一张白纸——“您好，请问有什么可以帮您？”仿佛昨天那一整天的磨合从没发生过。他得把偏好再讲一遍，把海外仓的规则再讲一遍，把“别用感叹号轰炸客户”再讲一遍。</p>
+<p>一周下来他算了笔账：光是每天重新交代背景，就要花掉十几分钟。更糟的是，小助偶尔还会“记错”——因为它压根不记得，全靠他当场重讲，讲漏一句就出岔子。</p>
+<p>这不是小助笨，而是它天生没有跨越会话的记忆。上一章讲的上下文工程，管的是“一次会话之内”怎么把信息安排好；可会话一结束，上下文窗口清空，一切归零。要让小助真正像个熟手助理，就得给它一样东西：<strong>跨会话的长期记忆（long-term memory）</strong>。</p>
+<h2>为什么上下文窗口不等于记忆</h2>
+<p>先厘清一个容易混淆的点：<strong>上下文窗口不是记忆</strong>。</p>
+<p>上下文窗口里的内容，本质是“这一轮推理临时看得见的工作区”。它有三个特点让它当不了记忆：<strong>会话结束就清空</strong>、<strong>装不下太多</strong>（有 token 上限）、<strong>还会被压缩掉细节</strong>（第 8 章讲的 Compaction）。指望它记住你三个月前说过的偏好，等于指望便签纸当档案柜。</p>
+<p>真正的记忆得满足两个条件：<strong>存在窗口之外的持久层（persistent store）</strong>，以及<strong>用时能被取回并注入上下文</strong>。这就引出记忆系统绕不开的三个问题——它们是本章的主线：</p>
+<ol><li><strong>存什么（what to store）</strong>：不是所有对话都值得记。要提炼出“值得长期保留”的东西——用户偏好、关键事实、重要决定，而不是把每句闲聊都存下来。</li><li><strong>怎么取（how to retrieve）</strong>：下次会话时，如何从一堆记忆里找到与当前任务相关的那几条，并注入上下文？可以按时间、按关键词、或按语义相似度检索。</li><li><strong>怎么忘（how to forget）</strong>：记忆无限增长本身就是灾难。旧的、过时的、再不被触及的记忆，需要衰减（decay）或淘汰。</li></ol>
+<p>第 3 点最常被忽略，却最关键：<strong>一个什么都记得的系统，和什么都不记得一样没用</strong>——因为它无法区分重要和琐碎，取回时会被海量噪音淹没。人脑之所以高效，恰恰因为它会主动遗忘。</p>
+<h2>记忆的几种类型：短期、长期、语义、情景</h2>
+<p>认知科学给记忆分了类，这套术语被 Agent 领域直接借了过来。讲清楚它们，你才知道自己到底在存什么、该用什么方式存。</p>
+<ul><li><strong>短期记忆（short-term memory）</strong>：当前会话的上下文，也叫工作记忆（working memory）。它就是第 8 章那个上下文窗口里的东西——这轮对话、刚调过的工具结果。特点是<strong>容量小、时效短、会话结束即失效</strong>。</li><li><strong>长期记忆（long-term memory）</strong>：跨会话持久保存的信息，是本章的主角。它又可以细分成下面两类。</li><li><strong>语义记忆（semantic memory）</strong>：存“事实与概念”这类去情境化的知识。比如“这个卖家主营家居品类”“海外仓发货 3–5 天到”。它不关心你是什么时候、在哪次对话里说的，只关心这条事实本身。</li><li><strong>情景记忆（episodic memory）</strong>：存“发生过的具体事件”，带时间、带上下文。比如“6 月 12 日那次，客户 A 因为物流延迟投诉，我们补偿了一张 10 美元券”。它保留了事件的来龙去脉，回顾时能还原当时的情形。</li></ul>
+<p>一个成熟的助理，这几种记忆都要有：短期记忆让它跟得上当前这轮对话；语义记忆让它记住你是谁、有什么偏好；情景记忆让它能回忆起“上次那个投诉是怎么处理的”。小助之所以像陌生人，就是因为它只有短期记忆，一断电就全丢。</p>
+<h2>怎么取：向量检索与 RAG</h2>
+<p>记忆存下来还只是一半，<strong>取回（retrieval）</strong> 才是难点。如果长期记忆里攒了几千条事实，新会话一开始，你不可能把它们全塞进上下文——窗口装不下，也会淹掉信号。你只需要<strong>与当前任务相关的那几条</strong>。</p>
+<p>最朴素的取法是关键词匹配：用户问“物流”，就把含“物流”二字的记忆捞出来。但这太脆——用户问“发货多久到”，关键词里没有“物流”，就漏检了。二者明明说的是一回事。</p>
+<p>解决办法是<strong>语义检索（semantic retrieval）</strong>，它的核心技术叫 <strong>embedding（嵌入向量）</strong>：把每段文本用一个模型转成一串高维数字向量，让“意思相近”的文本在向量空间里<strong>距离也相近</strong>。于是“发货多久到”和“物流时效”虽然一个字不重合，向量却挨得很近，一查就能查到。</p>
+<p>这套“先检索相关内容、再喂给模型生成回答”的范式有个响当当的名字：<strong>RAG（Retrieval-Augmented Generation，检索增强生成）</strong>。它的完整流程是这样：</p>
+<ol><li><strong>建索引（indexing）</strong>：把知识（文档、历史记忆、FAQ……）切成小块，每块算出 embedding，存进<strong>向量数据库（vector database）</strong>。</li><li><strong>检索（retrieval）</strong>：来了新问题，把问题也算成 embedding，在向量库里找出距离最近的 Top-K 条。</li><li><strong>增强生成（augmented generation）</strong>：把这 Top-K 条作为参考资料拼进上下文，让模型基于它们回答。</li></ol>
+<p>RAG 最初是为“大规模知识库问答”设计的，但它和长期记忆天然是一回事——记忆就是一个不断增长、需要按语义取回的知识库。所以你会看到：<strong>长期记忆做大了，底层往往就是一套 RAG。</strong> 记住这个等价关系，后面选型就不会晕。</p>
+<h2>怎么忘：巩固与衰减</h2>
+<p>人不会记住一生中的每一秒。反复用到的信息会被<strong>巩固（consolidation）</strong>成长期记忆，越记越牢；只见过一次、之后再没碰过的信息会随时间<strong>衰减（decay）</strong>，慢慢淡出。这套机制叫<strong>类人遗忘（human-like forgetting）</strong>，它不是缺陷，而是让记忆系统保持高效的关键。</p>
+<p>把这个理念落到工程上，每条记忆通常带几个属性：</p>
+<ul><li><strong>重要性（importance）</strong>：这条信息有多要紧。高重要性的（如核心偏好）该留得久。</li><li><strong>访问次数（access count）</strong>：被取回、被用到的次数。用得越多，说明越该巩固。</li><li><strong>最近访问时间（last accessed）</strong>：越久没碰的，越该衰减。</li></ul>
+<p>有了这几个维度，就能给每条记忆算一个<strong>分数</strong>：重要性高、最近用过、用得频繁的分数高，长期没人理的分数低。取回时按分数排序取前几条；分数低到一定程度，就把这条记忆标记为“淡出”，不再主动出现在索引里（但需要时仍可按精确 key 找回）。这正好对应上面的第 3 个问题——<strong>遗忘和记住同样重要</strong>。</p>
+<h2>用 pi 实现：memory 扩展与类人遗忘</h2>
+<p>pi 把上面这套理念做成了一个 <strong>memory 扩展</strong>，源码就在 <code>examples/extensions/memory.ts</code>。它以扩展（第 7 章）的形式挂在 Agent 的生命周期上，而且 pi 在<strong>首次运行时会自动安装</strong>它——“有记忆”是开箱即得的默认体验，不用你手动配置。</p>
+<p>它的几个设计决策，正好把前面的概念一一落了地：</p>
+<ul><li><strong>持久层在哪</strong>：记忆存成一个项目本地的 <code>.pi/memory.jsonl</code> 文件，按 key 组织，还是<strong>分支感知（branch-aware）</strong>的——不同会话分支的记忆不会互相污染。这就是“窗口之外的持久层”。</li><li><strong>存什么</strong>：每条记忆有 <code>key</code>、<code>value</code>，还带 <code>category</code>（分成 <code>fact</code> 事实 / <code>decision</code> 决定 / <code>preference</code> 偏好 / <code>context</code> 背景四类）和 <code>importance</code>（1–5 的重要性）。它甚至会<strong>拒绝存密钥、token、密码</strong>这类敏感信息，从源头堵住泄露。</li><li><strong>怎么忘</strong>：这是它最有意思的部分。每条记忆按“最近访问时间、访问次数、重要性”算一个分数，随时间指数衰减；据此把记忆分成三种<strong>可见性（visibility）</strong>状态——<code>active</code>（活跃，出现在索引里）、<code>dormant</code>（休眠，不主动出现但没删）、<code>forgotten</code>（淡出，连搜索都不返回，但仍能用精确 key 找回）。这就是<strong>类人遗忘</strong>：重要的、常用的被<strong>巩固</strong>，一次性的随时间<strong>衰减</strong>。</li></ul>
+<p>它怎么在会话间自动记与取？靠订阅生命周期事件：<code>session_start</code> 时把项目记忆<strong>重建（rebuild）</strong>进内存；<code>context</code> 事件里，它把最活跃的几条记忆压成一个紧凑索引，<strong>注入到上下文最前面</strong>——这就是“取回并注入”；<code>session_before_compact</code>（压缩前）会把当前记忆快照落盘，防止丢失。</p>
+<p>pi 真实暴露给模型的，是一组以 <code>memory_</code> 打头的工具。用概念代码描述模型是怎么用它们的：</p>
+<pre><code class="language-ts"><span class="tok-c">// 会话中：模型判断这是一条值得长期记住的偏好，主动存下来</span>
+<span class="tok-k">await</span> pi.<span class="tok-f">callTool</span>(<span class="tok-s">"memory_set"</span>, {
+  key: <span class="tok-s">"reply_style"</span>,
+  value: <span class="tok-s">"回复用中文、简洁、不要用感叹号轰炸客户"</span>,
+  category: <span class="tok-s">"preference"</span>, <span class="tok-c">// fact | decision | preference | context</span>
+  importance: <span class="tok-n">4</span>,          <span class="tok-c">// 1–5，越高留存越久</span>
+});
+
+<span class="tok-c">// 新会话里：模型按语义/关键词把相关记忆搜回来</span>
+<span class="tok-k">const</span> hits = <span class="tok-k">await</span> pi.<span class="tok-f">callTool</span>(<span class="tok-s">"memory_search"</span>, { query: <span class="tok-s">"怎么回复客户"</span> });
+<span class="tok-c">// 命中的记忆被拼进上下文，Agent 于是"记得"卖家的回复偏好</span></code></pre>
+<p>注意 pi 用的是 <code>memory_set</code> / <code>memory_search</code> / <code>memory_get</code> 这组显式工具，而不是某种自动“读心术”——<strong>存什么、什么时候取，由模型在推理中自己决定并调用</strong>，你完全能在源码里看清它的判断依据。要点在于它给模型的工具说明（<code>promptGuidelines</code>）里明确写了“只存值得长期保留的项目事实、决定、偏好、背景，绝不存密钥”——这又呼应了第 3 章那句：<strong>工具描述就是写给模型的说明书。</strong></p>
+<p>记忆与上下文压缩（第 8 章）是一对搭档：<strong>压缩管“会话内怎么忘细节”，记忆管“会话间怎么留重点”</strong>。二者一内一外，共同决定了 Agent 能“记住”多少东西。</p>
+<h2>大规模知识库：叠一层向量检索</h2>
+<p>pi 的 memory 扩展主打“长期记忆 + 类人衰减”，取回用的是关键词加分数排序，对“几十到几百条项目记忆”这个量级足够了。但如果你要做的是<strong>成千上万篇文档的知识库</strong>——比如把整个产品手册、所有历史工单都变成 Agent 能查的记忆——关键词检索就不够了，你需要前面讲的<strong>语义检索 / RAG</strong>。</p>
+<p>在 pi 里这不冲突，反而很自然：<strong>把向量检索做成另一个扩展或一个 MCP Server</strong>（第 4 章）。它内部维护向量数据库，对外暴露一个 <code>knowledge_search</code> 之类的工具；模型需要时调用，它算 embedding、查 Top-K、把结果回填。这样一来，pi 的 memory 扩展管“轻量的、类人衰减的项目记忆”，向量检索扩展管“重量级的语义知识库”，各司其职、按需组合——这正是 pi“控制权在你手里”的一贯风格。</p>
+<h2>动手看看</h2>
+<p>打开 pi 源码里的 <code>examples/extensions/memory.ts</code>，对照本章的三个问题一条条找：</p>
+<ul><li><strong>存什么</strong>：看 <code>MemoryEntry</code> 这个结构，数一数它给每条记忆记了哪些字段（<code>category</code>、<code>importance</code>、<code>accessCount</code>、<code>lastAccessed</code>……），想想每个字段服务于哪个问题。</li><li><strong>怎么忘</strong>：找到 <code>getMemoryScore</code> 和 <code>getMemoryVisibility</code> 两个函数，看它怎么用衰减公式把记忆分成 <code>active</code> / <code>dormant</code> / <code>forgotten</code> 三档——这就是类人遗忘的全部秘密，也就几十行。</li><li><strong>怎么注入</strong>：找到 <code>pi.on("context", ...)</code> 那段，看它如何把最活跃的记忆压成索引塞进上下文最前面。</li></ul>
+<p>读完你会发现，一个“有记忆”的 Agent，核心并不神秘：一个持久文件、一套打分排序、几个生命周期钩子。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：什么都往里记，记忆变垃圾场。</strong></p>
+<ul><li>现象：跑一阵后记忆库塞满琐碎信息，取回时相关的反而被淹没。</li><li>原因：没约束“值得记什么”，把每句闲聊、每个临时结果都存了。</li><li>对策：只存耐久的偏好、事实、决定；给 <code>importance</code> 打分，靠衰减机制自动淘汰低价值项。</li></ul>
+<p><strong>坑二：把记忆当数据库，从不遗忘。</strong></p>
+<ul><li>现象：记忆只增不减，越查越慢，还常取回过时信息。</li><li>原因：只实现了“存”和“取”，漏了“忘”。</li><li>对策：引入类人遗忘——按访问时间、次数、重要性衰减，让旧而无用的记忆淡出。</li></ul>
+<p><strong>坑三：语义检索召回一堆不相关的东西。</strong></p>
+<ul><li>现象：RAG 取回的 Top-K 里混进大量跑题内容，模型被带偏。</li><li>原因：文本切块太大或太杂，embedding 分不清主题；或 K 设得太大。</li><li>对策：合理切块（chunking）、按语义边界切；调小 K，必要时加重排序（rerank）过滤。</li></ul>
+<p><strong>坑四：把敏感信息写进了记忆。</strong></p>
+<ul><li>现象：API key、密码被当成“事实”存进了持久层，泄露风险极高。</li><li>原因：记忆写入没做敏感信息拦截。</li><li>对策：在写入路径上加校验拒绝敏感 key（pi 的 memory 扩展就内置了这道防线），密钥走专门的凭证管理。</li></ul>
+<h2>对比：其他框架</h2>
+<p>“跨会话记住东西”这件事，各框架的支持程度差得很远：</p>
+<table><thead><tr><th>框架</th><th>记忆机制</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>用 <code>store</code>（长期记忆）配 checkpointer（会话内状态），按用户/命名空间存取</td><td>机制齐全，但存什么、何时取要自己写进图里</td></tr><tr><td><strong>CrewAI</strong></td><td>内建短期 / 长期 / 实体（entity）记忆分层，可一键开启</td><td>配置化程度高，团队跨任务自动记要点</td></tr><tr><td><strong>PydanticAI</strong></td><td>无内建记忆，只给消息历史</td><td>跨会话记忆需自接持久层或向量库</td></tr><tr><td><strong>Agno</strong></td><td>把记忆与知识（RAG）做成一等组件，内置会话记忆与用户记忆</td><td>开箱即用，适合快速搭“有记忆的助手”</td></tr><tr><td><strong>pi</strong></td><td>以 memory 扩展提供，主打类人遗忘、首次运行自动安装</td><td>轻量、透明，控制权在你手里</td></tr></tbody></table>
+<p>抛开包装，每个记忆系统都在回答同样三个问题——<strong>存什么、怎么取、怎么忘</strong>。差别只在于框架把这三步做成了内建组件，还是留给你自己拼装；以及“忘”这一步是被认真对待，还是干脆没做。</p>
+<h2>小结</h2>
+<ol><li><strong>上下文窗口不是记忆</strong>：它会清空、装不下、还被压缩。真正的记忆要存在<strong>持久层（persistent store）</strong>里，用时取回注入。</li><li>记忆分几类：<strong>短期记忆（short-term）</strong> 就是当前上下文；<strong>长期记忆（long-term）</strong> 跨会话保存，又分存事实的<strong>语义记忆（semantic memory）</strong> 和存事件的<strong>情景记忆（episodic memory）</strong>。</li><li>取回大规模记忆靠<strong>语义检索</strong>：用 <strong>embedding</strong> 把文本变向量、按距离找相关，这套“检索+生成”范式就是 <strong>RAG（检索增强生成）</strong>。</li><li><strong>遗忘和记住同样重要</strong>：<strong>类人遗忘（human-like forgetting）</strong> 通过<strong>巩固（consolidation）</strong> 与<strong>衰减（decay）</strong> 淘汰低价值记忆，pi 的 memory 扩展正是这么做的（active/dormant/forgotten 三档）。</li><li>pi 的 <strong>memory 扩展</strong>首次运行<strong>自动安装</strong>，把记忆存进项目本地文件、按分数衰减、经生命周期事件自动记取；大规模知识库再叠一层向量检索扩展即可。</li></ol>
+<p>有了工具、上下文、记忆，Agent 已经相当完整。但它的知识仍局限在“模型训练时见过的”——你的私有资料、内部文档它并不知道。下一章我们就解决这个问题：用 <strong>RAG</strong> 让 Agent 基于你自己的知识库回答。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch08-context-engineering.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 8 章 · 上下文工程</span></a><a class="pager-next" href="ch10-rag-knowledge.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 10 章 · RAG 与知识库</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

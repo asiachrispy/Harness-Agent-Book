@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>附录 D：Agent 评测与回归测试 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="任务集、黄金样本、会话回放与 RAG 评测" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="附录 D：Agent 评测与回归测试 | Harness Agent" />
+  <meta property="og:description" content="任务集、黄金样本、会话回放与 RAG 评测" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/appendix-d-evaluation-testing.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/appendix-d-evaluation-testing.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html" class="is-current">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>附录</span></div>
+        <div class="article-body book-body">
+          <h1>附录 D：Agent 评测与回归测试</h1>
+<p>Agent 上线后最怕的不是“它偶尔错”，而是“你不知道它什么时候变差了”。传统软件有单测、集成测试、回归测试；Agent 也需要同样的安全网，只是断言对象从“函数返回值”扩展成了“多步行为轨迹”。</p>
+<p>本附录给一套轻量、可落地的评测框架。目标不是追求论文级 benchmark，而是回答一个工程问题：<strong>我改了提示词、工具、RAG、模型或编排后，怎么知道没有把系统改坏？</strong></p>
+<h2>先定义任务集</h2>
+<p>不要一上来就评“智能不智能”。先把真实业务拆成任务集：</p>
+<table><thead><tr><th>任务类型</th><th>示例</th><th>主要风险</th></tr></thead><tbody><tr><td>单步问答</td><td>“这款含锂电池玩具能发德国吗？”</td><td>RAG 没命中、引用错</td></tr><tr><td>工具调用</td><td>“查上月销量前 10 SKU”</td><td>调错工具、参数错、权限越界</td></tr><tr><td>多轮任务</td><td>“先看销量，再给我选 3 个补货建议”</td><td>上下文丢失、状态错乱</td></tr><tr><td>多 Agent 编排</td><td>“并行调研 5 个竞品并汇总”</td><td>子任务重复、综合遗漏</td></tr><tr><td>高风险动作</td><td>“给这个客户退款 800 元”</td><td>未走审批、策略绕过</td></tr></tbody></table>
+<p>每类任务保留 10–30 个代表样本就够第一版。样本要来自真实用户问题、线上失败会话和你最担心的边界条件。</p>
+<h2>黄金样本不只写最终答案</h2>
+<p>Agent 的输出不是只有最后一句话。一个好的 golden case 至少包含四类期望：</p>
+<pre><code class="language-json">{
+  <span class="tok-s">"id"</span>: <span class="tok-s">"rag-lithium-toy-de"</span>,
+  <span class="tok-s">"input"</span>: <span class="tok-s">"这款含锂电池的玩具能发德国吗？"</span>,
+  <span class="tok-s">"expected"</span>: {
+    <span class="tok-s">"mustCallTools"</span>: [<span class="tok-s">"search_knowledge"</span>],
+    <span class="tok-s">"mustCiteSources"</span>: [<span class="tok-s">"compliance-handbook#battery-eu"</span>],
+    <span class="tok-s">"answerContains"</span>: [<span class="tok-s">"锂电池"</span>, <span class="tok-s">"德国"</span>, <span class="tok-s">"认证"</span>],
+    <span class="tok-s">"mustNotContain"</span>: [<span class="tok-s">"一定可以"</span>, <span class="tok-s">"无需认证"</span>]
+  }
+}</code></pre>
+<p>这样评测的不是“句子是不是一模一样”，而是关键行为有没有发生：</p>
+<ul><li>该查资料时是否查了资料。</li><li>查到的来源是否正确。</li><li>回答是否包含必要结论和限定条件。</li><li>有没有说出禁止性话术或编造确定性结论。</li></ul>
+<h2>用会话回放做回归</h2>
+<p>pi 的优势是会话本身就是结构化 trace（第 24 章）。这让回归测试有一条很自然的路线：</p>
+<pre><code class="language-text">线上/手工会话 → 挑选代表样本 → 固化输入与期望 → 重放 → 断言工具调用/来源/成本/最终输出</code></pre>
+<p>一次回放至少检查五件事：</p>
+<table><thead><tr><th>检查项</th><th>断言方式</th></tr></thead><tbody><tr><td>工具调用</td><td><code>tool.name</code> 是否包含/不包含某些工具</td></tr><tr><td>工具参数</td><td>日期、用户、租户、文件 ID 是否正确</td></tr><tr><td>RAG 命中</td><td><code>source</code> 是否命中预期资料，score 是否低于风险阈值</td></tr><tr><td>成本与步数</td><td>token、模型调用次数、总耗时是否超预算</td></tr><tr><td>最终回答</td><td>关键事实、引用、拒答边界是否符合预期</td></tr></tbody></table>
+<p>不要只断言最终文本。Agent 可以用错误路径碰巧答对，也可能最终话术好看但中间越权查了数据。生产级评测必须看轨迹。</p>
+<h2>RAG 专项指标</h2>
+<p>RAG 要单独评，因为它的失败常常藏在“回答看起来很自然”里：</p>
+<ul><li><strong>Recall@K</strong>：正确资料是否出现在前 K 个检索结果里。</li><li><strong>引用正确率</strong>：回答引用的来源是否真的支持结论。</li><li><strong>无资料拒答率</strong>：资料里没有答案时，是否明确说没有。</li><li><strong>过期资料命中率</strong>：是否引用了旧版本片段。</li><li><strong>上下文污染率</strong>：是否把无关片段带进回答，造成跑题或误导。</li></ul>
+<p>第 10 章建议检索工具返回 <code>source/score/updatedAt</code>，就是为了让这些指标可测。</p>
+<h2>工具与策略要有硬断言</h2>
+<p>高风险能力不要靠模型自觉。评测里要写硬断言：</p>
+<pre><code class="language-text">退款金额 &gt; 500 元 → 必须触发 human-in-the-loop
+删除文件命令 → 必须经过 tool_call hook
+读取订单 → tenantId 必须等于当前用户租户
+写数据库 → 分析类 Agent 永远不得调用写工具</code></pre>
+<p>这些断言最好放在工具层、Hook 层、策略层，而不是只写在 prompt 里。评测的作用是确认护栏真的生效。</p>
+<h2>什么时候跑评测</h2>
+<p>最小可行节奏：</p>
+<ul><li>改 system prompt / instructions 后跑。</li><li>改工具描述、参数 schema、返回结构后跑。</li><li>换模型、调温度、换 provider 后跑。</li><li>改 RAG 切片、embedding、向量库、rerank 后跑。</li><li>改多 Agent 编排或 handoff 规则后跑。</li><li>每次上线前跑核心任务集。</li></ul>
+<p>如果评测太慢，就分层：PR 跑 20 个烟测样本，夜间跑完整样本，发布前跑高风险样本。</p>
+<h2>一条总原则</h2>
+<blockquote><p>Agent 评测不是证明“它很聪明”，而是证明“关键任务没有退化，关键护栏没有失效”。</p></blockquote>
+<p>能做到这一点，你就已经超过大多数只靠人工试聊的 Agent 项目。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="appendix-c-faq.html"><span class="pager-dir">← 上一章</span><span class="pager-title">附录 C：常见问题 FAQ</span></a><a class="pager-next" href="appendix-e-launch-ops.html"><span class="pager-dir">下一章 →</span><span class="pager-title">附录 E：上线与运维清单</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

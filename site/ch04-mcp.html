@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 4 章 · MCP 协议详解 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="Model Context Protocol 与外部工具接入" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 4 章 · MCP 协议详解 | Harness Agent" />
+  <meta property="og:description" content="Model Context Protocol 与外部工具接入" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch04-mcp.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch04-mcp.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html" class="is-current"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 2 · 工具与扩展</span></div>
+        <div class="article-body book-body">
+          <h1>第 4 章 · MCP 协议详解</h1>
+<h2>每个系统都自己写一遍，太累了</h2>
+<p>上一章的卖家现在胃口大了：他想让 Agent 不光能查自家数据库，还能读 GitHub 上的选品清单、查物流单号、发 Slack 通知、操作谷歌表格……</p>
+<p>按第 3 章的办法，每接入一个系统，你都得重新写一遍工具封装——处理它的认证、它的接口格式、它的报错。接入十个系统就是十套重复劳动。更糟的是：你为 pi 辛辛苦苦写的这些工具，换个 Agent（比如 Claude、Cursor）又得从头再来一遍。</p>
+<p>这显然不合理。业界需要一个<strong>统一标准</strong>：工具提供方按标准把能力暴露出来，任何 Agent 按标准接入——一次编写，处处可用。这个标准，就是 <strong>MCP</strong>。</p>
+<h2>MCP 是什么：AI 工具的通用接口</h2>
+<p>MCP 全称 <strong>Model Context Protocol（模型上下文协议）</strong>，由 Anthropic 在 2024 年提出，如今正在成为 Agent 工具接入的事实标准。它的核心思想是<strong>把工具从 Agent 里解耦出去，变成独立的“服务”</strong>：</p>
+<ul><li><strong>MCP Server（服务端）</strong>：一个独立进程，对外暴露一组能力——工具、资源、提示模板。比如一个“GitHub MCP Server”会提供 <code>create_issue</code>、<code>list_prs</code> 等工具。</li><li><strong>MCP Client（客户端）</strong>：Agent 这一侧。它连接到若干 MCP Server，把这些 Server 暴露的工具，当成自己的工具来用。</li></ul>
+<p>一个恰当的类比是 <strong>USB</strong>：不管什么牌子的鼠标、键盘、U 盘，插上标准的 USB 口就能用，不用为每个设备重装驱动。MCP 就是“AI 工具的 USB 标准”——工具作者做一次 MCP Server，所有支持 MCP 的 Agent 都能即插即用。</p>
+<p>这带来两个直接的好处：</p>
+<ul><li>工具作者<strong>只实现一次</strong>，惠及所有 MCP 生态里的 Agent。</li><li>你的 Agent 想要新能力，往往<strong>不用改代码，连一个 MCP Server 就行</strong>。</li></ul>
+<h2>用 pi 实现：接入一个 MCP Server</h2>
+<p>pi 作为 MCP Client，接入一个 Server 通常只需在配置里声明它。比如接入 GitHub：</p>
+<pre><code class="language-json">{
+  <span class="tok-s">"mcpServers"</span>: {
+    <span class="tok-s">"github"</span>: {
+      <span class="tok-s">"command"</span>: <span class="tok-s">"npx"</span>,
+      <span class="tok-s">"args"</span>: [<span class="tok-s">"-y"</span>, <span class="tok-s">"@modelcontextprotocol/server-github"</span>],
+      <span class="tok-s">"env"</span>: { <span class="tok-s">"GITHUB_TOKEN"</span>: <span class="tok-s">"ghp_xxx"</span> }
+    }
+  }
+}</code></pre>
+<p>pi 启动时会：拉起这个 Server 进程 → 握手拿到它暴露的工具清单 → <strong>把这些工具自动注册进 Agent</strong>——效果和你用第 3 章的 <code>registerTool</code> 手写的一模一样。对模型来说完全无感，它只是发现“手上多了几个可用工具”。</p>
+<p>它和自定义工具的分工很清楚：</p>
+<ul><li><strong>自定义工具（第 3 章）</strong>：你业务独有的逻辑——内部 API、私有数据库。这些别人没有，得自己写。</li><li><strong>MCP 工具</strong>：通用的、别人已经实现好的能力——GitHub、文件系统、Slack、各种 SaaS。直接连。</li></ul>
+<p>实践中一个成熟的 Agent，往往就是“几个自定义工具 + 几个 MCP Server”的组合：自家业务自己写，通用能力靠 MCP 接。</p>
+<h2>MCP vs A2A vs RPC：工具、协作者、远程会话</h2>
+<p>讲到这里，很容易把几个“连接 Agent 世界”的词混在一起：MCP、A2A、RPC。它们都在解决“系统之间怎么连接”，但连接对象完全不同。</p>
+<table><thead><tr><th>机制</th><th>连接对象</th><th>核心问题</th><th>典型形态</th></tr></thead><tbody><tr><td><strong>MCP</strong></td><td>Agent 接外部工具 / 数据源</td><td>“我怎么复用别人写好的能力？”</td><td>GitHub、Slack、数据库、浏览器等 MCP Server</td></tr><tr><td><strong>A2A / Agent-to-Agent</strong></td><td>一个 Agent 把任务交给另一个 Agent</td><td>“两个独立 Agent 系统怎么协作？”</td><td>研究 Agent 委托法务 Agent 审条款</td></tr><tr><td><strong>RPC</strong></td><td>客户端远程驱动一个有状态 Agent 会话</td><td>“Web/App 怎么操作远端 Agent？”</td><td>浏览器通过 <code>sessionId</code> 继续一个 pi 会话</td></tr></tbody></table>
+<p>一句话区分：</p>
+<ul><li><strong>MCP 把外部能力变成工具</strong>：模型看到的是 <code>search_docs</code>、<code>create_issue</code> 这类可调用动作。</li><li><strong>A2A 把另一个 Agent 当协作者</strong>：你交给它一个目标，它用自己的上下文、工具和策略完成任务。</li><li><strong>RPC 把 Agent 变成可远程操作的服务</strong>：客户端不是让它“做一个工具动作”，而是在驱动一个有状态会话继续运行。</li></ul>
+<h2>什么时候把 Agent 当工具，什么时候当服务</h2>
+<p>企业级 Harness 里最容易做错的，是把一个完整 Agent 硬塞成普通工具，或者反过来，为一个简单工具部署一套 Agent 服务。可以按这张表判断：</p>
+<table><thead><tr><th>场景</th><th>更像工具</th><th>更像 Agent 服务</th></tr></thead><tbody><tr><td>输入输出</td><td>一次调用，输入清楚、输出结构固定</td><td>多轮、多步骤，中间会自己规划</td></tr><tr><td>状态</td><td>不需要长期会话状态</td><td>需要 <code>sessionId</code>、进度、断线恢复</td></tr><tr><td>自主性</td><td>只执行一个动作</td><td>会选择工具、反思、重试、交接</td></tr><tr><td>责任边界</td><td>调用方负责整体任务</td><td>被调用方负责完成一段子任务</td></tr><tr><td>观测</td><td>只看这次工具调用结果</td><td>要看完整 trace、成本、步骤和失败点</td></tr></tbody></table>
+<p>如果一个能力只是“查订单”“搜文档”“发消息”，把它做成 MCP 工具最合适。工具应该窄、可描述、可测试，最好一次调用就有明确结果。</p>
+<p>如果一个能力本身就是“做一轮法务审查”“完成一次竞品研究”“跑一个后台分析任务”，它就不再是普通工具，而是一个 <strong>Agent 服务</strong>。这时更稳的接口不是把它伪装成 <code>run_agent()</code> 大工具，而是给它独立会话、任务 ID、可观测 trace 和失败语义：调用方提交任务，被调用方在自己的 harness 里完成，再返回结构化结果。</p>
+<p>折中的做法也常见：<strong>用 MCP 暴露一个窄入口，背后由远端 Agent 服务执行</strong>。但要记住边界——MCP 只负责“让调用方能发起这个动作”，远端 Agent 的会话管理、权限、预算、评测和可观测性仍然要按第 23、24、25、26 章那套生产标准来做。</p>
+<p>关键原则是：</p>
+<blockquote><p><strong>简单、无状态、可一次完成的能力，当工具；复杂、有状态、需要自主完成子任务的能力，当 Agent 服务。</strong></p></blockquote>
+<h2>一个必须讲清的边界：MCP 管接入，不管安全</h2>
+<p>这一点新手常忽略，务必记牢：</p>
+<blockquote><p><strong>MCP 解决的是“接入标准”，不解决“安全”。</strong></p></blockquote>
+<p>连上一个 MCP Server，等于把它的全部能力交给了模型。如果这个 Server 能删文件、能发钱，那模型理论上就能触发这些操作。所以：</p>
+<ul><li><strong>只连你信任的 Server</strong>——第三方 MCP Server 的代码你未必审过，别随便连。</li><li><strong>权限和沙箱仍要自己把关</strong>——危险操作要有确认门（第 7 章），高风险场景要隔离执行（第 27 章）。</li><li><strong>凭据要管好</strong>——像上面 <code>GITHUB_TOKEN</code> 这样的密钥，别硬编、别泄露。</li></ul>
+<p>MCP 让接入变简单了，但“该不该让模型碰这个能力”的判断，永远是你的责任。</p>
+<h2>动手看看</h2>
+<p>去 MCP 的官方生态看看有哪些现成 Server（文件系统、GitHub、数据库、浏览器等）。挑一个和你业务相关的，读它的 README，看它暴露了哪些工具、需要哪些配置和凭据。你会发现，接入一个成熟能力，往往比自己从零写工具省事得多——这正是 MCP 的价值。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：什么都想连，结果工具泛滥。</strong></p>
+<ul><li>现象：接了七八个 Server，模型面对几十个工具反而选不准。</li><li>原因：忽视了“上下文经济学”（第 6 章）。</li><li>对策：只连当前任务真正需要的 Server。</li></ul>
+<p><strong>坑二：盲目信任第三方 Server。</strong></p>
+<ul><li>现象：连了个来路不明的 Server，它的工具能力超出预期。</li><li>原因：连接前没审查它能做什么。</li><li>对策：连之前审一眼它的能力，敏感操作放沙箱。</li></ul>
+<p><strong>坑三：凭据配置出错或泄露。</strong></p>
+<ul><li>现象：Server 起不来，或密钥被提交进代码库。</li><li>原因：密钥硬编、误入版本控制。</li><li>对策：用环境变量管密钥，别写进版本控制。</li></ul>
+<p><strong>坑四：把该自己写的也硬找 MCP。</strong></p>
+<ul><li>现象：为一个简单的内部接口满世界找 MCP Server。</li><li>原因：混淆了“业务独有”和“通用能力”。</li><li>对策：业务独有的逻辑，直接用 <code>registerTool</code> 写更快。</li></ul>
+<h2>对比：其他框架</h2>
+<p>MCP 是个跨框架的开放标准，主流框架都在快速支持：</p>
+<table><thead><tr><th>框架</th><th>怎么接入 MCP</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>通过 <code>langchain-mcp-adapters</code> 转成 LangChain 工具</td><td>借适配层接入</td></tr><tr><td><strong>CrewAI</strong></td><td>提供 MCP 适配，把工具挂到角色上</td><td>以角色为中心</td></tr><tr><td><strong>PydanticAI</strong></td><td>内建 MCP 客户端，工具纳入类型化体系</td><td>类型安全</td></tr><tr><td><strong>Agno</strong></td><td>内置 MCP 封装，声明即接入</td><td>开箱即用</td></tr><tr><td><strong>pi</strong></td><td>作为 MCP Client，配置声明后自动注册工具</td><td>与手写工具无异</td></tr></tbody></table>
+<p>值得注意：正因为 MCP 是<strong>开放标准</strong>，你写的一个 MCP Server 可以同时被这五家（以及 Claude Desktop、Cursor 等）复用——这正是标准化的意义，也是它区别于各家私有工具生态的地方。</p>
+<h2>小结</h2>
+<ol><li>MCP 是“AI 工具的 USB 标准”：工具作为独立 <strong>Server</strong> 暴露，Agent 作为 <strong>Client</strong> 接入，一次编写、处处可用。</li><li>pi 通过配置声明接入 MCP Server，其工具会<strong>自动注册</strong>进 Agent，和手写工具用起来没区别。</li><li><strong>自定义工具管“业务独有”，MCP 管“通用能力”</strong>，二者互补，成熟 Agent 常是两者的组合。</li><li>MCP、A2A、RPC 的边界不同：MCP 接工具，A2A 交子任务，RPC 远程驱动有状态会话。</li><li>简单、无状态、可一次完成的能力适合做工具；复杂、有状态、需要自主完成子任务的能力更适合做 Agent 服务。</li><li><strong>MCP 只管接入、不管安全</strong>：只连信任的 Server，权限、沙箱、凭据仍需你自己把关。</li></ol>
+<p>前两章讲的是“给 Agent 一个个动作能力”。下一章换个角度——不再关注 Agent 能调什么，而是关注它<strong>吐出来的东西长什么样</strong>：如何让输出变成程序能直接消费的结构化数据。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch03-function-calling.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 3 章 · 工具调用基础</span></a><a class="pager-next" href="ch05-structured-output.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 5 章 · 结构化输出</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

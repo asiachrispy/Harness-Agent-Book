@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 10 章 · RAG 与知识库 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="检索增强生成：让 Agent 基于你的私有资料回答" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 10 章 · RAG 与知识库 | Harness Agent" />
+  <meta property="og:description" content="检索增强生成：让 Agent 基于你的私有资料回答" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch10-rag-knowledge.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch10-rag-knowledge.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html" class="is-current"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 3 · 上下文与记忆</span></div>
+        <div class="article-body book-body">
+          <h1>第 10 章 · RAG 与知识库</h1>
+<h2>模型不知道你的私有资料</h2>
+<p>那个跨境卖家有一份厚厚的《选品与合规手册》——哪些品类进哪个国家要认证、哪些材质在欧盟受限、退货政策怎么写。他问 Agent：“这款含锂电池的玩具能发德国吗？”</p>
+<p>Agent 答得头头是道，却是<strong>编的</strong>——因为这份手册是他公司内部的资料，模型训练时根本没见过。模型只在“它训练时的公开知识”范围内博学，对你的私有文档、最新政策、内部 SOP 一无所知。而这些，恰恰是企业场景里最需要 Agent 掌握的。</p>
+<p>怎么让 Agent 基于<strong>你的资料</strong>回答，而不是凭记忆瞎编？答案是当前最主流的一套方法：<strong>RAG</strong>。</p>
+<h2>RAG 是什么：先检索，再回答</h2>
+<p>RAG 全称 <strong>Retrieval-Augmented Generation（检索增强生成）</strong>。名字听着唬人，思路特别朴素——<strong>回答之前，先去资料库里查一查</strong>：</p>
+<ol><li>用户提问。</li><li>系统从你的资料库里，<strong>检索</strong>出与问题最相关的几段内容。</li><li>把这几段内容连同问题一起交给模型。</li><li>模型<strong>基于检索到的资料</strong>生成回答。</li></ol>
+<p>这就像开卷考试：模型不靠“背下来的记忆”答题，而是先翻到相关那几页，照着页面内容作答。RAG 的最大价值就是<strong>大幅减少胡编乱造</strong>——让 Agent 的回答有据可依，而且这个“据”是你自己的、可更新的资料。</p>
+<h2>支撑 RAG 的几个概念</h2>
+<p>要让“检索”这一步真正好用，得理解几个关键术语。它们环环相扣：</p>
+<ul><li><strong>Embedding（文本向量）</strong>：把一段文字转换成一串数字（向量），这串数字能表示文字的<strong>语义</strong>。神奇之处在于——“椰奶鸡汤怎么做”和英文的 “chicken in coconut milk soup” 字面完全不同，但它们的向量会很接近，因为<strong>意思相近</strong>。</li><li><strong>Vector DB（向量数据库）</strong>：专门存储这些向量、并支持“找语义最接近的内容”的数据库。普通数据库搜的是关键词精确匹配，向量数据库搜的是“意思相近”。</li><li><strong>切片（Chunking）</strong>：文档往往很长，不能整篇塞给模型。先把它切成一小段一小段（chunk），每段单独生成 Embedding 存进向量库，检索时按段命中。</li><li><strong>混合检索（Hybrid Search）</strong>：结合<strong>关键词搜索</strong>（精确匹配术语、型号）和<strong>语义搜索</strong>（意思相近），命中率比单用一种更高。查“CE 认证”这种精确术语时关键词更准，查“能不能安全出口”这种模糊问法时语义更准。</li></ul>
+<p>把它们串起来，就是 RAG 的完整数据流：</p>
+<pre><code>建库阶段：  文档 → 切片 → 每片生成 Embedding → 存入 Vector DB
+检索阶段：  用户问题 → 生成 Embedding → 在 Vector DB 里找最相近的几片 → 交给模型回答</code></pre>
+<h2>用 pi 实现：知识库是“接进来”的能力</h2>
+<p>这里要点明 pi 的定位——<strong>pi 是一个 harness，它不内建知识库</strong>。这不是缺点，而是回到全书的主线：知识库是一种<strong>你在 harness 之上接入的能力</strong>，而 pi 给了你三种自然的接入方式。</p>
+<p><strong>方式一：把检索做成一个工具（第 3 章）。</strong> 最直接——你自己维护向量库，封装一个 <code>search_knowledge</code> 工具，Agent 需要时调用它：</p>
+<pre><code class="language-ts">pi.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"search_knowledge"</span>,
+  description: <span class="tok-s">"在公司《选品与合规手册》里检索相关内容。回答合规/选品问题前必须先调用它。"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      query: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"要检索的问题或关键词"</span> },
+      topK: { <span class="tok-k">type</span>: <span class="tok-s">"number"</span>, description: <span class="tok-s">"返回最相关的几段，默认 5"</span> },
+    },
+    required: [<span class="tok-s">"query"</span>],
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>({ query, topK = <span class="tok-n">5</span> }) {
+    <span class="tok-k">const</span> queryVec = <span class="tok-k">await</span> <span class="tok-f">embed</span>(query);              <span class="tok-c">// 问题转向量</span>
+    <span class="tok-k">const</span> hits = <span class="tok-k">await</span> vectorDb.<span class="tok-f">search</span>(queryVec, topK); <span class="tok-c">// 向量库检索最相近的片段</span>
+    <span class="tok-k">return</span> { chunks: hits.<span class="tok-f">map</span>((h) =&gt; ({ text: h.text, source: h.source })) };
+  },
+});</code></pre>
+<p>模型问“含锂电池玩具能发德国吗”时，会先调 <code>search_knowledge</code>，拿到手册里相关的几段（Observation，回顾第 2 章），再基于这些真实条款回答，并能标出来源。<strong>这就是把 RAG 变成了 ReAct 循环里的一次工具调用。</strong></p>
+<p><strong>方式二：接一个 RAG 类 MCP Server（第 4 章）。</strong> 如果已有现成的知识库服务（很多向量库/文档平台提供 MCP 接口），直接在配置里连上，它的检索工具就自动注册进 Agent，一行业务代码都不用写。</p>
+<p><strong>方式三：做成技能（第 6 章）。</strong> 把“如何用这个知识库、什么时候该查、怎么引用来源”打包成一个技能，让 Agent 按需加载这套检索工作流。</p>
+<p>三种方式共享同一个内核：<strong>Agent 本身不存知识，它只是在需要时‘去查’——检索这一步，是一次工具调用。</strong></p>
+<h2>pi 里的标准 RAG 配方</h2>
+<p>如果把这件事落成工程，pi 里最稳的一条路径不是“把知识库塞进 Agent”，而是把 RAG 拆成四个边界清楚的部件：</p>
+<pre><code class="language-text">资料入库层   文档/PDF/网页 → 清洗 → 切片 → embedding → 向量库/全文索引
+检索服务层   query → hybrid search → rerank → 返回带来源的片段
+pi 工具层    search_knowledge 工具 / MCP server / Skill 调用检索服务
+上下文层     把少量高质量片段注入本轮 context，让模型基于资料回答</code></pre>
+<p>这四层各司其职：</p>
+<table><thead><tr><th>层</th><th>负责什么</th><th>不负责什么</th></tr></thead><tbody><tr><td><strong>资料入库层</strong></td><td>文档解析、切片、生成向量、更新索引</td><td>不参与对话，不决定怎么回答</td></tr><tr><td><strong>检索服务层</strong></td><td>根据问题找最相关片段，返回 <code>text/source/score</code></td><td>不把整库塞给模型</td></tr><tr><td><strong>pi 工具层</strong></td><td>把检索包装成 Agent 可调用的能力</td><td>不持有长期知识本身</td></tr><tr><td><strong>上下文层</strong></td><td>只把本轮需要的片段放进模型窗口</td><td>不替代 memory，也不永久保存知识</td></tr></tbody></table>
+<p>一个实用的返回结构可以长这样：</p>
+<pre><code class="language-ts"><span class="tok-k">return</span> {
+  chunks: hits.<span class="tok-f">map</span>((hit) =&gt; ({
+    text: hit.text,
+    source: hit.source,      <span class="tok-c">// 文档名 / URL / 页码 / 段落 ID</span>
+    score: hit.score,
+    updatedAt: hit.updatedAt,
+  })),
+  query,
+};</code></pre>
+<p>这比只返回一段纯文本更可靠，因为后续章节要用到这些元数据：</p>
+<ul><li><strong>引用来源</strong>：回答里能标出“依据哪份手册哪一节”。</li><li><strong>评测回归</strong>：附录 D 会用 <code>source</code> 和 <code>score</code> 检查 RAG 是否命中了正确资料。</li><li><strong>可观测性</strong>：第 24 章可以按 <code>query/source/tool/sessionId</code> 追踪哪些知识被用过。</li><li><strong>知识更新</strong>：<code>updatedAt</code> 能帮助你发现 Agent 是否引用了过期片段。</li></ul>
+<p>也就是说，pi 的 RAG 落地重点不是把向量库选得多花哨，而是把“检索”包装成一个<strong>可审计、可测试、可观测</strong>的工具调用。</p>
+<h2>RAG、Context、Memory 的边界</h2>
+<p>RAG 最容易和上下文、记忆混在一起。可以按这个问题来分：</p>
+<table><thead><tr><th>概念</th><th>它回答的问题</th><th>在 RAG 链路里的位置</th></tr></thead><tbody><tr><td><strong>RAG / Knowledge</strong></td><td>“外部资料里有什么证据？”</td><td>通过工具或 MCP 临时检索出来</td></tr><tr><td><strong>Context</strong></td><td>“这一次模型调用实际看见什么？”</td><td>检索命中的少量片段被注入当前窗口</td></tr><tr><td><strong>Memory</strong></td><td>“下次还值得记住什么用户偏好/长期事实？”</td><td>可能决定检索哪个库，但不替代知识库</td></tr><tr><td><strong>State</strong></td><td>“本轮任务跑到哪一步？”</td><td>记录已经查过哪些 query、哪些来源已用过</td></tr></tbody></table>
+<p>一个常见误区是把“知识库命中的片段”写进长期 memory。这样会让 memory 变成噪声仓库：今天命中的某段政策，明天可能已经过期；某次任务的检索结果，也不一定值得跨会话保留。更好的做法是：</p>
+<ul><li>原始资料和向量索引放在 <strong>Storage</strong>。</li><li>可复用的用户偏好放进 <strong>Memory</strong>。</li><li>当前任务已查过什么放进 <strong>State</strong>。</li><li>本轮需要模型看的片段才放进 <strong>Context</strong>。</li></ul>
+<p>这也是附录 B 那张 Storage / Memory / State / Context 对比表的实际用法。</p>
+<h2>动手看看</h2>
+<p>挑一份你自己的文档（一份 PDF 手册、一批 Markdown 笔记都行），想清楚三件事：怎么把它切片、用什么生成 Embedding、存进哪个向量库。然后按“方式一”封装一个 <code>search_knowledge</code> 工具接进 pi。你会直观体会到：RAG 的“魔法”其实就是<strong>把一次向量检索的结果，塞进 Agent 的上下文</strong>——难点不在接入，而在“切片切得好不好、检索准不准”。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：切片粒度不当。</strong></p>
+<ul><li>现象：检索回来的片段要么太碎（缺上下文）、要么太大（塞爆上下文还不精准）。</li><li>原因：chunk 大小没调好，或按字数硬切、切断了语义。</li><li>对策：按语义单元（段落、小节）切，控制在几百 token，并让相邻片段有少量重叠。</li></ul>
+<p><strong>坑二：只用语义搜索，精确术语反而搜不准。</strong></p>
+<ul><li>现象：查“CE-EN71 认证”这种精确型号，语义检索给回一堆“相关但不对”的内容。</li><li>原因：纯语义搜索对专有名词、编号不敏感。</li><li>对策：用 <strong>hybrid search</strong>，关键词 + 语义结合。</li></ul>
+<p><strong>坑三：检索到的内容不加约束就让模型自由发挥。</strong></p>
+<ul><li>现象：模型把检索资料和自己的“记忆”混着答，又开始编。</li><li>原因：没在提示里明确“只依据检索内容回答”。</li><li>对策：指令里写清“仅基于检索到的资料回答，资料里没有就明说没有”，并要求标注来源。</li></ul>
+<p><strong>坑四：知识库不更新，答的是过期政策。</strong></p>
+<ul><li>现象：手册改了，Agent 还在按老条款回答。</li><li>原因：向量库建好后就没再同步。</li><li>对策：文档更新时重新切片、重建对应片段的向量；把“建库”做成可重跑的流程。</li></ul>
+<h2>对比：其他框架</h2>
+<p>知识库/RAG 是各框架成熟度差异很大的一块：</p>
+<table><thead><tr><th>框架</th><th>RAG/知识库支持</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>依托 LangChain 的丰富 retriever/向量库生态</td><td>组件最全，可深度定制</td></tr><tr><td><strong>CrewAI</strong></td><td>可给角色配知识源，也可接 LangChain 检索</td><td>以角色为中心挂知识</td></tr><tr><td><strong>PydanticAI</strong></td><td><strong>无内建知识库</strong>，检索需自己实现为工具/依赖</td><td>保持轻量，把 RAG 留给你拼</td></tr><tr><td><strong>Agno</strong></td><td><strong>一等能力</strong>：内置 Knowledge + 向量库 + Embedder</td><td>开箱即用，配置即得 RAG</td></tr><tr><td><strong>pi</strong></td><td>不内建，作为工具/MCP/技能<strong>接入</strong></td><td>harness 视角，检索即一次工具调用</td></tr></tbody></table>
+<p>分野很清楚：Agno 这类应用框架把 RAG 做成了内置组件，搭起来最快；pi 这类 harness 则把它当作“接入的能力”，更灵活、也更贴合“用哪个向量库、怎么切片都由你定”的真实工程需求。底层方法都是同一套 <strong>RAG：检索增强生成</strong>。</p>
+<h2>小结</h2>
+<ol><li>模型不知道你的私有资料，<strong>RAG（检索增强生成）</strong> 让 Agent“先查资料再回答”，大幅减少胡编。</li><li>支撑 RAG 的关键概念：<strong>Embedding（语义向量）、Vector DB（向量库）、切片、Hybrid Search（混合检索）</strong>，串成“建库 + 检索”两个阶段。</li><li>pi 不内建知识库，而是把它作为<strong>工具 / MCP Server / 技能</strong>接入——检索本质上是 ReAct 循环里的一次工具调用。</li><li>pi 的标准 RAG 配方是：资料入库层、检索服务层、pi 工具层、上下文层四层分开；检索返回要带 <code>source/score/updatedAt</code>，方便引用、评测与观测。</li><li>RAG 不是 Memory：知识放在 Storage，需要时检索成 Context；长期偏好才进 Memory，任务进度属于 State。</li><li>实战要点：<strong>切片按语义、检索用混合、回答只依据检索内容并标来源、知识库要能更新</strong>。</li></ol>
+<p>下一章回到会话本身——多轮对话是怎么组织和持久化的。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch09-memory.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 9 章 · 记忆架构</span></a><a class="pager-next" href="ch11-multi-turn.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 11 章 · 多轮对话设计</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 3 章 · 工具调用基础 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="Function Calling 与 pi 的 registerTool" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 3 章 · 工具调用基础 | Harness Agent" />
+  <meta property="og:description" content="Function Calling 与 pi 的 registerTool" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch03-function-calling.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch03-function-calling.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html" class="is-current"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 2 · 工具与扩展</span></div>
+        <div class="article-body book-body">
+          <h1>第 3 章 · 工具调用基础</h1>
+<h2>从“会写 SQL”到“能查数据”</h2>
+<p>那个卖家又来了。这次他问 Agent：“上个月哪个 SKU 卖得最好？”</p>
+<p>如果 Agent 只有一个大模型，它会很诚实地卡住：它能<strong>写出</strong>一句查询销量的 SQL，却没法真的去数据库里<strong>跑</strong>这句 SQL；它知道该查什么，却够不到数据。它像一个知识渊博却被绑住手脚的分析师。</p>
+<p>要让它真的答上来，就得给它松绑——给它一座通往数据库的桥，让它能“请求执行这句查询、再拿回结果”。这座桥，就是<strong>工具调用（Function Calling）</strong>，也叫函数调用。它是 Agent 能“动手”的技术基础。</p>
+<h2>工具调用的三步：描述、请求、执行</h2>
+<p>工具调用听起来玄，其实就三步，而且有个关键前提要先说清楚：</p>
+<blockquote><p><strong>模型自己不执行任何代码。</strong> 它只负责“生成一个调用请求”，真正的执行由你的程序完成。</p></blockquote>
+<p>这个边界至关重要——因为它意味着安全、权限、错误处理全都握在你手里（这也是第 27 章能做隔离的根基）。理解了这点，三步就顺理成章：</p>
+<ol><li><strong>描述</strong>：你用结构化的方式告诉模型“你有哪些工具可用”——每个工具的名字、用途说明、参数格式。</li><li><strong>请求</strong>：模型在推理时若判断需要某个工具，就输出一个<strong>调用请求</strong>——工具名 + 参数（通常是 JSON）。注意它只是“提出请求”，不是执行。</li><li><strong>执行与回填</strong>：你的程序（或运行时）接过请求，真正执行对应函数，把结果作为消息喂回给模型。</li></ol>
+<p>回顾第 2 章的 ReAct 循环：第 2 步就是 Action，第 3 步的结果回填就是 Observation。工具调用，正是 ReAct 里“做”和“看”这两拍的具体实现。</p>
+<h2>用 pi 实现：registerTool</h2>
+<p>在 pi 里，定义一个工具就是调用 <code>registerTool</code>。给那个卖家做一个查销量的工具：</p>
+<pre><code class="language-ts">pi.<span class="tok-f">registerTool</span>({
+  name: <span class="tok-s">"query_sales"</span>,
+  description: <span class="tok-s">"查询指定时间段内各 SKU 的销量，返回按销量降序的结果"</span>,
+  parameters: {
+    <span class="tok-k">type</span>: <span class="tok-s">"object"</span>,
+    properties: {
+      start: { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"开始日期，如 2026-06-01"</span> },
+      end:   { <span class="tok-k">type</span>: <span class="tok-s">"string"</span>, description: <span class="tok-s">"结束日期，如 2026-06-30"</span> },
+      limit: { <span class="tok-k">type</span>: <span class="tok-s">"number"</span>, description: <span class="tok-s">"返回前几名，默认 10"</span> },
+    },
+    required: [<span class="tok-s">"start"</span>, <span class="tok-s">"end"</span>],
+  },
+  <span class="tok-k">async</span> <span class="tok-f">execute</span>({ start, end, limit = <span class="tok-n">10</span> }) {
+    <span class="tok-k">const</span> rows = <span class="tok-k">await</span> db.<span class="tok-f">readonly</span>(
+      <span class="tok-s">`SELECT sku, SUM(qty) AS sold FROM orders
+       WHERE date BETWEEN $1 AND $2
+       GROUP BY sku ORDER BY sold DESC LIMIT $3`</span>,
+      [start, end, limit],
+    );
+    <span class="tok-k">return</span> { rows };
+  },
+});</code></pre>
+<p>三个部分对应三步：</p>
+<ul><li><code>name</code>、<code>description</code>、<code>parameters</code> 是<strong>描述</strong>——它们会被转成模型能理解的 schema（结构化的能力说明）。</li><li>模型输出调用请求后，运行时自动匹配到这个工具（<strong>请求</strong>）。</li><li><code>execute()</code> 是<strong>执行</strong>——它的返回值会被序列化，作为 Observation 回填进对话。</li></ul>
+<p>注意一个细节：查询走的是 <code>db.readonly</code>（只读副本）。这不是随手写的——<strong>工具的能力边界，你在定义时就该锁死</strong>。给分析类工具只读权限，能从根上杜绝“模型一时糊涂改了生产数据”的风险。</p>
+<h2>工具描述，就是写给模型的说明书</h2>
+<p>这一节要单独强调，因为它是新手最容易忽略、却最影响效果的地方：</p>
+<blockquote><p><strong>工具的 <code>description</code> 和参数说明，本身就是提示工程（Prompt Engineering）的一部分。</strong></p></blockquote>
+<p>模型完全靠这些文字来判断“什么时候该用这个工具、该传什么参数”。描述含糊，模型就会用错、传错、或该用时不用。几条实践经验：</p>
+<ul><li><strong>说清用途和时机</strong>：“查询销量”不如“查询指定时间段内各 SKU 的销量”——后者让模型知道什么问题该找它。</li><li><strong>参数写明格式和示例</strong>：“开始日期，如 2026-06-01”比光写“开始日期”可靠得多，模型照着例子传，不容易格式出错。</li><li><strong>在描述里暗示安全属性</strong>：“在只读副本上执行”这类话，既是给人看的，也在告诉模型“这个操作安全、可放心用”。</li><li><strong>别贪多</strong>：一个工具只干一件清楚的事。把“查询+修改+导出”塞进一个工具，模型反而分不清何时用。</li></ul>
+<p>一句话：<strong>你把工具描述写得多清楚，模型就把工具用得多准。</strong></p>
+<h2>Agent 级提示词：description、instructions、context</h2>
+<p>工具有自己的 <code>description</code>，Agent 也需要自己的说明。新手常把所有提示词都塞进一个大 system prompt：角色定位、行为规则、用户资料、当前任务、临时约束混在一起。短期能跑，长期会变得难维护，也容易把“本轮才有效”的信息误写成“永久规则”。</p>
+<p>更稳的写法，是把 Agent 级提示词拆成三层：</p>
+<table><thead><tr><th>层</th><th>回答的问题</th><th>应该写什么</th><th>不该写什么</th></tr></thead><tbody><tr><td><strong>description（角色描述）</strong></td><td>“你是谁，负责什么？”</td><td>Agent 的身份、领域、能力边界，例如“你是面向外贸卖家的经营分析 Agent”</td><td>具体用户数据、临时任务、今天的筛选条件</td></tr><tr><td><strong>instructions（行为指令）</strong></td><td>“你做事时必须遵守什么规则？”</td><td>输出格式、工具使用原则、安全边界、失败时如何处理</td><td>会频繁变化的上下文事实</td></tr><tr><td><strong>runtime context（运行时上下文）</strong></td><td>“这一次任务有哪些已知事实？”</td><td>当前用户、会话状态、文件、订单、检索结果、临时偏好</td><td>长期角色设定和通用行为规则</td></tr></tbody></table>
+<p>例如同一个销量分析 Agent，可以这样拆（下面是提示词配置伪代码，不是 pi 的固定 API）：</p>
+<pre><code class="language-ts"><span class="tok-k">const</span> agentPrompt = {
+  description: <span class="tok-s">"面向跨境电商卖家的经营分析 Agent，擅长解释销量、库存与广告数据。"</span>,
+  instructions: [
+    <span class="tok-s">"回答经营问题前，优先使用只读数据工具查询真实数据。"</span>,
+    <span class="tok-s">"涉及金额、销量、日期时，必须说明数据口径。"</span>,
+    <span class="tok-s">"如果工具返回错误，不要编造结果，说明失败原因并给出下一步建议。"</span>,
+  ],
+};
+
+<span class="tok-k">const</span> runtimeContext = {
+  userId: <span class="tok-s">"seller_123"</span>,
+  shopId: <span class="tok-s">"shop_456"</span>,
+  timezone: <span class="tok-s">"Asia/Shanghai"</span>,
+  currentQuestion: <span class="tok-s">"上个月哪个 SKU 卖得最好？"</span>,
+};</code></pre>
+<p>在 pi 里，不一定有一个固定字段叫 <code>description</code> 或 <code>instructions</code>；它们可能来自系统提示词、Agent 配置、Skill 文档或扩展注入。重要的不是字段名，而是<strong>职责分层</strong>：</p>
+<ul><li><strong>角色描述要稳定</strong>：它定义 Agent 的身份和边界，改动应该少。</li><li><strong>行为指令要可审查</strong>：它定义规则，适合版本化、复用和测试。</li><li><strong>运行时上下文要短命</strong>：它只服务当前调用，用完就该随会话流转或被压缩，而不是写回永久提示词。</li></ul>
+<p>这三层分清后，后面的工具选择也会更稳：角色描述告诉模型“我大概负责哪类事”，行为指令告诉模型“遇到数据问题要查工具”，运行时上下文告诉模型“这次该查哪个店、哪个时间段”。</p>
+<h2>动手看看</h2>
+<p>在 pi 里，工具能力主要通过扩展（第 7 章）来注册。可以先读 <code>packages/coding-agent/docs/extensions.md</code> 里关于 <code>registerTool</code> 的部分，看它支持哪些字段；再翻 pi 内置的工具（如文件读写、shell 执行）是怎么描述自己的——它们的 <code>description</code> 写法，是很好的模仿范本。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：描述太笼统，模型乱用。</strong></p>
+<ul><li>现象：模型在不该用时调用、或传错参数。</li><li>原因：<code>description</code> 和参数说明不够具体。</li><li>对策：把用途、时机、参数格式都写清楚，并给示例。</li></ul>
+<p><strong>坑二：工具执行报错没兜住。</strong></p>
+<ul><li>现象：工具内部抛异常，整个循环崩了。</li><li>原因：<code>execute</code> 没做异常处理。</li><li>对策：捕获异常，返回结构化错误（<code>{ error: "..." }</code>），让模型知道失败了、可重试或换路。</li></ul>
+<p><strong>坑三：返回结果太大，撑爆上下文。</strong></p>
+<ul><li>现象：一次查询返回上万行，全塞回对话。</li><li>原因：工具没做分页/截断就回填。</li><li>对策：在工具里就限制返回量（如例子里的 <code>limit</code>），只回填必要部分。</li></ul>
+<p><strong>坑四：权限给太宽。</strong></p>
+<ul><li>现象：本该只读的工具能写、能删。</li><li>原因：定义工具时没锁死能力边界。</li><li>对策：用最小权限（只读连接、受限目录），别指望模型自觉。</li></ul>
+<h2>对比：其他框架</h2>
+<p>各家定义工具的方式不同，但都是这套“描述—请求—执行”：</p>
+<table><thead><tr><th>框架</th><th>怎么定义工具</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>沿用 LangChain，用 <code>@tool</code> 装饰器，docstring 即描述</td><td>生态成熟，工具可复用</td></tr><tr><td><strong>CrewAI</strong></td><td>工具挂在角色上，声明该角色能用哪些；兼容 LangChain 工具</td><td>以角色为中心</td></tr><tr><td><strong>PydanticAI</strong></td><td>参数用 Python 类型标注，<strong>从类型自动推导 schema</strong></td><td>省去手写 schema，带类型校验</td></tr><tr><td><strong>Agno</strong></td><td>内置大量现成工具，自定义则从函数签名自动生成 schema</td><td>开箱即用</td></tr><tr><td><strong>pi</strong></td><td>用 <code>registerTool</code> 手写名字、描述、参数</td><td>最直接、最透明</td></tr></tbody></table>
+<p>差异主要在“schema 是你手写还是框架推导”，底层机制完全一致。理解了本质，换任何框架你都知道该填什么。</p>
+<h2>小结</h2>
+<ol><li>工具调用（Function Calling）是 Agent 能“动手”的基础：模型<strong>生成调用请求</strong>，你的程序<strong>执行</strong>——模型自己从不执行代码。</li><li>它正是 ReAct 里 <strong>Action + Observation</strong> 的实现：请求对应“做”，结果回填对应“看”。</li><li>pi 用 <code>registerTool</code> 定义工具的名字、描述、参数、执行逻辑。</li><li><strong>工具描述就是提示工程</strong>——写得越清楚，模型用得越准。</li><li>Agent 级提示词要分清 <code>description</code>、<code>instructions</code> 和运行时上下文，别把临时事实写成永久规则。</li><li>用<strong>最小权限</strong>锁死工具的能力边界，从根上杜绝误操作。</li></ol>
+<p>下一章，我们看怎么<strong>批量接入别人已经写好的工具</strong>，而不必每个都自己实现——这就是 MCP 协议。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch02-react-loop.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 2 章 · ReAct 循环</span></a><a class="pager-next" href="ch04-mcp.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 4 章 · MCP 协议详解</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

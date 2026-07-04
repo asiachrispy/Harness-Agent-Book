@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 8 章 · 上下文工程 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="Compaction：pi 如何压缩会话、保留关键信息" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 8 章 · 上下文工程 | Harness Agent" />
+  <meta property="og:description" content="Compaction：pi 如何压缩会话、保留关键信息" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch08-context-engineering.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch08-context-engineering.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html" class="is-current"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 3 · 上下文与记忆</span></div>
+        <div class="article-body book-body">
+          <h1>第 8 章 · 上下文工程</h1>
+<h2>一场跨了三个时区的排查</h2>
+<p>那个做跨境电商的卖家，这次遇到的是个磨人的活儿：欧洲站有一批订单在清关环节卡住了，货代、海外仓、平台客服各执一词。他把这摊子事丢给了 Agent，让它顺着聊天记录、物流单号、平台工单一路查下去，理清到底卡在哪。</p>
+<p>Agent 干得很卖力。它先读了三十几封往来邮件，又调物流接口拉了十几个包裹的轨迹，再翻平台工单系统调出争议详情——每一步的原始返回都老老实实塞回了对话里。查到第四十多轮的时候，问题来了：Agent 忽然开始“忘事”。它把最开头卖家交代的“只查德国仓那一批”抛到了脑后，跑去分析法国仓的订单；你提醒它一句，它又绕回来，可没过几轮，那份最关键的清关税则说明——明明二十轮之前它自己查到过——它却像从没见过一样，又去查了一遍。</p>
+<p>它不是变笨了，是<strong>装不下了</strong>。几十轮对话、十几份原始物流报文、上千行工单详情，早就把模型的上下文塞得满满当当。有用的没用的挤在一起，真正关键的那几条线索反而被淹没了。这一章要解决的，正是这个问题：一个 Agent 跑长任务时，怎么在有限的空间里，始终“记得住重点”。这门手艺，叫<strong>上下文工程（Context Engineering）</strong>。</p>
+<h2>上下文窗口：一块会用完的白板</h2>
+<p>先说清楚那块“装不下”的空间到底是什么。模型每次生成回复，都要把当前对话的全部内容一次性读进去——系统提示、历史消息、工具返回，无一例外。这块能一次读进去的最大容量，就是<strong>上下文窗口（context window）</strong>，以 <strong>token（词元）</strong> 为单位计量。</p>
+<p>哪怕今天的模型窗口动辄十几万、几十万 token，它也终究是<strong>有限</strong>的。而一个 Agent 在长任务里做的事，恰恰是<strong>不断往里塞东西</strong>：</p>
+<ul><li>系统提示、工具说明——开局就占一块，而且每轮都在。</li><li>几十轮的对话历史——用户问一句、模型答一段、工具回一堆，越滚越长。</li><li>每次工具调用的<strong>完整原始返回</strong>——一次物流查询几百行 JSON，全塞进去。</li></ul>
+<p>于是白板越写越满，最终撞上两堵墙：</p>
+<ol><li><strong>溢出（overflow）</strong>：内容超过窗口上限，塞不进去。轻则运行时报错中断，重则悄悄丢掉最早的消息——而任务目标往往就写在最开头。</li><li><strong>又贵、又慢、又笨</strong>：就算还没溢出，窗口里的 token 越多，每次调用付的钱越多、等的时间越长；更麻烦的是模型的<strong>注意力会被稀释</strong>。</li></ol>
+<p>第三点尤其值得单拎出来讲，它有个专门的名字。</p>
+<h2>“迷失在中间”：为什么塞得下不等于用得好</h2>
+<p>研究者发现了一个反直觉的现象：当你把大量信息塞进上下文窗口，模型对<strong>开头</strong>和<strong>结尾</strong>的内容记得清楚，唯独对<strong>正中间</strong>那一大段最容易忽略、答错、漏掉。这个现象被称为<strong>“迷失在中间”（lost in the middle）</strong>。</p>
+<p>打个比方：这就像你让人读一份五十页的报告再回答问题，他大概率记得第一页的结论和最后一页的建议，中间第二十几页那个关键数据，很可能就滑过去了。模型也一样——<strong>把信息塞进窗口，不等于模型真的用得上它。</strong></p>
+<p>回到开头那个场景：Agent 之所以把二十轮前查到的清关税则又查了一遍，不是因为那条信息不在上下文里，而是因为它被埋在了几十轮对话的“正中间”，被前后大量的物流报文淹没了。窗口没满，但那条关键信息事实上已经“迷失”了。</p>
+<p>这就带出了上下文工程的核心判断：<strong>长上下文不是免费的</strong>。你往窗口里多塞一行没用的工具输出，付出的不只是那几个 token 的钱，还稀释了真正重要信息的存在感。所以我们要<strong>主动管理上下文</strong>——明确地决定：什么留、什么压、什么扔。</p>
+<h2>压缩，而不是截断</h2>
+<p>管理上下文最粗暴的做法叫<strong>截断（truncation）</strong>：窗口快满了，就直接从最早的消息开始砍，砍到装得下为止。</p>
+<p>截断的问题显而易见——<strong>最早的消息往往最重要</strong>。开头那位卖家交代的“只查德国仓那一批”，恰恰是最先进对话、最先被砍掉的。于是 Agent 跑着跑着就忘了初衷，跑去分析法国仓。截断省事，但它是“按时间”删，而不是“按价值”删，砍掉的常常正是你最需要留的。</p>
+<p>更聪明的做法是<strong>压缩（compaction）</strong>：当上下文接近上限时，不是硬砍，而是把一段较早的对话<strong>总结（summarize）</strong>成一段简短的摘要，再用这段摘要替换掉原始的长内容。几百行物流报文，压成一句“德国仓 12 个包裹已到保税区，其中 3 个因税则归类争议被扣”——信息的<strong>要点</strong>留下了，占的 token 却少了一个数量级。</p>
+<p>好的压缩，守住三条原则：</p>
+<ul><li><strong>保留高价值信息</strong>：任务目标、关键决策、已确认的事实。这些是后续每一步都要依赖的，一条都不能丢。</li><li><strong>压缩低价值信息</strong>：冗长的工具原始输出、已经完成的中间步骤。这些占地方最多、复用价值最低，是压缩的首要对象。</li><li><strong>摘要必须“可继续”(resumable)</strong>：压缩之后，Agent 读着这段摘要还能无缝接着往下干，不能因为丢了某条线索而卡壳或重复劳动。</li></ul>
+<p>一句话：<strong>截断是按位置删，压缩是按价值删</strong>。好的压缩，让 Agent“记得住重点、忘得掉细节”——这恰恰是人类处理长期工作时的方式。</p>
+<h2>上下文里到底装了什么</h2>
+<p>在动手压缩之前，得先看清楚：一个 Agent 的上下文，远不只是“对话历史”这一样。它通常由这几块拼成：</p>
+<ul><li><strong>系统提示(system prompt)</strong>：角色设定、行为规则、可用工具的说明。它决定了 Agent“是谁、能干什么、守什么规矩”(第 12 章细讲)。</li><li><strong>对话历史(conversation history)</strong>：用户消息 + 模型回复 + 工具结果，一轮一轮累积。这是长任务里增长最快的部分。</li><li><strong>动态注入(dynamic injection)</strong>：当前时间、当前加载的技能(Skills，第 6 章)、检索(RAG)回来的知识片段——这些是运行时临时拼进去的。</li><li><strong>记忆(memory)</strong>：跨会话保留的长期信息(下一章的主题)。</li></ul>
+<p>上下文工程，本质上就是<strong>精心编排这几块内容</strong>，在有限的窗口里塞进“当下最有用的组合”。压缩，只是这门手艺里最关键的一招——因为对话历史增长最快，也最先撑爆窗口。</p>
+<p>想直观看到这几块各占多少，pi 的界面(pi-app)顶栏就实时显示着<strong>上下文占用</strong>、当前<strong>花费</strong>、以及是否触发了<strong>压缩</strong>——这块白板还剩多少空、烧了多少钱，一眼可见。</p>
+<h2>用 pi 实现：Compaction</h2>
+<p>pi 内置了一套 <strong>Compaction</strong> 机制。当对话增长到接近窗口阈值时，它会自动把较早的部分总结压缩，为新内容腾出空间——这是开箱即用的默认行为，你什么都不配也能享受到。</p>
+<p>但真正体现 pi 设计取向的，是<strong>压缩策略本身可以被扩展定制</strong>。回顾第 7 章讲的扩展(Extensions)机制：扩展是一个 TS 模块，能订阅 Agent 的生命周期事件。压缩前的那一刻，就有一个专门的事件——<code>beforeCompact</code>。订阅它，你就能用自己的逻辑决定“这次压缩，留什么、丢什么”:</p>
+<pre><code class="language-ts"><span class="tok-k">export</span> <span class="tok-k">default</span> <span class="tok-k">function</span> <span class="tok-f">customCompaction</span>(pi) {
+  pi.<span class="tok-f">on</span>(<span class="tok-s">"beforeCompact"</span>, <span class="tok-k">async</span> (messages, ctx) =&gt; {
+    <span class="tok-c">// 用你自己的方式总结旧消息（概念示意）</span>
+    <span class="tok-k">const</span> summary = <span class="tok-k">await</span> ctx.<span class="tok-f">summarize</span>(messages, {
+      keep: [<span class="tok-s">"任务目标"</span>, <span class="tok-s">"关键决策"</span>, <span class="tok-s">"已确认的事实"</span>],
+      drop: [<span class="tok-s">"冗长的工具输出"</span>, <span class="tok-s">"已完成的中间步骤"</span>],
+    });
+    <span class="tok-k">return</span> { replaceWith: summary };
+  });
+}</code></pre>
+<p>这套设计的价值在于：pi 既给了你一个合理的默认压缩，又把方向盘留在你手里。不同场景要留的东西天差地别——</p>
+<pre><code class="language-ts"><span class="tok-c">// 不同 Agent，压缩时想守住的"高价值信息"不一样（概念示意）</span>
+<span class="tok-k">const</span> KEEP_PROFILES = {
+  logistics: [<span class="tok-s">"涉及的仓库/单号"</span>, <span class="tok-s">"已确认的清关状态"</span>, <span class="tok-s">"待跟进的争议"</span>],
+  coding:    [<span class="tok-s">"改过哪些文件"</span>, <span class="tok-s">"已通过的测试"</span>, <span class="tok-s">"未解决的报错"</span>],
+  research:  [<span class="tok-s">"已验证的关键结论"</span>, <span class="tok-s">"数据来源"</span>, <span class="tok-s">"尚存的疑问"</span>],
+};</code></pre>
+<p>一个查物流的 Agent 想牢牢记住“哪些单号、卡在哪一步”；一个写代码的 Agent 想记住“改过哪些文件、哪些测试还红着”；一个做调研的 Agent 想记住“已经验证过的结论和它的出处”。同一套 <code>beforeCompact</code> 钩子，套不同的 <code>keep</code> 清单，就成了不同任务的“专属记忆术”。</p>
+<p>在 pi 里，压缩不是事后打的补丁，而是 harness(运行时框架)的<strong>一等公民</strong>——它有自己的文档、自己的生命周期事件、自己的可扩展入口。</p>
+<h2>动手看看</h2>
+<p>想把上面这套机制从“概念”落到“眼见为实”，可以顺着 pi 自带的东西走一遍：</p>
+<p>先找到 pi 文档里的 <code>compaction.md</code>，读一读它默认是怎么判断“该压缩了”、默认保留和丢弃的又是哪些内容。对照上一节的代码，看看默认策略和你能定制的部分，边界划在哪里。</p>
+<p>再去翻会话目录 <code>~/.pi/agent/sessions/</code>——pi 会把每次会话结构化地存在这里。挑一个跑过长任务的会话，观察压缩前后消息是怎么变的：哪几条被合并成了摘要、摘要里留下了什么。</p>
+<p>最后，如果手边有 pi-app，盯着顶栏那个上下文占用的数字，跑一个会触发压缩的长任务，亲眼看它在压缩发生的那一刻“唰”地降下来——那一下，就是这一章讲的全部内容在真实发生。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：摘要把关键线索也压没了。</strong></p>
+<ul><li>现象：压缩之后 Agent 突然“失忆”，重复去查早已查过的信息，或忘了任务的某个约束。</li><li>原因：摘要策略太激进，把本该保留的高价值信息(任务目标、已确认的事实)一并当细节丢了。</li><li>对策：明确列出 <code>keep</code> 清单(目标、关键决策、待办)，让压缩“按价值删”，而不是笼统地缩短。</li></ul>
+<p><strong>坑二：该压缩时没压，直接撞窗口溢出。</strong></p>
+<ul><li>现象：长任务跑到一半突然报错中断，或模型回复明显开始丢失早期上下文。</li><li>原因：压缩阈值设得太贴近窗口上限，一次超长的工具返回就把剩余空间一口吃满，来不及压缩。</li><li>对策：把触发阈值留出余量(如窗口的 70%~80% 就开始压)，别等满了才动手。</li></ul>
+<p><strong>坑三：工具原始输出不做处理就回填。</strong></p>
+<ul><li>现象：上下文膨胀得异常快，压缩频繁触发，费用居高不下。</li><li>原因：每次工具调用把上千行 JSON、整页 HTML 原样塞回对话，压缩其实是在为“本不该进来的垃圾”买单。</li><li>对策：在工具那一层就先截断/摘要(呼应第 3 章)，只回填必要字段，从源头减少要压缩的量。</li></ul>
+<p><strong>坑四：关键信息埋在中间被模型忽略。</strong></p>
+<ul><li>现象：某条信息明明在上下文里，模型却像没看见，答非所问。</li><li>原因：“迷失在中间”——它被埋在几十轮对话的正中段，前后都是大段低价值内容。</li><li>对策：把最关键的约束和事实，通过压缩后的摘要“提”到靠前或靠后的位置，别让它长期滞留在中间地带。</li></ul>
+<h2>对比：其他框架怎么管上下文</h2>
+<p>“窗口会满”是每个框架都躲不掉的问题，但各家把主动权交给你的多少不同：</p>
+<table><thead><tr><th>框架</th><th>上下文怎么管</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>上下文即图里流动的 <strong>state</strong>，压不压、怎么压全靠你在节点里写逻辑；配 checkpointer 持久化状态，长历史多靠自定义的裁剪/摘要节点</td><td>最灵活，也最需要自己动手</td></tr><tr><td><strong>CrewAI</strong></td><td>默认帮你管每个任务的上下文，可开启 memory 让任务间共享要点；压缩偏封装</td><td>省心，但可调的旋钮少</td></tr><tr><td><strong>PydanticAI</strong></td><td>把对话建模成<strong>消息历史(message history)</strong>，用 <code>history_processors</code> 在每轮请求前处理消息(截断/摘要)</td><td>接口清晰，压缩策略需自己实现</td></tr><tr><td><strong>Agno</strong></td><td>把上下文 / 会话摘要 / 知识做成显式组件，可配置自动生成会话摘要、注入哪些历史</td><td>偏“配置即用”</td></tr><tr><td><strong>pi</strong></td><td>内置 <strong>Compaction</strong>，接近上限时把旧对话总结成摘要，保留高价值信息；并可通过 <code>beforeCompact</code> 扩展<strong>自定义压缩策略</strong></td><td>默认合理，又留足定制入口</td></tr></tbody></table>
+<p>不管哪个框架，核心矛盾完全一样：<strong>窗口有限，信息无限</strong>。差别只在于——压缩这件事，是框架替你默默做了(你插不上手)，还是留个接口让你自己定夺。上下文工程，就是在这场“留什么、扔什么”的取舍里，把有限的窗口用出最大价值。</p>
+<h2>小结</h2>
+<ol><li><strong>上下文窗口(context window)</strong> 是有限的，一个 Agent 在长任务里不断累积历史，迟早会<strong>溢出</strong>，或即使没溢出也会变贵、变慢、变笨。</li><li>长上下文有个隐形代价——<strong>“迷失在中间”(lost in the middle)</strong>：信息塞进窗口不等于模型用得上它，埋在中段的关键线索最容易被忽略。</li><li><strong>压缩(compaction)优于截断(truncation)</strong>：截断按位置删、常砍掉最重要的开头；压缩按价值删，把旧对话总结成“可继续”的摘要，保留目标与事实、丢弃冗长细节。</li><li>上下文不只是对话历史，还包括<strong>系统提示、动态注入、记忆</strong>等——上下文工程就是精心编排这几块，在有限窗口里塞进最有用的组合。</li><li>pi 把 <strong>Compaction</strong> 做成 harness 的一等公民：默认自动压缩，又通过 <code>beforeCompact</code> 扩展点允许你按场景<strong>自定义压缩策略</strong>。</li></ol>
+<p>压缩解决的是“单次会话之内”怎么记得住重点。可如果这个卖家明天又来问同一批货，Agent 该不该记得今天查过的一切？这就超出了单个上下文窗口的范畴，进入了<strong>记忆架构</strong>的世界——那是下一章的主题。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch07-hooks-events.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 7 章 · Hooks 与事件系统</span></a><a class="pager-next" href="ch09-memory.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 9 章 · 记忆架构</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>

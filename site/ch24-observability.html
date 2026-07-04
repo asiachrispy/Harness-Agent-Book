@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 24 章 · 可观测性 | Harness Agent · 近道 Gottao</title>
+  <meta name="description" content="基于会话格式的追踪、成本与调试" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta property="og:title" content="第 24 章 · 可观测性 | Harness Agent" />
+  <meta property="og:description" content="基于会话格式的追踪、成本与调试" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.gottao.com/Harness-Agent-Book/ch24-observability.html" />
+  <meta property="og:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://www.gottao.com/1280X1280.PNG" />
+  <link rel="canonical" href="https://www.gottao.com/Harness-Agent-Book/ch24-observability.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23834CD6'/%3E%3Cpath d='M18 34c10-17 18-17 28-17-4 7-9 16-28 17Zm2 12c5-9 12-13 24-15-4 8-11 14-24 15Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="book.css?v=20260703b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="article-nav">
+      <a href="../index.html" class="brand-mark">
+        <img src="../gottao-logo.png" alt="近道 Gottao logo" />
+        <span>近道 <span class="brand-accent">Gottao</span></span>
+      </a>
+      <div class="article-nav-links">
+        <a href="../index.html#capabilities">服务</a>
+        <a href="../index.html#case">标杆案例</a>
+        <a href="../blog.html">博客</a>
+        <a href="index.html" class="is-active">Harness Agent</a>
+        <a href="../index.html#team">团队</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html#contact" class="nav-cta hero-grad">预约诊断</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="book-layout">
+    <aside class="book-sidebar" id="book-sidebar">
+      <a href="index.html" class="book-sidebar-title">Harness Agent</a>
+      <nav class="book-toc">
+        <ul><li><a href="preface.html">前言</a></li></ul><div class="toc-part">Part 1 · Agent 基础</div><ul><li><a href="ch01-agent-nature.html"><span class="toc-num">1</span>Agent 的本质</a></li><li><a href="ch02-react-loop.html"><span class="toc-num">2</span>ReAct 循环</a></li></ul><div class="toc-part">Part 2 · 工具与扩展</div><ul><li><a href="ch03-function-calling.html"><span class="toc-num">3</span>工具调用基础</a></li><li><a href="ch04-mcp.html"><span class="toc-num">4</span>MCP 协议详解</a></li><li><a href="ch05-structured-output.html"><span class="toc-num">5</span>结构化输出</a></li><li><a href="ch06-skills.html"><span class="toc-num">6</span>Skills 技能系统</a></li><li><a href="ch07-hooks-events.html"><span class="toc-num">7</span>Hooks 与事件系统</a></li></ul><div class="toc-part">Part 3 · 上下文与记忆</div><ul><li><a href="ch08-context-engineering.html"><span class="toc-num">8</span>上下文工程</a></li><li><a href="ch09-memory.html"><span class="toc-num">9</span>记忆架构</a></li><li><a href="ch10-rag-knowledge.html"><span class="toc-num">10</span>RAG 与知识库</a></li><li><a href="ch11-multi-turn.html"><span class="toc-num">11</span>多轮对话设计</a></li></ul><div class="toc-part">Part 4 · 单 Agent 模式</div><ul><li><a href="ch12-planning.html"><span class="toc-num">12</span>Planning 规划</a></li><li><a href="ch13-reflection.html"><span class="toc-num">13</span>Reflection 反思</a></li><li><a href="ch14-cot.html"><span class="toc-num">14</span>Chain-of-Thought</a></li></ul><div class="toc-part">Part 5 · 多 Agent 编排</div><ul><li><a href="ch15-orchestration-basics.html"><span class="toc-num">15</span>编排基础</a></li><li><a href="ch16-dag-workflow.html"><span class="toc-num">16</span>DAG 工作流</a></li><li><a href="ch17-swarm.html"><span class="toc-num">17</span>Swarm 模式</a></li><li><a href="ch18-handoff.html"><span class="toc-num">18</span>Handoff 机制</a></li></ul><div class="toc-part">Part 6 · 高级推理</div><ul><li><a href="ch19-tree-of-thoughts.html"><span class="toc-num">19</span>Tree-of-Thoughts</a></li><li><a href="ch20-debate.html"><span class="toc-num">20</span>Debate 模式</a></li><li><a href="ch21-research-synthesis.html"><span class="toc-num">21</span>Research-Synthesis</a></li></ul><div class="toc-part">Part 7 · 生产架构</div><ul><li><a href="ch22-architecture.html"><span class="toc-num">22</span>运行时架构设计</a></li><li><a href="ch23-rpc-remote.html"><span class="toc-num">23</span>RPC 与远程驱动</a></li><li><a href="ch24-observability.html" class="is-current"><span class="toc-num">24</span>可观测性</a></li></ul><div class="toc-part">Part 8 · 企业级特性</div><ul><li><a href="ch25-token-budget.html"><span class="toc-num">25</span>Token 预算控制</a></li><li><a href="ch26-policy-governance.html"><span class="toc-num">26</span>策略治理</a></li><li><a href="ch27-secure-execution.html"><span class="toc-num">27</span>安全执行</a></li><li><a href="ch28-multi-tenancy.html"><span class="toc-num">28</span>多租户设计</a></li></ul><div class="toc-part">Part 9 · 前沿实践</div><ul><li><a href="ch29-deep-research.html"><span class="toc-num">29</span>Deep Research</a></li><li><a href="ch30-computer-use.html"><span class="toc-num">30</span>Computer Use</a></li><li><a href="ch31-agentic-coding.html"><span class="toc-num">31</span>Agentic Coding</a></li><li><a href="ch32-background-agents.html"><span class="toc-num">32</span>Background Agents</a></li><li><a href="ch33-model-tiering.html"><span class="toc-num">33</span>分层模型策略</a></li><li><a href="ch34-building-on-pi.html"><span class="toc-num">34</span>Building on the Harness — pi</a></li></ul><div class="toc-part">Part 10 · Agno 实战附册</div><ul><li><a href="ch35-agno-practice-track.html"><span class="toc-num">35</span>进入 Agno 实战轨</a></li><li><a href="ch36-agno-tools-mcp.html"><span class="toc-num">36</span>Agno Tools 与 MCP</a></li><li><a href="ch37-agno-knowledge-rag.html"><span class="toc-num">37</span>Agno Knowledge 与 RAG</a></li><li><a href="ch38-agno-memory-storage.html"><span class="toc-num">38</span>Agno Storage、Memory 与 State</a></li><li><a href="ch39-agno-team-workflow.html"><span class="toc-num">39</span>Agno Team 与 Workflow</a></li><li><a href="ch40-agno-agentos-runtime.html"><span class="toc-num">40</span>Agno AgentOS 与运行时</a></li><li><a href="ch41-agno-governance-deploy.html"><span class="toc-num">41</span>Agno 治理、安全与部署</a></li><li><a href="ch42-agno-full-build.html"><span class="toc-num">42</span>Agno 综合实战：Research Agent</a></li></ul><div class="toc-part">附录</div><ul><li><a href="appendix-a-glossary.html">附录 A：术语表</a></li><li><a href="appendix-b-pattern-guide.html">附录 B：模式选择指南</a></li><li><a href="appendix-c-faq.html">附录 C：常见问题 FAQ</a></li><li><a href="appendix-d-evaluation-testing.html">附录 D：Agent 评测与回归测试</a></li><li><a href="appendix-e-launch-ops.html">附录 E：上线与运维清单</a></li></ul>
+      </nav>
+    </aside>
+
+    <button class="book-sidebar-toggle" id="book-sidebar-toggle" aria-label="目录">☰ 目录</button>
+
+    <main class="book-main">
+      <article class="book-article">
+        <div class="book-breadcrumb"><a href="index.html">Harness Agent</a><span class="sep">/</span><span>Part 7 · 生产架构</span></div>
+        <div class="article-body book-body">
+          <h1>第 24 章 · 可观测性</h1>
+<h2>那笔说不清的账单</h2>
+<p>那个卖家的选品 Agent 上线一周后，他收到 API 账单——比预估高了三倍。他想弄明白钱花哪了：是哪个卖家用得凶？哪类调研最烧 token？还是某个 Agent 卡在死循环里空转了一夜？他打开系统一看——<strong>什么记录都没有</strong>。他不知道 Agent 当时想了什么、调了哪些工具、每步花了多少 token、在哪一步出的错。这笔账，查无可查。</p>
+<p>Agent 天生比传统程序更难观测：它的行为是<strong>非确定的(non-deterministic)</strong>(同样输入可能不同输出)、<strong>多步的(multi-step)</strong>(一次任务几十步)、<strong>烧钱的(costly)</strong>(每步都是 API 调用)。传统程序你还能靠“复现 bug”来排查，Agent 很多问题<strong>只发生一次、无法复现</strong>。没有可观测性，生产 Agent 就是个定时炸弹。</p>
+<h2>可观测性的三支柱：日志、追踪、指标</h2>
+<p><strong>可观测性(Observability)</strong> 的核心，是让系统的内部状态<strong>从外部可见</strong>。业界把它拆成经典的“三支柱(three pillars)”，对 Agent 一样适用：</p>
+<ul><li><strong>日志(Logs)</strong>：记录“发生了什么”。每条消息、每次工具调用、每个错误，都是一条带时间戳的离散事件。日志回答的是“这一刻具体发生了什么”。</li><li><strong>追踪(Traces)</strong>：记录“一次任务的完整链路”。从用户请求到最终答案，中间每一步的顺序、耗时、输入输出——像一棵调用树(每个节点是一次模型调用或工具调用)。追踪回答的是“这次任务到底走了哪条路径”。</li><li><strong>指标(Metrics)</strong>：量化的数字。token 用量、成本、延迟、成功率、工具调用次数——可聚合、可画曲线、可设告警。指标回答的是“整体趋势和健康度如何”。</li></ul>
+<p>三者互补：指标告诉你“出问题了”(成本曲线突然抬头)，追踪告诉你“哪一次任务出的问题、走到哪断的”，日志告诉你“那一步具体错在哪”。</p>
+<h2>为什么追踪对 Agent 尤其重要</h2>
+<p>三支柱里，<strong>追踪(trace)</strong> 对 Agent 是重中之重。</p>
+<p>传统 Web 请求往往是“一进一出”——收到请求、查个库、返回结果，链路很短。而一次 Agent 任务是<strong>多步的</strong>，甚至是<strong>多 Agent 的</strong>：它可能想了五步、调了三个工具、其中一个工具又触发了子 Agent……这条链路又长又分叉。出了问题，你需要看到的不是某一条孤立日志，而是“<strong>这次任务完整地走了哪条路径、每步花了多久、输入输出是什么、在哪个节点断的</strong>”。</p>
+<p>这就是 trace 的价值：它把散落的日志<strong>按一次任务的因果顺序串成一棵树</strong>，让你能顺着链路一步步回放。对 Agent 来说，一条完整的 trace，基本等于“把它当时的思考和行动全程录像”。</p>
+<h2>用 pi 实现：会话格式就是天然的追踪</h2>
+<p>这里 pi 有个巧妙之处：它的<strong>会话格式(session format)</strong>(第 11 章)本身就是一份结构化的完整记录。</p>
+<p>回顾一下，pi 的会话持久化在 <code>~/.pi/agent/sessions/</code>，每条消息都带元数据——角色、内容、工具调用、token 数、时间戳。这意味着：<strong>一次 Agent 任务的完整轨迹，已经天然地存在会话文件里了</strong>。你不需要额外埋点(instrumentation)，会话本身就是一条 trace。</p>
+<p>基于这个基础，可观测性可以这样做：</p>
+<pre><code class="language-ts"><span class="tok-c">// 会话本身即追踪:读取一个会话,就能还原完整执行链路</span>
+<span class="tok-k">const</span> session = <span class="tok-k">await</span> pi.<span class="tok-f">loadSession</span>(sessionId);
+
+<span class="tok-k">for</span> (<span class="tok-k">const</span> msg <span class="tok-k">of</span> session.messages) {
+  console.<span class="tok-f">log</span>({
+    role: msg.role,              <span class="tok-c">// user / assistant / tool</span>
+    tool: msg.toolCall?.name,    <span class="tok-c">// 调用了哪个工具</span>
+    tokens: msg.usage?.total,    <span class="tok-c">// 花了多少 token</span>
+    at: msg.timestamp,           <span class="tok-c">// 什么时候</span>
+  });
+}
+
+<span class="tok-c">// 汇总成指标</span>
+<span class="tok-k">const</span> totalCost = session.messages.<span class="tok-f">reduce</span>((s, m) =&gt; s + (m.cost ?? <span class="tok-n">0</span>), <span class="tok-n">0</span>);</code></pre>
+<p>再加上 pi 的 SDK(<code>docs/sdk.md</code>)，你可以把这些数据<strong>导出到专业的可观测平台</strong>——比如遵循 <strong>OpenTelemetry</strong> 标准接到 Logfire、Langfuse、Grafana 等。而 <code>pi-ai</code> 层(第 22 章)在模型调用处统一记录 token 和定价，让<strong>成本追踪(cost attribution)</strong> 变得准确——这直接连到下一章的预算控制。</p>
+<h2>可观测性的三个实际用途</h2>
+<p>有了三支柱的数据，它们在生产里主要派三个用场：</p>
+<ol><li><strong>调试(debugging)</strong>:Agent 行为异常时，翻出那次会话(trace)，一步步看它当时想了什么、调了什么、哪步的输出不对劲——问题往往一目了然。这也是为什么“会话即追踪”这么值钱：异常本来难复现，但轨迹已经录下来了。</li><li><strong>成本归因(cost attribution)</strong>：哪个用户、哪类任务、哪个工具最烧钱？卖家那笔翻三倍的账单，有了按会话/用户聚合的指标就能定位到元凶，才谈得上优化。</li><li><strong>质量评估(quality evaluation)</strong>：成功率、平均步数、常见失败模式——这些聚合指标是持续改进 Agent 的依据，也是判断“改了提示到底有没有变好”的标尺。</li></ol>
+<h2>从观测到评测：把真实会话变成回归集</h2>
+<p>可观测性还有一个经常被低估的价值：<strong>它是评测数据的来源</strong>。</p>
+<p>很多团队一开始做 Agent 评测，会凭空编一批问题。但最有价值的样本，其实来自真实会话：</p>
+<pre><code class="language-text">线上失败会话 → 抽取输入、工具轨迹、错误点 → 写成 golden case → 每次发布前回放</code></pre>
+<p>pi 的会话格式天然适合这件事，因为你能从 trace 里看到：</p>
+<ul><li>用户原始问题是什么。</li><li>Agent 调了哪些工具、参数是什么。</li><li>RAG 命中了哪些来源。</li><li>哪一步 token / 成本异常。</li><li>最终回答是否引用了正确依据。</li></ul>
+<p>把这些会话沉淀进附录 D 那种任务集，你就有了一套不断长大的回归测试。以后改 prompt、换模型、重建 RAG 索引，不再靠“我感觉更好了”，而是跑一遍真实样本，看关键行为有没有退化。</p>
+<h2>从第一天就记录</h2>
+<p>可观测性最容易犯的错，是“等出了问题再想加”。但前面说过，Agent 很多问题<strong>只发生一次、无法复现</strong>——如果当时没记录，就永远查不到了。你没法对着一个已经消失的现象打断点。</p>
+<p>所以有一条铁律：<strong>从第一天起就持久化会话、记录 token 和成本</strong>。这不是等系统“成熟了”才做的锦上添花，而是地基。pi 默认就在做前者(会话持久化)，你要做的是<strong>别关掉它</strong>、并把关键指标接出来。埋点这件事，晚一天，就可能永久丢掉一批本可查清的问题。</p>
+<h2>真实案例：pi-app 让长会话“不再是黑箱”</h2>
+<p>可观测性不只是给工程师看的后台指标，也能直接做进用户界面。pi 的 Web 界面 <strong>pi-app</strong> 就把 Agent 的内部状态摆到了最显眼的位置——它在顶部实时显示：</p>
+<ul><li><strong>上下文占用</strong>：当前用了多少窗口，离压缩还有多远(第 8 章)。</li><li><strong>花费</strong>：这个会话到目前花了多少钱(靠 <code>pi-ai</code> 的准确定价)。</li><li><strong>压缩结果</strong>：什么时候压缩过、压掉了什么。</li><li><strong>系统提示</strong>：当前生效的系统提示是什么。</li></ul>
+<p>pi-app 团队对这个功能的描述一针见血——<strong>“长会话不再像黑箱”</strong>。这正是本章的核心：可观测性就是让系统的内部状态<strong>从外部可见</strong>。它还印证了“会话即追踪”的思路——因为一次会话的完整轨迹已经结构化地存在文件里，pi-app 只是把它<strong>读出来、展示给人看</strong>，不需要额外埋点。</p>
+<p>一个启发：<strong>面向用户的 Agent 产品，值得把成本、上下文、压缩这些“内部状态”也变成 UI 的一部分</strong>——用户对一个能看到自己“想什么、花多少”的 Agent，信任度会高得多。</p>
+<h2>动手看看</h2>
+<p>随便跑一个多步任务，然后直接去 <code>~/.pi/agent/sessions/</code> 打开对应的会话文件——你会看到每条消息的角色、工具调用、token、时间戳全在里面。对照本章说的“三支柱”，想想这一份文件里其实同时藏着日志(每条消息)、追踪(整条链路)和指标(把 token 一加就是)。</p>
+<p>再写个十行的小脚本，遍历一个会话把每步的 <code>tool</code> 和 <code>tokens</code> 打出来、末尾累加出总成本。跑一遍你就体会到“会话即追踪”不是口号——不埋一个点，你已经能还原整次任务并算清这笔账。</p>
+<h2>实战中的几个坑</h2>
+<p><strong>坑一：等出了问题才想起加可观测。</strong></p>
+<ul><li>现象：线上冒出个诡异行为，想查却发现什么都没记，而它再也不复现了。</li><li>原因：把可观测当成“后期优化”，没从第一天做。</li><li>对策：第一天就持久化会话、记 token 和成本；pi 默认记会话，别手贱关掉。</li></ul>
+<p><strong>坑二：日志记了，但串不成一次任务。</strong></p>
+<ul><li>现象：满屏离散日志，却看不出“这条错误属于哪次任务、前后发生了什么”。</li><li>原因：只有日志、没有追踪，缺少把事件串成链路的 trace/会话 ID。</li><li>对策：给每次任务一个会话/trace ID，让所有事件挂到同一条 trace 上(pi 的会话天然就是这条 trace)。</li></ul>
+<p><strong>坑三：成本算不准，归不到人。</strong></p>
+<ul><li>现象：总账单知道，但说不清哪个用户/任务/工具烧的。</li><li>原因：token 和定价没在统一的一层记录，或没按维度打标签。</li><li>对策：在模型层(pi-ai)统一记 token 与定价，给每次调用打上用户/任务标签，才能聚合归因。</li></ul>
+<p><strong>坑四：埋点太重，拖慢 Agent 或撑爆存储。</strong></p>
+<ul><li>现象：为了“全都记”，把每条巨大的工具输出原样落盘，存储和延迟双双失控。</li><li>原因：没区分“该记摘要”和“该记全量”。</li><li>对策：关键元数据(角色、工具名、token、耗时)全记，巨大内容做截断/摘要；按需采样，别无脑全量。</li></ul>
+<h2>对比：其他框架</h2>
+<p>可观测性各家投入差别很大，都围绕“追踪每一步 + 记录 token 与成本”展开。</p>
+<table><thead><tr><th>框架</th><th>可观测性怎么做</th><th>特点</th></tr></thead><tbody><tr><td><strong>LangGraph</strong></td><td>一等平台 <strong>LangSmith</strong>：追踪、评估、成本一站式，图的每个节点/每次调用都能可视化</td><td>四家里可观测最成熟</td></tr><tr><td><strong>CrewAI</strong></td><td>不带专门追踪平台，靠回调/日志或接第三方(OpenTelemetry、外部追踪服务)</td><td>需自行接入</td></tr><tr><td><strong>PydanticAI</strong></td><td>与 <strong>Logfire</strong> 深度集成(基于 OpenTelemetry)，直接追踪运行、工具调用、结构化输出</td><td>观测体验是它的亮点</td></tr><tr><td><strong>Agno</strong></td><td><strong>AgentOS</strong> 内建监控面板，直接看运行、token 与成本</td><td>开箱即用</td></tr><tr><td><strong>pi</strong></td><td>会话格式本身就是<strong>结构化追踪</strong>，无需埋点；<code>pi-ai</code> 统一记 token 与成本，可经 SDK 导出到 OpenTelemetry 等</td><td>追踪几乎免费，导出靠标准协议</td></tr></tbody></table>
+<p>一句话点破：各家差别只在“平台现不现成、埋点重不重”——但共性是一致的：<strong>围绕 trace 把一次任务串起来，并在模型层统一记 token 与成本</strong>。理解这个共性，接哪家的可观测平台你都知道该导出什么。</p>
+<h2>小结</h2>
+<ol><li><strong>Agent 非确定、多步、烧钱，很多问题只发生一次</strong>，没有可观测性就是定时炸弹。</li><li><strong>三支柱</strong>：日志(发生了什么)、追踪(完整链路)、指标(量化数字)——对 Agent,<strong>追踪(trace)</strong> 尤其关键，它把散落事件按因果串成一棵可回放的树。</li><li><strong>pi 的会话格式本身就是天然的追踪</strong>，无需额外埋点；<code>pi-ai</code> 层在模型调用处统一记录 token 与成本，可经 SDK 导出到 OpenTelemetry 等外部平台。</li><li><strong>三大用途</strong>：调试(回放异常会话)、成本归因(定位烧钱的人/任务/工具)、质量评估(成功率、步数、失败模式)。</li><li>真实会话可以沉淀成附录 D 的回归测试集，让 prompt、模型、RAG 和工具变更都有客观对照。</li><li><strong>从第一天就记录</strong>——很多问题当时没记就永远查不到；pi-app “长会话不再是黑箱”正是把内部状态变成 UI 的示范。</li></ol>
+<p>可观测性让我们“看得见”成本。下一部分 Part 8，我们进入企业级特性，第一件事就是“管得住”成本——<strong>Token 预算控制</strong>。</p>
+        </div>
+        <nav class="book-pager">
+          <a class="pager-prev" href="ch23-rpc-remote.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 23 章 · RPC 与远程驱动</span></a><a class="pager-next" href="ch25-token-budget.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 25 章 · Token 预算控制</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var t = document.getElementById('book-sidebar-toggle');
+      var s = document.getElementById('book-sidebar');
+      if (t && s) t.addEventListener('click', function () { s.classList.toggle('is-open'); });
+    })();
+  </script>
+</body>
+</html>
